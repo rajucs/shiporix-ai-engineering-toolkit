@@ -7,6 +7,7 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 Foundation merged to `main` via PR #6. No release published yet.
 
 ### Added
+- Guides on embeddings/vector search and retrieval-augmented generation, with six verified sources.
 - Example `tool-approval-gate`: agent loop with a code-level human-approval gate, sandboxed file tools and audit log (9 tests, mutation-checked; scripted model only).
 - `ai-applications/` guides (5), seven new learning resources, "AI apps" site section.
 - Site: command-palette search (Ctrl/Cmd+K), redesigned landing, on-page contents and pager, category chips, favorites export/import; light theme is now the default.

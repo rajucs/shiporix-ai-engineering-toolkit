@@ -1164,6 +1164,125 @@
         "local",
         "structured-output"
       ]
+    },
+    {
+      "id": "claude-embeddings",
+      "name": "Claude: Embeddings",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official Claude documentation on text embeddings, including that Anthropic does not offer its own embedding model.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/embeddings",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-11",
+      "tags": [
+        "embeddings",
+        "search"
+      ]
+    },
+    {
+      "id": "openai-embeddings",
+      "name": "OpenAI: Vector embeddings",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official OpenAI guide to creating embeddings and using them for search and similarity.",
+      "url": "https://developers.openai.com/api/docs/guides/embeddings",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-11",
+      "tags": [
+        "embeddings",
+        "search"
+      ]
+    },
+    {
+      "id": "ollama-embeddings",
+      "name": "Ollama: Embeddings",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official Ollama documentation on generating embeddings with local models for search and RAG.",
+      "url": "https://docs.ollama.com/capabilities/embeddings",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-11",
+      "tags": [
+        "local",
+        "embeddings"
+      ]
+    },
+    {
+      "id": "pgvector",
+      "name": "pgvector",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "README of the Postgres extension for storing vectors and running exact or approximate nearest-neighbour search.",
+      "url": "https://github.com/pgvector/pgvector",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-11",
+      "tags": [
+        "vector-search",
+        "postgres"
+      ]
+    },
+    {
+      "id": "owasp-llm08-vector-embedding-weaknesses",
+      "name": "OWASP LLM08: Vector and Embedding Weaknesses",
+      "type": "learning",
+      "category": "security",
+      "summary": "OWASP description of access-control, leakage and poisoning risks in retrieval systems, with mitigations.",
+      "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-11",
+      "tags": [
+        "rag",
+        "security"
+      ]
+    },
+    {
+      "id": "rag-paper-lewis-2020",
+      "name": "Retrieval-Augmented Generation paper (Lewis et al., 2020)",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "The research paper that introduced the term retrieval-augmented generation.",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-11",
+      "tags": [
+        "rag",
+        "research"
+      ]
     }
   ]
 }

@@ -11,7 +11,7 @@ Status key: ✅ done · 🟡 partial · ⬜ not started. Detail and validation r
 
 ## Phase 1: Foundation 🟡
 - ✅ Data layer, schema, validators, generator, tests
-- ✅ AI tools directory and learning resources (45 entries)
+- ✅ AI tools directory and learning resources (58 entries)
 - ✅ README, banner, contribution docs, code of conduct, security policy
 - ✅ Issue forms, PR template, CI workflow
 - 🟡 Prompt library: 10 of ~24 planned prompts
@@ -22,7 +22,7 @@ Status key: ✅ done · 🟡 partial · ⬜ not started. Detail and validation r
 
 ## Phase 2: Engineering content ⬜
 - 🟡 `learning-paths/`: 3 of 7 roadmaps (the rest need the `ai-applications/` guides)
-- 🟡 `ai-applications/`: 5 guides done (AI-assisted vs AI-powered, structured outputs, tool calling and agents, prompt injection and data safety, evaluation). Still to write: LLM fundamentals, embeddings and vector search, RAG, local inference, multimodal, cost, observability, human-in-the-loop
+- 🟡 `ai-applications/`: 7 guides done (AI-assisted vs AI-powered, structured outputs, tool calling and agents, prompt injection and data safety, evaluation, embeddings and vector search, RAG). Still to write: LLM fundamentals, local inference, multimodal, cost, observability, human-in-the-loop
 - ⬜ `engineering/` fundamentals (security, testing, architecture, multi-tenant SaaS)
 - 🟡 `examples/`: 2 of ~10 (structured-output-guard, tool-approval-gate; core verified in CI)
 - ⬜ Remaining prompts, workflows, templates
