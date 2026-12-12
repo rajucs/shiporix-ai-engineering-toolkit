@@ -1308,6 +1308,66 @@
         "local-first",
         "open-source"
       ]
+    },
+    {
+      "id": "claude-glossary",
+      "name": "Claude: Glossary",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official definitions of terms such as context window, tokens and temperature.",
+      "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-12",
+      "tags": [
+        "llm",
+        "concepts"
+      ]
+    },
+    {
+      "id": "claude-context-windows",
+      "name": "Claude: Context windows",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official explanation of how the context window works and why more context is not always better.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-12",
+      "tags": [
+        "llm",
+        "context"
+      ]
+    },
+    {
+      "id": "openai-key-concepts",
+      "name": "OpenAI: Key concepts",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official introduction to tokens, models and other basics of the OpenAI API.",
+      "url": "https://developers.openai.com/api/docs/concepts",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-12",
+      "tags": [
+        "llm",
+        "concepts"
+      ]
     }
   ]
 }

@@ -3,14 +3,16 @@
 
 Official documentation and reputable, freely readable material for AI application engineering and software engineering fundamentals. The philosophy of this project: AI speeds up engineering, it does not replace engineering knowledge.
 
-**28 entries.** Source of truth: [data/resources.json](../data/resources.json). To add or correct an entry, see [CONTRIBUTING.md](../CONTRIBUTING.md).
+**31 entries.** Source of truth: [data/resources.json](../data/resources.json). To add or correct an entry, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Building AI applications
 
 | Name | What it is | Open source | Cost | Level | Links | Verified |
 |---|---|---|---|---|---|---|
 | **Claude developer documentation** | Official documentation for the Claude API, tool use, prompt engineering and agents. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://platform.claude.com/docs/en/home) | 2026-12-09 |
+| **Claude: Context windows** | Official explanation of how the context window works and why more context is not always better. | Not verified | Free to read | beginner, intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/context-windows) | 2026-12-12 |
 | **Claude: Embeddings** | Official Claude documentation on text embeddings, including that Anthropic does not offer its own embedding model. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/build-with-claude/embeddings) | 2026-12-11 |
+| **Claude: Glossary** | Official definitions of terms such as context window, tokens and temperature. | Not verified | Free to read | beginner, intermediate | [site](https://platform.claude.com/docs/en/about-claude/glossary) | 2026-12-12 |
 | **Claude: Structured outputs** | Official Claude documentation for getting responses that follow a schema. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | 2026-12-09 |
 | **Claude: Tool use** | Official Claude documentation on tool use (function calling): the model returns a structured call that your application, or the provider, runs. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) | 2026-12-09 |
 | **DeepLearning.AI courses** | Courses and short courses on LLM applications, RAG and agents. | Not verified | See vendor | beginner, intermediate, advanced | [site](https://www.deeplearning.ai/courses) | 2026-12-09 |
@@ -20,6 +22,7 @@ Official documentation and reputable, freely readable material for AI applicatio
 | **Ollama: Structured outputs** | Official Ollama documentation on constraining a local model's reply to JSON or a JSON Schema via the chat API. | Not verified | Free to read | intermediate, advanced | [site](https://docs.ollama.com/capabilities/structured-outputs) | 2026-12-09 |
 | **OpenAI API documentation** | Official documentation for OpenAI models, the API and guides. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://developers.openai.com/api/docs) | 2026-12-09 |
 | **OpenAI: Function calling** | Official OpenAI guide to function calling (tools) so models can call code you define. | Not verified | Free to read | intermediate, advanced | [site](https://developers.openai.com/api/docs/guides/function-calling) | 2026-12-09 |
+| **OpenAI: Key concepts** | Official introduction to tokens, models and other basics of the OpenAI API. | Not verified | Free to read | beginner, intermediate | [site](https://developers.openai.com/api/docs/concepts) | 2026-12-12 |
 | **OpenAI: Structured model outputs** | Official OpenAI guide to getting model responses that conform to a JSON Schema. | Not verified | Free to read | intermediate, advanced | [site](https://developers.openai.com/api/docs/guides/structured-outputs) | 2026-12-09 |
 | **OpenAI: Vector embeddings** | Official OpenAI guide to creating embeddings and using them for search and similarity. | Not verified | Free to read | intermediate, advanced | [site](https://developers.openai.com/api/docs/guides/embeddings) | 2026-12-11 |
 | **pgvector** | README of the Postgres extension for storing vectors and running exact or approximate nearest-neighbour search. | Not verified | Free to read | intermediate, advanced | [site](https://github.com/pgvector/pgvector) | 2026-12-11 |
