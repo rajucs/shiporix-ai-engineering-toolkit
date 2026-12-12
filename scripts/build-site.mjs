@@ -34,6 +34,8 @@ const ICONS = {
   templates: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
   paths: '<path d="M4 20c6 0 4-8 8-8s2-8 8-8"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/>',
   examples: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/>',
+  ship: '<path d="M12 3c4 2 6 6 5 11l-3 3h-4l-3-3C6 9 8 5 12 3z"/><circle cx="12" cy="10" r="1.8"/><path d="M9 17l-2 4M15 17l2 4M12 18v3"/>',
+  topics: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
   resources: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
 };
 const icon = (k) => `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">${ICONS[k]}</svg></span>`;
@@ -74,7 +76,7 @@ const EXPLAIN = {
 const explain = (dir, ui = { what: 'What it is', when: 'When to use it', how: 'How to use it' }, row = EXPLAIN[dir]) => `<dl class="explain">${[[ui.what, row[0]], [ui.when, row[1]], [ui.how, row[2]]].map(([t, d]) => `<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`;
 const EN_UI = { skip: 'Skip to content', search: 'Search', searchLong: 'Search tools, prompts, workflows, guides…', searchLabel: 'Search tools, prompts, workflows and guides', menu: 'Menu', dark: 'Dark theme', navLabel: 'Main', move: 'to move', openKey: 'to open', closeKey: 'to close', empty: '' };
 // header menu: the same three steps as the home page route
-const GROUPS = [['Learn', ['learning-paths/', 'resources/', 'ai-applications/']], ['Build', ['tools/', 'prompts/', 'templates/']], ['Ship', ['workflows/', 'examples/']]];
+const GROUPS = [['Learn', ['learning-paths/', 'resources/', 'ai-applications/'], 'resources'], ['Build', ['tools/', 'prompts/', 'templates/'], 'tools'], ['Ship', ['workflows/', 'examples/'], 'ship']];
 const SECTION_ICON = { 'tools/': 'tools', 'prompts/': 'prompts', 'workflows/': 'workflows', 'ai-applications/': 'apps', 'templates/': 'templates', 'learning-paths/': 'paths', 'resources/': 'resources', 'examples/': 'examples' };
 const BN_PAGES = ['', ...NAV.map(([p]) => p)]; // every English path listed here has a Bangla twin under bn/
 const ld = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -209,8 +211,9 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
     const switchTo = bn ? r + enPath : `${r}bn/${BN_PAGES.includes(enPath) ? enPath : section}`;
     const langLink = `<a class="lang" href="${switchTo || './'}" hreflang="${bn ? 'en' : 'bn'}" lang="${bn ? 'en' : 'bn'}">${bn ? 'English' : 'বাংলা'}</a>`;
     const quick = `<div role="group" aria-label="Browse">${items.map(([p, label]) => `<a role="option" id="qo-${p.replace(/\W/g, '')}" href="${base}${p}"><span class="o-main"><strong>${label}</strong></span></a>`).join('')}</div>`;
-    const nav = GROUPS.map(([en, dirs], i) => `<li><details class="menu s${i + 1}" name="mainnav"><summary${dirs.includes(section) ? ' class="on"' : ''}>${bn ? BN_STAGES[i][0] : en}</summary><div class="panel"><p class="panel-h">${bn ? BN_STAGES[i][1] : STAGES[i][1]}</p><ul>${dirs.map((p) => `<li><a href="${base}${p}"${p === section ? ' aria-current="page"' : ''}>${icon(SECTION_ICON[p])}<span><strong>${bn ? BN_SECTIONS[p].title : items.find(([x]) => x === p)[1]}</strong><span class="muted">${bn ? BN_SECTIONS[p].what : EXPLAIN[p][0]}</span></span></a></li>`).join('')}</ul></div></details></li>`).join('')
-      + `<li><a class="navlink" href="${base}#topics">${bn ? 'বিষয়' : 'Topics'}</a></li>`;
+    const count = { 'tools/': data.filter((x) => x.type !== 'learning').length, 'resources/': data.filter((x) => x.type === 'learning').length, 'prompts/': S.prompts.files.length, 'workflows/': S.workflows.files.length, 'ai-applications/': S.apps.files.length, 'learning-paths/': S.paths.files.length, 'templates/': tplFiles.filter((f) => f !== 'mcp-config.md').length, 'examples/': exIdx.t.rows.length };
+    const nav = GROUPS.map(([en, dirs, ic], i) => { const stage = bn ? BN_STAGES[i] : STAGES[i]; const extra = stage[2].filter(([p]) => !dirs.includes(p)); return `<li><details class="menu s${i + 1}" name="mainnav"><summary class="key${dirs.includes(section) ? ' on' : ''}">${icon(ic)}<span>${bn ? stage[0] : en}</span></summary><div class="panel"><div class="panel-top"><span class="panel-n" aria-hidden="true">${i + 1}</span><p><strong>${bn ? stage[0] : en}</strong>${stage[1]}</p></div><ul>${dirs.map((p) => `<li><a href="${base}${p}"${p === section ? ' aria-current="page"' : ''}>${icon(SECTION_ICON[p])}<span class="txt"><strong>${bn ? BN_SECTIONS[p].title : items.find(([x]) => x === p)[1]}</strong><span class="muted">${bn ? BN_SECTIONS[p].what : EXPLAIN[p][0]}</span></span><span class="num">${count[p]}</span></a></li>`).join('')}</ul>${extra.length ? `<p class="panel-more">${extra.map(([p, label]) => `<a href="${r}${p}">${label} →</a>`).join('')}</p>` : ''}</div></details></li>`; }).join('')
+      + `<li><a class="key s4" href="${base}#topics">${icon('topics')}<span>${bn ? 'বিষয়' : 'Topics'}</span></a></li>`;
     const html = `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -243,8 +246,6 @@ ${graph.length ? `<script type="application/ld+json">${ld({ '@context': 'https:/
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="${base}" aria-label="Shiporix home">${mark}<span>Shiporix</span></a>
-    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="${ui.menu}"><span aria-hidden="true">☰</span></button>
-    <nav id="nav" aria-label="${ui.navLabel}"><ul>${nav}</ul></nav>
     <div class="tools">
       <button class="search-btn" type="button" aria-haspopup="dialog" aria-controls="palette"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sb-text">${ui.search}</span><kbd class="sb-kbd" aria-hidden="true">⌘K</kbd></button>
       <button class="icon-btn theme-btn" type="button" aria-pressed="false" aria-label="${ui.dark}"><span aria-hidden="true">◐</span></button>
@@ -253,6 +254,7 @@ ${graph.length ? `<script type="application/ld+json">${ld({ '@context': 'https:/
     </div>
   </div>
 </header>
+<nav id="nav" class="dock" aria-label="${ui.navLabel}"><ul>${nav}</ul></nav>
 <div id="palette" class="palette"${bn ? ` data-empty="${esc(BN_UI.empty)}"` : ''} hidden>
   <div class="pal-backdrop" data-close></div>
   <div class="pal-box" role="dialog" aria-modal="true" aria-label="Search Shiporix">

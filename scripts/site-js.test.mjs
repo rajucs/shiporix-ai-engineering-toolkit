@@ -178,10 +178,11 @@ test('home: topics become keyboard-friendly tabs; the page is complete without m
   assert.match(d.querySelector('.term-body').textContent, /checklist done/);
 });
 
-test('mobile menu toggles aria-expanded', () => {
-  const w = open('tools/'), d = w.document, b = d.querySelector('.menu-btn'), nav = d.getElementById('nav');
-  b.click();
-  assert.equal(b.getAttribute('aria-expanded'), 'true'); assert.equal(nav.dataset.open, 'true');
-  b.click();
-  assert.equal(b.getAttribute('aria-expanded'), 'false');
+test('dock menu: one key per step, each panel links to its sections, only one stays open', () => {
+  const w = open('tools/'), d = w.document, menus = [...d.querySelectorAll('nav.dock .menu')];
+  assert.equal(menus.length, 3);
+  assert.equal(d.querySelectorAll('nav.dock .panel li a').length, 8, 'every section is reachable from the dock');
+  assert.ok(menus[1].querySelector('summary').classList.contains('on'), 'the current step is marked');
+  menus[0].open = true; menus[2].open = true; menus[2].dispatchEvent(new w.Event('toggle'));
+  assert.equal(menus[0].open, false);
 });
