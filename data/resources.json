@@ -1283,6 +1283,31 @@
         "rag",
         "research"
       ]
+    },
+    {
+      "id": "orkas",
+      "name": "Orkas",
+      "type": "tool",
+      "category": "open-source-assistant",
+      "summary": "Local-first desktop workspace for macOS and Windows that coordinates repository tasks across specialist agents and supported local coding CLIs.",
+      "url": "https://orkas.ai/",
+      "repo": "https://github.com/Orkas-AI/Orkas",
+      "openSource": true,
+      "license": "MIT",
+      "cost": "free-software",
+      "costUrl": "https://orkas.ai/pricing/",
+      "level": [
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-11",
+      "notes": "Project materials are stored locally by default. Model providers and optional services may charge for usage.",
+      "tags": [
+        "agent",
+        "desktop",
+        "local-first",
+        "open-source"
+      ]
     }
   ]
 }

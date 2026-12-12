@@ -5,7 +5,7 @@ Coding agents, local models, MCP, agent frameworks, browser automation, testing 
 
 > The AI tooling landscape changes weekly. Products get renamed, restricted, archived or acquired. Read the **Notes and caveats** under each table before choosing a tool.
 
-**30 entries.** Source of truth: [data/resources.json](../data/resources.json). To add or correct an entry, see [CONTRIBUTING.md](../CONTRIBUTING.md).
+**31 entries.** Source of truth: [data/resources.json](../data/resources.json). To add or correct an entry, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Terminal coding agents
 
@@ -49,11 +49,13 @@ Coding agents, local models, MCP, agent frameworks, browser automation, testing 
 | **Cline** | Open-source coding agent for the editor with permissioned file edits and command execution. | Yes (Apache-2.0) | Free software¹ | beginner, intermediate, advanced | [site](https://cline.bot/) · [docs](https://docs.cline.bot/cline-overview) · [repo](https://github.com/cline/cline) | 2026-12-09 |
 | **Continue** | Open-source assistant for IDEs and CI with configurable models and rules. | Yes (Apache-2.0) | Free software¹ | beginner, intermediate, advanced | [site](https://www.continue.dev/) · [docs](https://docs.continue.dev/) · [repo](https://github.com/continuedev/continue) | 2026-12-09 |
 | **goose** | Open-source, extensible AI agent that installs, executes, edits and tests with any LLM. | Yes (Apache-2.0) | Free software¹ | intermediate, advanced | [site](https://goose-docs.ai/) · [repo](https://github.com/aaif-goose/goose) | 2026-12-09 |
+| **Orkas** | Local-first desktop workspace for macOS and Windows that coordinates repository tasks across specialist agents and supported local coding CLIs. | Yes (MIT) | Free software¹ | intermediate | [site](https://orkas.ai/) · [repo](https://github.com/Orkas-AI/Orkas) · [pricing](https://orkas.ai/pricing/) | 2026-12-11 |
 | **Roo Code** ⚠ archived | Editor-based multi-mode coding agent. Its repository is archived (read-only). | Yes (Apache-2.0) | Free software¹ | intermediate, advanced | [site](https://roocodeinc.github.io/Roo-Code/) · [repo](https://github.com/RooCodeInc/Roo-Code) | 2026-12-09 |
 
 <details><summary>Notes and caveats</summary>
 
 - **goose:** Repository now lives under aaif-goose (previously block/goose).
+- **Orkas:** Project materials are stored locally by default. Model providers and optional services may charge for usage.
 - **Roo Code:** GitHub reports the repository as archived (last push 2026-05-15). Listed for awareness and migration, not as a recommendation.
 
 </details>
