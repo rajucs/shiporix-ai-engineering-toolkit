@@ -37,6 +37,51 @@
     pre.append(b);
   });
 
+  // motion: only where the browser can watch scrolling and the reader has not asked for less of it
+  const calm = !('IntersectionObserver' in window) || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (!calm) {
+    const countUp = (el) => { const end = +el.dataset.count, t0 = performance.now(); const tick = (t) => { const p = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(end * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+    $$('[data-count]').forEach(countUp);
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+    $$('.reveal').forEach((el) => { el.classList.add('wait'); io.observe(el); });
+
+    // the illustrated session types itself once
+    const lines = $$('.term-body > div');
+    if (lines.length) {
+      const texts = lines.map((l) => l.textContent);
+      $('.term-body').style.minHeight = `${$('.term-body').offsetHeight}px`;
+      lines.forEach((l) => { l.textContent = '\u00a0'; });
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      (async () => { for (let i = 0; i < lines.length; i++) { if (lines[i].className === 'cmd') { lines[i].textContent = ''; for (const ch of texts[i]) { lines[i].textContent += ch; await wait(24); } } else lines[i].textContent = texts[i]; await wait(320); } })();
+    }
+
+    // cards light up under the mouse
+    document.addEventListener('pointermove', (e) => { const c = e.target.closest?.('.tile, .start, .stage'); if (!c || e.pointerType !== 'mouse') return; const r = c.getBoundingClientRect(); c.style.setProperty('--x', `${e.clientX - r.left}px`); c.style.setProperty('--y', `${e.clientY - r.top}px`); }, { passive: true });
+  }
+
+  // the Learn, Build, Ship line fills as you scroll
+  const journey = $('.journey');
+  if (journey) {
+    const fill = $('.fill', journey), steps = $$('.stage', journey);
+    const paint = () => { const r = journey.getBoundingClientRect(), mark = innerHeight * 0.7; fill.style.transform = `scaleY(${calm ? 1 : Math.max(0, Math.min(1, (mark - r.top) / r.height))})`; steps.forEach((s) => s.classList.toggle('on', calm || s.getBoundingClientRect().top < mark)); };
+    addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); paint();
+  }
+
+  // topics: without script every topic is listed; with it they become tabs
+  const topics = $('.topics');
+  if (topics) {
+    const panels = $$('.topic', topics), list = document.createElement('div');
+    list.className = 'tabs'; list.setAttribute('role', 'tablist');
+    const tabs = panels.map((p, i) => { const h = $('h3', p), b = document.createElement('button'); b.type = 'button'; b.id = `tab-${i}`; b.textContent = h.textContent; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', `panel-${i}`); p.id = `panel-${i}`; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); list.append(b); return b; });
+    const select = (n, focus) => { tabs.forEach((b, i) => { b.setAttribute('aria-selected', String(i === n)); b.tabIndex = i === n ? 0 : -1; panels[i].hidden = i !== n; }); if (focus) tabs[n].focus(); };
+    tabs.forEach((b, i) => { b.addEventListener('click', () => select(i)); b.addEventListener('keydown', (e) => { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (step) { e.preventDefault(); select((i + step + tabs.length) % tabs.length, true); } }); });
+    topics.before(list); topics.classList.add('tabbed');
+    // links elsewhere point at #t-<topic>: open that tab
+    const fromHash = () => { const n = panels.findIndex((p) => location.hash && p.querySelector(location.hash.replace(/[^#\w-]/g, ''))); if (n >= 0) { select(n); list.scrollIntoView?.({ block: 'center' }); } return n >= 0; };
+    if (!fromHash()) select(0);
+    addEventListener('hashchange', fromHash);
+  }
+
   // site search: command palette (Ctrl/Cmd+K or "/")
   const pal = $('#palette'), q = $('#q'), box = $('#results'), status = $('#pal-status');
   const triggers = $$('.search-btn');

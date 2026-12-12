@@ -340,28 +340,31 @@ ${fill(body, depth)}
     const goals = GOALS.map(([p, ic, title, desc], i) => { const [g, d] = bn ? BN_GOALS[i] : [title, desc]; return `<li><a class="start" href="__ROOT__${p}">${icon(ic)}<span><strong>${g}</strong><span class="muted">${d}</span></span></a></li>`; }).join('');
     const tiles = NAV.map(([p]) => { const [ic, title, count] = sectionInfo[p]; const b = BN_SECTIONS[p]; return `<a class="tile" href="${at(p)}">${icon(ic)}<h3>${bn ? b.title : title}</h3><p>${bn ? b.what : EXPLAIN[p][0]}</p><p class="use"><strong>${bn ? BN_UI.when : 'Use it when'}:</strong> ${bn ? b.when : EXPLAIN[p][1]}</p><span class="more">${bn ? BN_UI.open : count} <span aria-hidden="true">→</span></span></a>`; }).join('');
     const faq = bn ? BN_FAQ : FAQ;
-    const stats = [[counts.tools, bn ? 'টুল ও স্ট্যান্ডার্ড' : 'tools and specs'], [counts.prompts, bn ? 'প্রম্পট' : 'prompts'], [counts.apps, bn ? 'AI গাইড' : 'AI app guides'], [counts.examples, bn ? 'পরীক্ষিত উদাহরণ' : 'tested examples']].map(([n, l]) => `<li><strong>${n}</strong> <span>${l}</span></li>`).join('');
-    const body = `<section class="hero"><div class="wrap">
+    const stats = [[counts.tools, bn ? 'টুল ও স্ট্যান্ডার্ড' : 'tools and specs'], [counts.prompts, bn ? 'প্রম্পট' : 'prompts'], [counts.apps, bn ? 'AI গাইড' : 'AI app guides'], [counts.examples, bn ? 'পরীক্ষিত উদাহরণ' : 'tested examples']].map(([n, l]) => `<li><strong data-count="${n}">${n}</strong> <span>${l}</span></li>`).join('');
+    const session = [['cmd', '$ plan  "answer questions from our docs"'], ['dim', bn ? '  → রিকোয়ারমেন্ট প্রম্পট · আর্কিটেকচার সিদ্ধান্ত' : '  → requirements prompt · architecture decision'], ['cmd', '$ build --one-slice-at-a-time'], ['dim', bn ? '  → AGENTS.md পড়া হয়েছে · diff আপনি দেখেছেন' : '  → AGENTS.md loaded · diff reviewed by you'], ['cmd', '$ test'], ['ok', bn ? '  ✓ অনুমতি যাচাই, তারপর র‍্যাংকিং' : '  ✓ permissions filtered before ranking'], ['ok', bn ? '  ✓ প্রতিটি উৎস যাচাই' : '  ✓ every citation checked'], ['cmd', '$ ship  --with-rollback'], ['ok', bn ? '  ✓ চেকলিস্ট শেষ। রিলিজ।' : '  ✓ checklist done. Released.']];
+    const terminal = `<figure class="term"><figcaption><i></i><i></i><i></i>${bn ? 'উদাহরণ · আইডিয়া থেকে রিলিজ' : 'Illustration · from idea to release'}</figcaption><div class="term-body">${session.map(([c, line]) => `<div class="${c}">${esc(line)}</div>`).join('')}</div></figure>`;
+    const body = `<section class="hero"><div class="blob a"></div><div class="blob b"></div><div class="wrap"><div class="hero-grid"><div>
   <p class="eyebrow">${bn ? 'ওপেন-সোর্স AI ইঞ্জিনিয়ারিং টুলকিট' : 'Open-source AI engineering toolkit'}</p>
   <h1>${t.h1}</h1>
   <p class="lead">${t.lead}</p>
   <button class="hero-search search-btn" type="button" aria-haspopup="dialog" aria-controls="palette"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sb-text">${bn ? BN_UI.searchLong : EN_UI.searchLong}</span><kbd class="sb-kbd" aria-hidden="true">⌘K</kbd></button>
   <p class="cta"><a class="btn" href="#route">${t.start}</a><a class="btn ghost" href="__ROOT__tools/">${t.browse}</a></p>
+</div>${terminal}</div>
   <ul class="stats">${stats}</ul>
 </div></section>
 <div class="wrap">
-<section aria-labelledby="route"><h2 id="route">${t.journey}</h2><p class="sub">${t.journeySub}</p><ol class="route">${stages}</ol></section>
-<section aria-labelledby="where"><h2 id="where">${t.goals}</h2><p class="sub">${t.goalsSub}</p><ul class="starts">${goals}</ul></section>
-<section aria-labelledby="topics"><h2 id="topics">${bn ? 'বিষয় ধরে খুঁজুন' : 'Explore by topic'}</h2><p class="sub">${bn ? 'একটা কাজের সব প্রম্পট, ওয়ার্কফ্লো, টেমপ্লেট ও গাইড এক জায়গায়।' : 'Everything for one job in one place: prompts, workflows, templates and guides.'}</p>${topicCards(lang)}</section>
-<section aria-labelledby="all"><h2 id="all">${t.sections}</h2><div class="grid tiles">${tiles}</div></section>
-${bn ? '' : `<section aria-labelledby="trust" class="trust"><div><h2 id="trust">How we keep it honest</h2>
+<section aria-labelledby="route" class="reveal"><h2 id="route">${t.journey}</h2><p class="sub">${t.journeySub}</p><div class="journey"><div class="rail" aria-hidden="true"><div class="fill"></div></div><ol class="route">${stages}</ol></div></section>
+<section aria-labelledby="where" class="reveal"><h2 id="where">${t.goals}</h2><p class="sub">${t.goalsSub}</p><ul class="starts">${goals}</ul></section>
+<section aria-labelledby="topics" class="reveal"><h2 id="topics">${bn ? 'বিষয় ধরে খুঁজুন' : 'Explore by topic'}</h2><p class="sub">${bn ? 'একটা কাজের সব প্রম্পট, ওয়ার্কফ্লো, টেমপ্লেট ও গাইড এক জায়গায়।' : 'Everything for one job in one place: prompts, workflows, templates and guides.'}</p>${topicCards(lang)}</section>
+<section aria-labelledby="all" class="reveal"><h2 id="all">${t.sections}</h2><div class="grid tiles">${tiles}</div></section>
+${bn ? '' : `<section aria-labelledby="trust" class="trust reveal"><div><h2 id="trust">How we keep it honest</h2>
 <ul><li>Entries are checked against the official site or repository. Unknowns say <em>Not verified</em>. We never quote prices.</li>
 <li>One data file feeds the README, this website and the tests, so they cannot disagree.</li>
 <li>Only examples whose tests pass are called verified.</li></ul>
 <p><a class="btn ghost" href="${REPO}/issues/new/choose" rel="noopener">Suggest a resource or fix an error</a></p></div>
 <div><h2 id="fresh">Recently changed tools</h2><p class="muted">AI tooling moves fast. Check these caveats before you rely on them.</p>
 <ul class="flagged">${flagged.map((r) => `<li><a href="__ROOT__tools/#r-${esc(r.id)}"><strong>${esc(r.name)}</strong></a> <span class="badge warn">${esc(r.status)}</span><span class="muted small">${esc(r.notes)}</span></li>`).join('')}</ul></div></section>`}
-<section aria-labelledby="faq" class="faq"><h2 id="faq">${t.faqTitle}</h2>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
+<section aria-labelledby="faq" class="faq reveal"><h2 id="faq">${t.faqTitle}</h2>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
 </div>`;
     const site = { '@type': 'WebSite', name: 'Shiporix', alternateName: meta.projectTitle, url: siteUrl, inLanguage: ['en', 'bn'], description: meta.description, creator: { '@type': 'Person', name: meta.founder }, license: 'https://creativecommons.org/licenses/by/4.0/' };
     page({ path: bn ? 'bn/' : '', title: bn ? BN_HOME.title : 'Shiporix', description: bn ? BN_HOME.description : meta.description, body, depth: bn ? 1 : 0, lang, wide: true, jsonld: JSON.stringify(bn ? faqLd(faq) : site) });

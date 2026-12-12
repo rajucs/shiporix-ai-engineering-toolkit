@@ -165,6 +165,19 @@ test('header menus: Escape closes and returns focus, outside click closes', () =
   assert.equal(b.open, false);
 });
 
+test('home: topics become keyboard-friendly tabs; the page is complete without motion support', () => {
+  const dom = new JSDOM(readFileSync(join(out, 'index.html'), 'utf8'), { url: 'http://local/', runScripts: 'outside-only', pretendToBeVisual: true });
+  const w = dom.window, d = w.document; w.fetch = async () => ({ json: async () => [] }); w.eval(js);
+  const tabs = [...d.querySelectorAll('[role="tab"]')], panels = [...d.querySelectorAll('.topic')];
+  assert.equal(tabs.length, panels.length);
+  assert.deepEqual(panels.map((p) => p.hidden), panels.map((_, i) => i !== 0));
+  tabs[2].click();
+  assert.equal(panels[2].hidden, false); assert.equal(panels[0].hidden, true); assert.equal(tabs[2].getAttribute('aria-selected'), 'true');
+  key(w, tabs[2], 'ArrowRight'); assert.equal(d.activeElement, tabs[3]); assert.equal(panels[3].hidden, false);
+  assert.equal(d.querySelectorAll('.reveal.wait').length, 0, 'nothing is hidden when scroll cannot be observed');
+  assert.match(d.querySelector('.term-body').textContent, /checklist done/);
+});
+
 test('mobile menu toggles aria-expanded', () => {
   const w = open('tools/'), d = w.document, b = d.querySelector('.menu-btn'), nav = d.getElementById('nav');
   b.click();
