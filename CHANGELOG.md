@@ -4,6 +4,11 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 
 ## [Unreleased]
 
+### Added
+- Website redesign: Learn / Build / Ship route, task shortcuts, "what / when / how" box on section pages, FAQ.
+- Bangla pages under `/bn/` (home and eight section pages) with a language switch; articles stay in English. Text lives in `scripts/i18n-bn.mjs`.
+- SEO: hreflang pairs, breadcrumb, article and FAQ structured data, sitemap language alternates.
+
 ## [0.1.0] - 2026-12-12
 
 First release. Foundation merged to `main` via PR #6.
