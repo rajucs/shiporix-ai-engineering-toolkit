@@ -11,7 +11,7 @@ Help developers, students, startups and teams learn, build, validate and ship re
 The differentiator is **the path from AI-generated prototype to reliable, secure, maintainable production software**. This is a toolkit (resources, prompts, workflows, templates, tested examples), not another list of links.
 
 Philosophy: AI accelerates engineering; it does not remove the need for engineering knowledge.
-- Website Bangla text lives in `scripts/i18n-bn.mjs`. When you add a prompt, workflow, guide, template, path or example, add its Bangla title and description there (tests fail otherwise).
+- Website Bangla text lives in `scripts/i18n-bn.mjs`. When you add a prompt, workflow, guide, template, path or example, add its Bangla title and description there, and add the page to a topic in `scripts/topics.mjs` (tests fail otherwise).
 
 ## Owner and repository
 

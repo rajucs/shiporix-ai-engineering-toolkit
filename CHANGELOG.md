@@ -6,6 +6,7 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 
 ### Added
 - Website redesign: Learn / Build / Ship route, task shortcuts, "what / when / how" box on section pages, FAQ.
+- Header menu grouped as Learn / Build / Ship; topic hubs that link prompts, workflows, templates and guides (`scripts/topics.mjs`); related links and a module sidebar on articles; "Start here" highlights.
 - Bangla pages under `/bn/` (home and eight section pages) with a language switch; articles stay in English. Text lives in `scripts/i18n-bn.mjs`.
 - SEO: hreflang pairs, breadcrumb, article and FAQ structured data, sitemap language alternates.
 

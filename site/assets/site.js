@@ -14,6 +14,13 @@
   applyTheme(document.documentElement.dataset.theme || 'light');
   tb.addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(t); try { localStorage.setItem('shiporix:theme', t); } catch { /* ignore */ } });
 
+  // header menus: native <details>; here we add Esc, outside click and one-open-at-a-time
+  const menus = $$('.menu');
+  const closeMenus = (except) => menus.forEach((m) => { if (m !== except) m.open = false; });
+  menus.forEach((m) => m.addEventListener('toggle', () => { if (m.open) closeMenus(m); }));
+  document.addEventListener('click', (e) => { closeMenus(e.target.closest('.menu')); });
+  document.addEventListener('keydown', (e) => { const m = menus.find((x) => x.open); if (e.key === 'Escape' && m) { m.open = false; $('summary', m).focus(); } });
+
   // mobile menu
   const mb = $('.menu-btn'), nav = $('#nav');
   mb.addEventListener('click', () => { const open = nav.dataset.open !== 'true'; nav.dataset.open = String(open); mb.setAttribute('aria-expanded', String(open)); });

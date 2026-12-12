@@ -7,6 +7,7 @@ import { join, posix, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
 import { BN_NAV, BN_UI, BN_HOME, BN_STAGES, BN_GOALS, BN_SECTIONS, BN_ITEMS, BN_FAQ } from './i18n-bn.mjs';
+import { TOPICS, FEATURED } from './topics.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const REPO = 'https://github.com/rajucs/shiporix-ai-engineering-toolkit';
@@ -72,6 +73,9 @@ const EXPLAIN = {
 };
 const explain = (dir, ui = { what: 'What it is', when: 'When to use it', how: 'How to use it' }, row = EXPLAIN[dir]) => `<dl class="explain">${[[ui.what, row[0]], [ui.when, row[1]], [ui.how, row[2]]].map(([t, d]) => `<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`;
 const EN_UI = { skip: 'Skip to content', search: 'Search', searchLong: 'Search tools, prompts, workflows, guides…', searchLabel: 'Search tools, prompts, workflows and guides', menu: 'Menu', dark: 'Dark theme', navLabel: 'Main', move: 'to move', openKey: 'to open', closeKey: 'to close', empty: '' };
+// header menu: the same three steps as the home page route
+const GROUPS = [['Learn', ['learning-paths/', 'resources/', 'ai-applications/']], ['Build', ['tools/', 'prompts/', 'templates/']], ['Ship', ['workflows/', 'examples/']]];
+const SECTION_ICON = { 'tools/': 'tools', 'prompts/': 'prompts', 'workflows/': 'workflows', 'ai-applications/': 'apps', 'templates/': 'templates', 'learning-paths/': 'paths', 'resources/': 'resources', 'examples/': 'examples' };
 const BN_PAGES = ['', ...NAV.map(([p]) => p)]; // every English path listed here has a Bangla twin under bn/
 const ld = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const COST = { 'free-software': 'Free software', 'free-to-read': 'Free to read', 'see-vendor': 'See vendor' };
@@ -128,7 +132,9 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
   const tplFiles = readdirSync(join(ROOT, 'templates')).filter((f) => f !== 'README.md').sort();
   const tplIdx = parseTable(read('templates/README.md'));
   const tplDesc = new Map(); for (const r of tplIdx.rows) for (const m of r[0].matchAll(/\]\(([^)]+)\)/g)) tplDesc.set(m[1], plain(r[1]));
-  const tplTitle = (f) => (f.endsWith('.md') && !DOC_TEMPLATES.has(f) ? firstH1(read(`templates/${f}`), f) : DOC_TEMPLATES.has(f) ? firstH1(read(`templates/${f}`), f) : f);
+  // some templates open with a fill-in heading such as "ADR-{{NUMBER}}"; give those a readable name
+  const TPL_NAMES = { 'prd.md': 'Product requirements (PRD)', 'adr.md': 'Architecture decision record (ADR)', 'pull-request-template.md': 'Pull request description' };
+  const tplTitle = (f) => TPL_NAMES[f] || (f.endsWith('.md') ? firstH1(read(`templates/${f}`), f) : f);
   const exIdx = section('examples'); // README index only; code lives on GitHub
 
   // --- link rewriting from repo-relative Markdown links to site pages or GitHub ---
@@ -153,6 +159,33 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
     return `${REPO}/${isDir ? 'tree' : 'blob'}/main/${p}${h}`;
   }
 
+  // --- cross-links between modules ---
+  const KIND = { prompts: ['Prompt', 'প্রম্পট', 'prompts'], workflows: ['Workflow', 'ওয়ার্কফ্লো', 'workflows'], 'ai-applications': ['Guide', 'গাইড', 'apps'], templates: ['Template', 'টেমপ্লেট', 'templates'], 'learning-paths': ['Path', 'শেখার পথ', 'paths'], examples: ['Example', 'উদাহরণ', 'examples'], tools: ['Tools', 'টুল', 'tools'] };
+  function ref(path, lang = 'en') {
+    const bn = lang === 'bn';
+    const [dir, rest] = [path.split('/')[0], path.slice(path.indexOf('/') + 1).replace(/\/$/, '')];
+    const [en, b, ic] = KIND[dir];
+    let title, href = `__ROOT__${path}`;
+    if (dir === 'tools') title = CAT[rest.replace('#g-', '')];
+    else if (dir === 'examples') { title = bn ? BN_ITEMS['examples/'][rest][0] : rest; href = `${REPO}/tree/main/examples/${rest}`; }
+    else {
+      const file = (dir === 'templates' ? tplFiles : S[{ prompts: 'prompts', workflows: 'workflows', 'ai-applications': 'apps', 'learning-paths': 'paths' }[dir]].files).find((f) => slugify(dir === 'templates' ? f : f.replace(/\.md$/, '')) === rest);
+      if (!file) throw new Error(`topics.mjs: no page for ${path}`);
+      title = bn ? BN_ITEMS[`${dir}/`][file][0] : dir === 'templates' ? tplTitle(file) : firstH1(read(`${dir}/${file}`), file);
+    }
+    return { path, title: title.replace(/^(Workflow|Learning path):\s*/, ''), href, kind: bn ? b : en, icon: ic };
+  }
+  const refLink = (r) => `<a href="${r.href}"><span class="kind">${r.kind}</span>${esc(r.title)}</a>`;
+  function related(path) {
+    const mine = TOPICS.filter((t) => t.links.includes(path));
+    const dir = path.split('/')[0];
+    const all = [...new Set(mine.flatMap((t) => t.links))].filter((p) => p !== path);
+    all.sort((a, b) => a.startsWith(dir + '/') - b.startsWith(dir + '/')); // other modules first
+    if (!all.length) return '';
+    return `<aside class="related" aria-labelledby="rel"><h2 id="rel">Keep going: related pages</h2><p class="muted small">Topic: ${mine.map((t) => `<a href="__ROOT__#t-${t.id}">${t.en}</a>`).join(' · ')}</p><ul>${all.slice(0, 6).map((p) => `<li>${refLink(ref(p))}</li>`).join('')}</ul></aside>`;
+  }
+  const topicCards = (lang) => `<div class="topics">${TOPICS.map((t) => `<section class="topic" aria-labelledby="t-${t.id}"><h3 id="t-${t.id}">${lang === 'bn' ? t.bn : t.en}</h3><ul>${t.links.map((p) => `<li>${refLink(ref(p, lang))}</li>`).join('')}</ul></section>`).join('')}</div>`;
+
   // --- layout ---
   const root = (depth) => '../'.repeat(depth);
   const fill = (html, depth) => html.replaceAll('__ROOT__', root(depth) || './');
@@ -176,7 +209,8 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
     const switchTo = bn ? r + enPath : `${r}bn/${BN_PAGES.includes(enPath) ? enPath : section}`;
     const langLink = `<a class="lang" href="${switchTo || './'}" hreflang="${bn ? 'en' : 'bn'}" lang="${bn ? 'en' : 'bn'}">${bn ? 'English' : 'বাংলা'}</a>`;
     const quick = `<div role="group" aria-label="Browse">${items.map(([p, label]) => `<a role="option" id="qo-${p.replace(/\W/g, '')}" href="${base}${p}"><span class="o-main"><strong>${label}</strong></span></a>`).join('')}</div>`;
-    const nav = items.map(([p, label]) => `<li><a href="${base}${p}"${p === section ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
+    const nav = GROUPS.map(([en, dirs], i) => `<li><details class="menu s${i + 1}" name="mainnav"><summary${dirs.includes(section) ? ' class="on"' : ''}>${bn ? BN_STAGES[i][0] : en}</summary><div class="panel"><p class="panel-h">${bn ? BN_STAGES[i][1] : STAGES[i][1]}</p><ul>${dirs.map((p) => `<li><a href="${base}${p}"${p === section ? ' aria-current="page"' : ''}>${icon(SECTION_ICON[p])}<span><strong>${bn ? BN_SECTIONS[p].title : items.find(([x]) => x === p)[1]}</strong><span class="muted">${bn ? BN_SECTIONS[p].what : EXPLAIN[p][0]}</span></span></a></li>`).join('')}</ul></div></details></li>`).join('')
+      + `<li><a class="navlink" href="${base}#topics">${bn ? 'বিষয়' : 'Topics'}</a></li>`;
     const html = `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -318,6 +352,7 @@ ${fill(body, depth)}
 <div class="wrap">
 <section aria-labelledby="route"><h2 id="route">${t.journey}</h2><p class="sub">${t.journeySub}</p><ol class="route">${stages}</ol></section>
 <section aria-labelledby="where"><h2 id="where">${t.goals}</h2><p class="sub">${t.goalsSub}</p><ul class="starts">${goals}</ul></section>
+<section aria-labelledby="topics"><h2 id="topics">${bn ? 'বিষয় ধরে খুঁজুন' : 'Explore by topic'}</h2><p class="sub">${bn ? 'একটা কাজের সব প্রম্পট, ওয়ার্কফ্লো, টেমপ্লেট ও গাইড এক জায়গায়।' : 'Everything for one job in one place: prompts, workflows, templates and guides.'}</p>${topicCards(lang)}</section>
 <section aria-labelledby="all"><h2 id="all">${t.sections}</h2><div class="grid tiles">${tiles}</div></section>
 ${bn ? '' : `<section aria-labelledby="trust" class="trust"><div><h2 id="trust">How we keep it honest</h2>
 <ul><li>Entries are checked against the official site or repository. Unknowns say <em>Not verified</em>. We never quote prices.</li>
@@ -334,7 +369,8 @@ ${bn ? '' : `<section aria-labelledby="trust" class="trust"><div><h2 id="trust">
     // Bangla section pages: explanation in Bangla, links to the English articles
     const list = (dir) => Object.entries(BN_ITEMS[dir]).map(([file, [title, desc]]) => {
       const href = dir === 'examples/' ? `${REPO}/tree/main/examples/${file}` : dir === 'templates/' ? `__ROOT__templates/${slugify(file)}/` : `__ROOT__${dir}${slugify(file.replace(/\.md$/, ''))}/`;
-      return `<a class="tile" href="${href}">${icon(sectionInfo[dir][0])}<h2>${esc(title)}</h2><p>${esc(desc)}</p><span class="more">${BN_UI.english} <span aria-hidden="true">→</span></span></a>`;
+      const hot = FEATURED.includes(`${dir}${slugify(file.replace(/\.md$/, ''))}/`) || (dir === 'templates/' && FEATURED.includes(`${dir}${slugify(file)}/`));
+      return `<a class="tile${hot ? ' hot' : ''}" href="${href}">${hot ? '<span class="flag">এখান থেকে শুরু</span>' : ''}${icon(sectionInfo[dir][0])}<h2>${esc(title)}</h2><p>${esc(desc)}</p><span class="more">${BN_UI.english} <span aria-hidden="true">→</span></span></a>`;
     });
     const catCards = (order, dir) => order.filter((c) => data.some((r) => r.category === c && (dir === 'resources/') === (r.type === 'learning'))).map((c) => { const inCat = data.filter((r) => r.category === c && (dir === 'resources/') === (r.type === 'learning')); return `<a class="tile" href="__ROOT__${dir}#g-${c}"><h2>${CAT[c]}</h2><p>${inCat.slice(0, 4).map((r) => esc(r.name)).join(', ')}${inCat.length > 4 ? ' …' : ''}</p><span class="more">${inCat.length}টি দেখুন <span aria-hidden="true">→</span></span></a>`; });
     for (const [p] of NAV) {
@@ -364,15 +400,17 @@ ${bn ? '' : `<section aria-labelledby="trust" class="trust"><div><h2 id="trust">
       const row = sec.byFile.get(f); const title = firstH1(md, slug);
       const desc = row ? cellsToDesc(row) : title;
       const status = (md.match(/Status: \*\*([A-Za-z]+)\*\*/) || [])[1];
-      cards.push(`<a class="tile" href="__ROOT__${dir}/${slug}/">${icon(ICON_KEY[dir])}<h2>${esc(title)}</h2><p>${esc(desc)}</p>${status ? `<span class="badge ${status === 'Verified' ? 'ok' : ''}">${status}</span>` : ''}</a>`);
+      const hot = FEATURED.includes(`${dir}/${slug}/`);
+      cards[hot ? 'unshift' : 'push'](`<a class="tile${hot ? ' hot' : ''}" href="__ROOT__${dir}/${slug}/">${hot ? '<span class="flag">Start here</span>' : ''}${icon(ICON_KEY[dir])}<h2>${esc(title)}</h2><p>${esc(desc)}</p>${status ? `<span class="badge ${status === 'Verified' ? 'ok' : ''}">${status}</span>` : ''}</a>`);
       const html = makeMarkdown(src, links).parse(stripFirstH1(md));
       const heads = [...html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '')]);
       const toc = heads.length >= 3 ? `<nav class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>${heads.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>` : '';
       const mins = Math.max(1, Math.round(md.split(/\s+/).length / 200));
       const prev = order[i - 1], next = order[i + 1];
       const pager = prev || next ? `<nav class="pager" aria-label="More in ${esc(label)}">${prev ? `<a class="pg prev" href="__ROOT__${dir}/${prev.slug}/"><span class="muted small">Previous</span><strong>${esc(prev.title)}</strong></a>` : '<span></span>'}${next ? `<a class="pg next" href="__ROOT__${dir}/${next.slug}/"><span class="muted small">Next</span><strong>${esc(next.title)}</strong></a>` : '<span></span>'}</nav>` : '';
+      const side = `<nav class="side" aria-label="All ${esc(label)}"><p class="toc-h">All ${esc(label)}</p><ul>${order.map((o) => `<li><a href="__ROOT__${dir}/${o.slug}/"${o.slug === slug ? ' aria-current="page"' : ''}>${esc(o.title)}</a></li>`).join('')}</ul></nav>`;
       const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="__ROOT__${dir}/">${label}</a> <span aria-hidden="true">/</span> <span>${esc(title)}</span></nav>
-<div class="doc-layout"><div><article class="doc"><h1>${esc(title)}</h1><p class="meta">${status ? `<span class="badge ${status === 'Verified' ? 'ok' : ''}">${status}</span> ` : ''}<span class="muted">${mins} min read</span> <span class="muted" aria-hidden="true">·</span> <a href="${REPO}/blob/main/${src}" rel="noopener">Edit on GitHub</a></p>${html}</article>${pager}</div>${toc}</div>`;
+<div class="doc-layout">${side}<div><article class="doc"><h1>${esc(title)}</h1><p class="meta">${status ? `<span class="badge ${status === 'Verified' ? 'ok' : ''}">${status}</span> ` : ''}<span class="muted">${mins} min read</span> <span class="muted" aria-hidden="true">·</span> <a href="${REPO}/blob/main/${src}" rel="noopener">Edit on GitHub</a></p>${html}</article>${related(`${dir}/${slug}/`)}${pager}</div>${toc}</div>`;
       page({ jsonld: JSON.stringify({ '@type': 'TechArticle', headline: title, inLanguage: 'en', url: `${siteUrl}${dir}/${slug}/`, author: { '@type': 'Person', name: meta.founder } }), path: `${dir}/${slug}/`, title, description: (md.match(/## (?:Objective|Purpose|Why it matters)\n+([^\n]+)/) || [, desc])[1].slice(0, 200), body, depth: 2 });
       search.push({ t: title, s: desc, u: `${dir}/${slug}/`, k: label, b: BN_ITEMS[`${dir}/`]?.[f]?.join(' ') });
     }
@@ -396,8 +434,9 @@ ${bn ? '' : `<section aria-labelledby="trust" class="trust"><div><h2 id="trust">
     const body = isDoc
       ? `${crumbs}<article class="doc"><h1>${esc(title)}</h1>${makeMarkdown(src, links).parse(stripFirstH1(raw))}</article><p><a class="btn ghost" href="__ROOT__downloads/${esc(f)}" download>Download ${esc(f)}</a></p>`
       : `${crumbs}<h1>${esc(title)}</h1><p class="lead">${esc(desc)}</p><p class="note">Replace every <code>{{PLACEHOLDER}}</code> and fake value. Never commit real credentials.</p><p class="cta"><a class="btn ghost" href="__ROOT__downloads/${esc(f)}" download>Download ${esc(f)}</a></p><pre class="raw" data-lang="${lang}"><code>${esc(raw)}</code></pre>`;
-    page({ path: `templates/${slug}/`, title: isDoc ? title : `${title} Template`, description: (isDoc ? desc : `${desc}. Copy-ready template from the Shiporix toolkit, MIT licensed.`).slice(0, 200), body, depth: 2 });
-    if (!isDoc) tcards.push(`<a class="tile" href="__ROOT__templates/${slug}/">${icon('templates')}<h2>${esc(title)}</h2><p>${esc(desc)}</p><span class="muted">${esc(f)}</span></a>`);
+    page({ path: `templates/${slug}/`, wide: false, title: isDoc ? title : `${title} Template`, description: (isDoc ? desc : `${desc}. Copy-ready template from the Shiporix toolkit, MIT licensed.`).slice(0, 200), body: body + related(`templates/${slug}/`), depth: 2 });
+    const hot = FEATURED.includes(`templates/${slug}/`);
+    if (!isDoc) tcards[hot ? 'unshift' : 'push'](`<a class="tile${hot ? ' hot' : ''}" href="__ROOT__templates/${slug}/">${hot ? '<span class="flag">Start here</span>' : ''}${icon('templates')}<h2>${esc(title)}</h2><p>${esc(desc)}</p><span class="muted">${esc(f)}</span></a>`);
     search.push({ t: title, s: desc, u: `templates/${slug}/`, k: 'Template', b: BN_ITEMS['templates/'][f]?.join(' ') });
   }
   const mcpGuide = `<p>See also the <a href="__ROOT__templates/mcp-config-md/">MCP configuration guide</a>.</p>`;

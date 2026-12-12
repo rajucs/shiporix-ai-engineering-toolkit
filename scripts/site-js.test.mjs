@@ -157,6 +157,14 @@ test('theme toggle flips data-theme, aria-pressed and persists the choice', () =
   assert.equal(d.documentElement.dataset.theme, 'light');
 });
 
+test('header menus: Escape closes and returns focus, outside click closes', () => {
+  const w = open('tools/'), d = w.document, [a, b] = d.querySelectorAll('.menu');
+  a.open = true; key(w, d, 'Escape');
+  assert.equal(a.open, false); assert.equal(d.activeElement, a.querySelector('summary'));
+  b.open = true; d.querySelector('h1').dispatchEvent(new w.Event('click', { bubbles: true }));
+  assert.equal(b.open, false);
+});
+
 test('mobile menu toggles aria-expanded', () => {
   const w = open('tools/'), d = w.document, b = d.querySelector('.menu-btn'), nav = d.getElementById('nav');
   b.click();
