@@ -324,3 +324,14 @@ body { padding-left: 108px; }
 }
 @keyframes flip { from { opacity: 0; transform: perspective(900px) rotateX(-32deg) translateY(24px); } }
 @media (prefers-reduced-motion: reduce) { .panel, .panel li { animation: none !important; } .key, .key:hover { transform: none; } }
+
+/* vibe meter */
+.term-body { min-height: 250px; }
+.term-body .warn { color: #ffd166; }
+.vibe { display: none; margin-top: 26px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
+.js .vibe { display: block; }
+.vibe label { display: block; font-weight: 700; font-size: .92rem; }
+.vibe input { width: 100%; margin: 10px 0 2px; accent-color: var(--accent); cursor: pointer; }
+.vibe-ends { display: flex; justify-content: space-between; margin: 0; font-size: .78rem; color: var(--muted); }
+.lost { text-align: center; padding: 40px 0; } .lost .lead { margin-inline: auto; }
+.lost-n { margin: 0; font-size: clamp(5rem, 18vw, 10rem); font-weight: 800; line-height: 1; color: var(--accent-soft); -webkit-text-stroke: 2px var(--accent); }

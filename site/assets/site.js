@@ -27,11 +27,16 @@
     b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
     b.addEventListener('click', async () => {
       const text = pre.querySelector('code').textContent;
-      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Press Ctrl+C'; const r = document.createRange(); r.selectNodeContents(pre.querySelector('code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied. Read before pasting.'; } catch { b.textContent = 'Press Ctrl+C'; const r = document.createRange(); r.selectNodeContents(pre.querySelector('code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
       setTimeout(() => { b.textContent = 'Copy'; }, 1800);
     });
     pre.append(b);
   });
+
+  // vibe meter: slide between four illustrated sessions
+  let typingOff = false, stopTyping = () => {};
+  const vibe = $('#vibe');
+  if (vibe) vibe.addEventListener('input', () => { stopTyping(); const n = +vibe.value; $$('.term-body').forEach((t) => { t.hidden = +t.dataset.level !== n; }); vibe.setAttribute('aria-valuetext', vibe.dataset.names.split('|')[n]); });
 
   // motion: only where the browser can watch scrolling and the reader has not asked for less of it
   const calm = !('IntersectionObserver' in window) || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -42,13 +47,14 @@
     $$('.reveal').forEach((el) => { el.classList.add('wait'); io.observe(el); });
 
     // the illustrated session types itself once
-    const lines = $$('.term-body > div');
+    const lines = $$('.term-body:not([hidden]) > div');
     if (lines.length) {
       const texts = lines.map((l) => l.textContent);
       $('.term-body').style.minHeight = `${$('.term-body').offsetHeight}px`;
       lines.forEach((l) => { l.textContent = '\u00a0'; });
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-      (async () => { for (let i = 0; i < lines.length; i++) { if (lines[i].className === 'cmd') { lines[i].textContent = ''; for (const ch of texts[i]) { lines[i].textContent += ch; await wait(24); } } else lines[i].textContent = texts[i]; await wait(320); } })();
+      (async () => { for (let i = 0; i < lines.length && !typingOff; i++) { if (lines[i].className === 'cmd') { lines[i].textContent = ''; for (const ch of texts[i]) { if (typingOff) break; lines[i].textContent += ch; await wait(24); } } else lines[i].textContent = texts[i]; await wait(320); } })();
+      stopTyping = () => { typingOff = true; lines.forEach((l, i) => { l.textContent = texts[i]; }); };
     }
 
     // cards light up under the mouse
@@ -107,7 +113,7 @@
       if (!words.every((w) => hay.includes(w))) return null;
       return { e, score: (t === term ? 6 : 0) + (t.startsWith(term) ? 4 : 0) + words.filter((w) => t.includes(w)).length * 2 + (e.k.toLowerCase().includes(term) ? 1 : 0) };
     }).filter(Boolean).sort((x, y) => y.score - x.score);
-    if (!scored.length) { box.innerHTML = pal.dataset.empty ? `<p class="pal-empty">${esc(pal.dataset.empty)}</p>` : `<p class="pal-empty">No results for <strong>${esc(q.value.trim())}</strong>. Try a tool name, a task such as "debugging", or a topic such as "MCP".</p>`; items = []; setActive(-1); status.textContent = 'No results'; return; }
+    if (!scored.length) { box.innerHTML = pal.dataset.empty ? `<p class="pal-empty">${esc(pal.dataset.empty)}</p>` : `<p class="pal-empty">No results for <strong>${esc(q.value.trim())}</strong>. grep came back empty-handed. Try a tool name, a task such as "debugging", or a topic such as "MCP".</p>`; items = []; setActive(-1); status.textContent = 'No results'; return; }
     const groups = new Map();
     for (const { e } of scored) { if (!groups.has(e.k)) groups.set(e.k, []); if (groups.get(e.k).length < 5) groups.get(e.k).push(e); }
     const kinds = [...groups.keys()].sort((a, b) => (KIND_ORDER.indexOf(a) + 99) % 99 - (KIND_ORDER.indexOf(b) + 99) % 99);
