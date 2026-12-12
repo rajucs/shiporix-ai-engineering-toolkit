@@ -1,13 +1,13 @@
 # Project status
 
-Last updated: 2026-12-11 · Default branch `main` is the only branch. Foundation merged via PR #6 (CI green on GitHub). Repository renamed to `rajucs/shiporix-ai-engineering-toolkit` (stars/forks/history preserved; old URL redirects). Auto-delete of merged branches is enabled.
+Last updated: 2026-12-12 · Default branch `main` is the only branch. Foundation merged via PR #6 (CI green on GitHub). Repository renamed to `rajucs/shiporix-ai-engineering-toolkit` (stars/forks/history preserved; old URL redirects). Auto-delete of merged branches is enabled.
 
 ## Completed
 - Website generator (Phase 3): 42 pages from the same data/Markdown; light theme by default; Ctrl/Cmd+K search palette; contents sidebar and pager on guides; tested (metadata, links, privacy, contrast, axe-core, JS behaviour). **Deployed to GitHub Pages** (live URL checked: all key pages, assets, sitemap return 200; 404 page works).
 - Phase 2 started: 3 learning paths, `examples/structured-output-guard`, social preview PNG (not yet uploaded to GitHub settings).
 - Licensing (LICENSE, LICENSE-CONTENT, LICENSING.md).
 - Phase 0 audit ([AUDIT.md](AUDIT.md)).
-- Data layer: `data/resources.json` (58 entries: 28 tools, 2 specs, 28 learning) + JSON Schema + validators + generator + tests.
+- Data layer: `data/resources.json` (59 entries: 29 tools, 2 specs, 28 learning) + JSON Schema + validators + generator + tests.
 - Pages: `tools/`, `resources/` (generated), `prompts/` (10), `workflows/` (5), `templates/` (9).
 - Governance: AGENTS.md, ROADMAP, CHANGELOG, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue forms, PR template, CI and weekly link-health workflows (**not yet run on GitHub**).
 - README and accessible SVG banner (rendered and checked in Chrome).
