@@ -14,6 +14,13 @@
   applyTheme(document.documentElement.dataset.theme || 'light');
   tb.addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(t); try { localStorage.setItem('shiporix:theme', t); } catch { /* ignore */ } });
 
+  // header menus: native <details>; here we add Esc, outside click and one-open-at-a-time
+  const menus = $$('.menu');
+  const closeMenus = (except) => menus.forEach((m) => { if (m !== except) m.open = false; });
+  menus.forEach((m) => m.addEventListener('toggle', () => { if (m.open) closeMenus(m); }));
+  document.addEventListener('click', (e) => { closeMenus(e.target.closest('.menu')); });
+  document.addEventListener('keydown', (e) => { const m = menus.find((x) => x.open); if (e.key === 'Escape' && m) { m.open = false; $('summary', m).focus(); } });
+
   // mobile menu
   const mb = $('.menu-btn'), nav = $('#nav');
   mb.addEventListener('click', () => { const open = nav.dataset.open !== 'true'; nav.dataset.open = String(open); mb.setAttribute('aria-expanded', String(open)); });
@@ -55,11 +62,11 @@
     if (!index) return;
     const words = term.split(/\s+/);
     const scored = index.map((e) => {
-      const t = e.t.toLowerCase(), hay = (e.t + ' ' + e.s + ' ' + e.k).toLowerCase();
+      const t = e.t.toLowerCase(), hay = (e.t + ' ' + e.s + ' ' + e.k + ' ' + (e.b || '')).toLowerCase();
       if (!words.every((w) => hay.includes(w))) return null;
       return { e, score: (t === term ? 6 : 0) + (t.startsWith(term) ? 4 : 0) + words.filter((w) => t.includes(w)).length * 2 + (e.k.toLowerCase().includes(term) ? 1 : 0) };
     }).filter(Boolean).sort((x, y) => y.score - x.score);
-    if (!scored.length) { box.innerHTML = `<p class="pal-empty">No results for <strong>${esc(q.value.trim())}</strong>. Try a tool name, a task such as "debugging", or a topic such as "MCP".</p>`; items = []; setActive(-1); status.textContent = 'No results'; return; }
+    if (!scored.length) { box.innerHTML = pal.dataset.empty ? `<p class="pal-empty">${esc(pal.dataset.empty)}</p>` : `<p class="pal-empty">No results for <strong>${esc(q.value.trim())}</strong>. Try a tool name, a task such as "debugging", or a topic such as "MCP".</p>`; items = []; setActive(-1); status.textContent = 'No results'; return; }
     const groups = new Map();
     for (const { e } of scored) { if (!groups.has(e.k)) groups.set(e.k, []); if (groups.get(e.k).length < 5) groups.get(e.k).push(e); }
     const kinds = [...groups.keys()].sort((a, b) => (KIND_ORDER.indexOf(a) + 99) % 99 - (KIND_ORDER.indexOf(b) + 99) % 99);

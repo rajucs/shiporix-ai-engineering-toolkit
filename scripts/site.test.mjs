@@ -7,6 +7,7 @@ import { JSDOM } from 'jsdom';
 import axe from 'axe-core';
 import { buildSite } from './build-site.mjs';
 import { load, ROOT } from './lib.mjs';
+import { BN_ITEMS } from './i18n-bn.mjs';
 
 const SITE = 'https://example.org/site/';
 const out = mkdtempSync(join(tmpdir(), 'shiporix-site-'));
@@ -26,7 +27,7 @@ test('every page has SEO and social metadata, one h1, lang, viewport', () => {
   for (const f of htmlFiles) {
     const d = dom(f).window.document, name = rel(f);
     assert.ok(d.title.length > 5, `${name}: title`);
-    assert.equal(d.documentElement.lang, 'en', name);
+    assert.equal(d.documentElement.lang, name.startsWith('bn/') ? 'bn' : 'en', name);
     assert.ok(d.querySelector('meta[name=viewport]'), `${name}: viewport`);
     assert.ok((d.querySelector('meta[name=description]')?.content || '').length >= 20, `${name}: description`);
     for (const p of ['og:title', 'og:description', 'og:image', 'og:url']) assert.ok(d.querySelector(`meta[property="${p}"]`), `${name}: ${p}`);
@@ -36,6 +37,35 @@ test('every page has SEO and social metadata, one h1, lang, viewport', () => {
   }
   const titles = htmlFiles.filter((f) => !f.endsWith('404.html')).map((f) => dom(f).window.document.title);
   assert.equal(new Set(titles).size, titles.length, 'duplicate page titles');
+});
+
+test('Bangla pages: paired with English by hreflang, in Bangla, and no item is left untranslated', () => {
+  const home = dom(join(out, 'index.html')).window.document;
+  assert.equal(home.querySelector('link[hreflang="bn"]').href, `${SITE}bn/`);
+  for (const f of htmlFiles.filter((f) => rel(f).startsWith('bn/'))) {
+    const d = dom(f).window.document, path = rel(f).replace(/index\.html$/, '');
+    assert.equal(d.querySelector('link[hreflang="bn"]').href, SITE + path, path);
+    assert.equal(d.querySelector('link[hreflang="en"]').href, SITE + path.slice(3), path);
+    assert.match(d.querySelector('h1').textContent, /[\u0980-\u09FF]/, `${path}: heading is Bangla`);
+    const en = dom(join(out, path.slice(3), 'index.html')).window.document;
+    assert.equal(en.querySelector('link[hreflang="bn"]').href, SITE + path, `${path}: English page links back`);
+  }
+  const dirs = { 'prompts/': 'prompts', 'workflows/': 'workflows', 'learning-paths/': 'learning-paths', 'ai-applications/': 'ai-applications', 'templates/': 'templates' };
+  for (const [key, dir] of Object.entries(dirs)) assert.deepEqual(Object.keys(BN_ITEMS[key]).sort(), readdirSync(join(ROOT, dir)).filter((f) => f !== 'README.md').sort(), `${key}: Bangla entries match the files`);
+  assert.deepEqual(Object.keys(BN_ITEMS['examples/']).sort(), readdirSync(join(ROOT, 'examples'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort());
+});
+
+test('every article is linked into a topic and offers related pages from other modules', () => {
+  const home = dom(join(out, 'index.html')).window.document;
+  for (const f of htmlFiles.map(rel).filter((p) => /^(prompts|workflows|ai-applications|learning-paths|templates)\/[^/]+\/index\.html$/.test(p))) {
+    const d = dom(join(out, f)).window.document, dir = f.split('/')[0];
+    assert.ok([...d.querySelectorAll('.related li a')].some((a) => !a.getAttribute('href').includes(`/${dir}/`)), `${f}: no related page from another module (add it to scripts/topics.mjs)`);
+    assert.ok([...home.querySelectorAll('.topic a')].some((a) => a.getAttribute('href') === './' + f.replace('index.html', '')), `${f}: not in a home topic`);
+  }
+});
+
+test('structured data on every page is valid JSON', () => {
+  for (const f of htmlFiles) for (const el of dom(f).window.document.querySelectorAll('script[type="application/ld+json"]')) assert.equal(JSON.parse(el.textContent)['@context'], 'https://schema.org', rel(f));
 });
 
 test('sitemap lists every indexable page and robots.txt points to it', () => {

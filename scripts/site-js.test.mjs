@@ -117,6 +117,15 @@ test('search palette: keyboard (arrows, Enter, Esc, Ctrl+K, "/") and focus retur
   assert.equal(pal.hidden, true);
 });
 
+test('search finds an article by its Bangla words', async () => {
+  const w = open('bn/'), d = w.document;
+  await tick();
+  type(w, openPalette(w), 'ডিবাগিং');
+  assert.ok([...d.querySelectorAll('#results a[role="option"]')].some((a) => a.getAttribute('href') === '../prompts/debugging/'));
+  type(w, d.getElementById('q'), 'zzzzzz');
+  assert.match(d.getElementById('results').textContent, /[\u0980-\u09FF]/);
+});
+
 test('search output escapes HTML from index entries (no injection)', async () => {
   const evil = JSON.stringify([{ t: '<img src=x onerror=alert(1)>', s: '<b>bold</b>', u: 'a/', k: '<i>k</i>' }]);
   const w = open('tools/', { searchIndex: evil }), d = w.document;
@@ -146,6 +155,14 @@ test('theme toggle flips data-theme, aria-pressed and persists the choice', () =
   assert.equal(w.localStorage.getItem('shiporix:theme'), 'dark');
   b.click();
   assert.equal(d.documentElement.dataset.theme, 'light');
+});
+
+test('header menus: Escape closes and returns focus, outside click closes', () => {
+  const w = open('tools/'), d = w.document, [a, b] = d.querySelectorAll('.menu');
+  a.open = true; key(w, d, 'Escape');
+  assert.equal(a.open, false); assert.equal(d.activeElement, a.querySelector('summary'));
+  b.open = true; d.querySelector('h1').dispatchEvent(new w.Event('click', { bubbles: true }));
+  assert.equal(b.open, false);
 });
 
 test('mobile menu toggles aria-expanded', () => {
