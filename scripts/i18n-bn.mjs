@@ -78,6 +78,7 @@ export const BN_ITEMS = {
   },
   'ai-applications/': {
     'ai-assisted-vs-ai-powered.md': ['AI দিয়ে কোড লেখা বনাম AI-চালিত অ্যাপ', 'মডেল যখন প্রোডাক্টের অংশ, তখন কী কী বদলায়।'],
+    'llm-fundamentals.md': ['LLM-এর মৌলিক ধারণা', 'অ্যাপ বানানোর আগে token, context, sampling ও hallucination বুঝুন।'],
     'structured-outputs.md': ['Structured output', 'মডেলের উত্তর কোডে ব্যবহারের আগে নিরাপদ করা।'],
     'tool-calling-and-agents.md': ['Tool calling ও এজেন্ট', 'ন্যূনতম অনুমতি ও মানুষের অনুমোদনসহ মডেলকে ক্ষমতা দেওয়া।'],
     'prompt-injection-and-data-safety.md': ['Prompt injection ও ডেটা সুরক্ষা', 'বিকৃত ইনপুট ধরে নিয়ে ডিজাইন, ডেটা ও গোপন key রক্ষা।'],
