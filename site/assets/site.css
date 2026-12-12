@@ -360,3 +360,7 @@ body { padding-left: 108px; }
 .foot-brand { display: flex; align-items: center; gap: 10px; color: #fff; } .foot-brand .mark { color: #a7b6d2; }
 .site-footer .lang { border-color: #34466b; }
 @media (max-width: 860px) { .site-footer { border-radius: 24px 24px 0 0; } .foot-cta { padding: 22px 18px; } }
+
+.key.s0 { --a: #b4531a; --b: #93400f; --depth: #5c2708; }
+.key[aria-current="page"] { outline: 3px solid var(--a); outline-offset: 4px; }
+@media (max-width: 860px) { .dock > ul { gap: 8px; padding-inline: 10px; } .key { width: 58px; } }

@@ -185,6 +185,7 @@ test('home: topics become keyboard-friendly tabs; the page is complete without m
 test('dock menu: one key per step, each panel links to its sections, only one stays open', () => {
   const w = open('tools/'), d = w.document, menus = [...d.querySelectorAll('nav.dock .menu')];
   assert.equal(menus.length, 3);
+  assert.equal(d.querySelector('nav.dock a.key.s0').getAttribute('href'), '../', 'Home is in the dock');
   assert.equal(d.querySelectorAll('nav.dock .panel li a').length, 8, 'every section is reachable from the dock');
   assert.ok(menus[1].querySelector('summary').classList.contains('on'), 'the current step is marked');
   menus[0].open = true; menus[2].open = true; menus[2].dispatchEvent(new w.Event('toggle'));
