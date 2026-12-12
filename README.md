@@ -32,11 +32,11 @@ AI can produce a working prototype in an afternoon. Turning it into software you
 | Section | What you get | Count |
 |---|---|---|
 | [AI tools directory](tools/README.md) | Coding agents, IDEs, local models, MCP, agent frameworks, browser automation, testing and security tools, each with licence, cost *link*, status and a `last verified` date | 31 entries |
-| [Learning resources](resources/README.md) | Official docs and free, reputable material for AI apps and engineering fundamentals | 31 entries |
+| [Learning resources](resources/README.md) | Official docs and free, reputable material for AI apps and engineering fundamentals | 38 entries |
 | [Prompt library](prompts/README.md) | Original prompts with objective, inputs, constraints, deliverables, validation and safety | 10 prompts |
 | [Workflows](workflows/README.md) | Step-by-step processes with approval checkpoints, failure modes and rollback | 5 workflows |
 | [Templates](templates/README.md) | AGENTS.md, CLAUDE.md, MCP config, env example, PRD, ADR, PR and review checklists | 9 templates |
-| [AI application guides](ai-applications/README.md) | Building software that *uses* models: structured outputs, tools and agents, prompt injection and data safety, retrieval, evaluation | 8 guides |
+| [AI application guides](ai-applications/README.md) | Building software that *uses* models: structured outputs, tools and agents, prompt injection and data safety, retrieval, evaluation | 12 guides |
 | [Learning paths](learning-paths/README.md) | Prerequisites, stages, exercises, mini-projects, self-assessment and completion criteria; no "expert in N days" promises | 3 paths |
 | [Examples](examples/README.md) | Small runnable examples with tests and a status line saying what was verified | 3 examples |
 
@@ -71,7 +71,7 @@ Easy first contributions: report a dead link, fix a licence or status, or sugges
 
 ## Roadmap
 
-Next: the remaining AI application guides (local inference, multimodal, cost, observability, human-in-the-loop), more learning paths, more tested examples, and the remaining prompts, workflows and templates. Details: [ROADMAP.md](ROADMAP.md) · Project memory for contributors and agents: [AGENTS.md](AGENTS.md) · Current state: [docs/STATUS.md](docs/STATUS.md) · [CHANGELOG](CHANGELOG.md).
+Next: the remaining AI application guides (multimodal), more learning paths, more tested examples, and the remaining prompts, workflows and templates. Details: [ROADMAP.md](ROADMAP.md) · Project memory for contributors and agents: [AGENTS.md](AGENTS.md) · Current state: [docs/STATUS.md](docs/STATUS.md) · [CHANGELOG](CHANGELOG.md).
 
 ## Project history
 
