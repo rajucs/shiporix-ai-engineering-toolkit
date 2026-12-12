@@ -10,7 +10,7 @@ const port = Number(process.env.PORT) || 8080;
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 createServer(async (req, res) => {
-  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/shiporix-ai-engineering-toolkit\//, '/'); // the published path prefix
   if (p.endsWith('/')) p += 'index.html';
   const file = normalize(join(dist, p));
   if (!file.startsWith(dist)) { res.writeHead(403).end('forbidden'); return; }

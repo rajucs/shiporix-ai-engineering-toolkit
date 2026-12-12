@@ -64,6 +64,14 @@ test('every article is linked into a topic and offers related pages from other m
   }
 });
 
+test('404 page works at any depth: every local address starts at the site root', () => {
+  const d = dom(join(out, '404.html')).window.document;
+  const local = [...d.querySelectorAll('a[href], link[rel="stylesheet"], link[rel="icon"], script[src]')].map((el) => el.getAttribute('href') ?? el.getAttribute('src')).filter((h) => !/^(https?:|#)/.test(h));
+  assert.ok(local.length > 10);
+  assert.deepEqual(local.filter((h) => !h.startsWith('/site/')), []);
+  assert.equal(d.body.dataset.root, '/site/');
+});
+
 test('structured data on every page is valid JSON', () => {
   for (const f of htmlFiles) for (const el of dom(f).window.document.querySelectorAll('script[type="application/ld+json"]')) assert.equal(JSON.parse(el.textContent)['@context'], 'https://schema.org', rel(f));
 });

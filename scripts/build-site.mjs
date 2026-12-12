@@ -195,7 +195,9 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
   const mark = `<svg class="mark" viewBox="0 0 40 40" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/><path d="M13 20h8" stroke="currentColor" stroke-width="2.5"/><circle cx="26" cy="20" r="5" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M23.5 20.5l2 2 3.5-4" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
   function page({ path, title, description, body, depth, h1Visible = true, jsonld = '', noindex = false, lang = 'en', wide = false }) {
-    const r = root(depth) || './';
+    // the 404 page is served at any address, so it cannot use relative paths
+    const lost = path === '404.html';
+    const r = lost ? new URL(siteUrl).pathname : root(depth) || './';
     const bn = lang === 'bn';
     const ui = bn ? BN_UI : EN_UI;
     const full = path === '' ? meta.projectTitle : bn && path === 'bn/' ? title : `${title} | Shiporix`;
@@ -269,7 +271,7 @@ ${graph.length ? `<script type="application/ld+json">${ld({ '@context': 'https:/
   </div>
 </div>
 <main id="main" class="${wide ? 'full' : 'wrap'}">
-${fill(body, depth)}
+${lost ? body.replaceAll('__ROOT__', r) : fill(body, depth)}
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="foot-cta"><div><p class="foot-big">${bn ? 'ভাইব অনেক হলো। এবার ঠিকমতো রিলিজ করুন।' : 'Enough vibes. Ship it properly.'}</p><p>${bn ? 'যে ধাপে আছেন, সেখান থেকেই শুরু করুন।' : 'Start from whichever step you are on.'}</p></div><p class="foot-actions"><a class="btn" href="${base}#route">${bn ? BN_HOME.start : 'Start here'}</a><a class="btn ghost" href="${REPO}" rel="noopener">${bn ? 'GitHub-এ দেখুন' : 'Star it on GitHub'}</a></p></div>
@@ -462,7 +464,7 @@ ${bn ? '' : `<section aria-labelledby="trust" class="trust reveal"><div><h2 id="
     body: `<p class="eyebrow">Runnable</p><h1>Examples</h1><div class="doc">${makeMarkdown('examples/README.md', links).parse(stripFirstH1(exIdx.t.intro))}</div>${explain('examples/')}<div class="grid tiles">${ex}</div><div class="doc">${makeMarkdown('examples/README.md', links).parse(exIdx.t.outro)}</div>` });
 
   // --- 404, assets, robots, sitemap, search index ---
-  page({ path: '404.html', title: 'Page not found', description: 'This page does not exist on the Shiporix site. Use the navigation to find the tools, prompts, workflows or templates.', depth: 0, noindex: true, body: `<div class="lost"><p class="lost-n" aria-hidden="true">404</p><h1>This page was hallucinated.</h1><p class="lead">Our citation check found no source for it. Try the <a href="./">home page</a> or the <a href="tools/">tools directory</a>.</p><p class="muted" lang="bn">এই পেজটা আসলে নেই, কেউ বানিয়ে বলেছে। <a href="bn/">বাংলা হোমপেজে যান</a>।</p></div>` });
+  page({ path: '404.html', title: 'Page not found', description: 'This page does not exist on the Shiporix site. Use the navigation to find the tools, prompts, workflows or templates.', depth: 0, noindex: true, body: `<div class="lost"><p class="lost-n" aria-hidden="true">404</p><h1>This page was hallucinated.</h1><p class="lead">Our citation check found no source for it. Try the <a href="__ROOT__">home page</a> or the <a href="__ROOT__tools/">tools directory</a>.</p><p class="muted" lang="bn">এই পেজটা আসলে নেই, কেউ বানিয়ে বলেছে। <a href="__ROOT__bn/">বাংলা হোমপেজে যান</a>।</p></div>` });
   cpSync(join(ROOT, 'site/assets'), join(out, 'assets'), { recursive: true });
   cpSync(join(ROOT, 'assets/social-preview.png'), join(out, 'assets/social-preview.png'));
   writeFileSync(join(out, '.nojekyll'), '');
