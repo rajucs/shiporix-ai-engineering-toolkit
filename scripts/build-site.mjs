@@ -269,12 +269,12 @@ ${graph.length ? `<script type="application/ld+json">${ld({ '@context': 'https:/
 <main id="main" class="${wide ? 'full' : 'wrap'}">
 ${fill(body, depth)}
 </main>
-<footer class="site-footer"><div class="wrap foot">
-  <div><p class="foot-brand">${mark}<strong>Shiporix</strong></p><p>${esc(meta.tagline)}</p><p class="muted">${esc(meta.brandLine)}</p></div>
-  <nav aria-label="${bn ? 'সব বিভাগ' : 'All sections'}"><ul>${items.map(([p, label]) => `<li><a href="${base}${p}">${label}</a></li>`).join('')}</ul></nav>
-  <div><p class="muted">${bn ? `${BN_UI.made} ${esc(meta.founder)}। ${BN_UI.footNote}` : `Created and maintained by ${esc(meta.founder)}. No tracking, no cookies.`}</p>
-  <p class="muted">Code: <a href="${REPO}/blob/main/LICENSE" rel="noopener">MIT</a> · Content: <a href="${REPO}/blob/main/LICENSE-CONTENT" rel="noopener">CC BY 4.0</a> · <a href="${REPO}/blob/main/LICENSING.md" rel="noopener">Licensing</a></p>
-  <p class="muted"><a href="${REPO}/issues/new/choose" rel="noopener">${bn ? BN_UI.suggest : 'Suggest a resource or report a correction'}</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md" rel="noopener">Contribute</a> · <a href="${REPO}/blob/main/SECURITY.md" rel="noopener">Security</a> · ${langLink}</p></div>
+<footer class="site-footer"><div class="wrap">
+  <div class="foot-cta"><div><p class="foot-big">${bn ? 'ভাইব অনেক হলো। এবার ঠিকমতো রিলিজ করুন।' : 'Enough vibes. Ship it properly.'}</p><p>${bn ? 'যে ধাপে আছেন, সেখান থেকেই শুরু করুন।' : 'Start from whichever step you are on.'}</p></div><p class="foot-actions"><a class="btn" href="${base}#route">${bn ? BN_HOME.start : 'Start here'}</a><a class="btn ghost" href="${REPO}" rel="noopener">${bn ? 'GitHub-এ দেখুন' : 'Star it on GitHub'}</a></p></div>
+  <nav class="foot-cols" aria-label="${bn ? 'সব বিভাগ' : 'All sections'}">${GROUPS.map(([en, dirs], i) => `<div class="fc s${i + 1}"><h2><span aria-hidden="true">${i + 1}</span>${bn ? BN_STAGES[i][0] : en}</h2><ul>${dirs.map((p) => `<li><a href="${base}${p}">${bn ? BN_SECTIONS[p].title : items.find(([x]) => x === p)[1]}</a></li>`).join('')}</ul></div>`).join('')}<div class="fc s4"><h2><span aria-hidden="true">#</span>${bn ? 'বিষয়' : 'Topics'}</h2><ul>${TOPICS.map((t) => `<li><a href="${base}#t-${t.id}">${bn ? t.bn : t.en}</a></li>`).join('')}</ul></div></nav>
+  <div class="foot-base"><p class="foot-brand">${mark}<strong>Shiporix</strong><span>${esc(meta.brandLine)}</span></p>
+  <p>${bn ? `${BN_UI.made} ${esc(meta.founder)}। কোনো ট্র্যাকিং বা কুকি নেই, চকলেটওয়ালাও না।` : `Created and maintained by ${esc(meta.founder)}. No tracking, no cookies. Not even the chocolate ones.`}</p>
+  <p>Code: <a href="${REPO}/blob/main/LICENSE" rel="noopener">MIT</a> · Content: <a href="${REPO}/blob/main/LICENSE-CONTENT" rel="noopener">CC BY 4.0</a> · <a href="${REPO}/blob/main/LICENSING.md" rel="noopener">Licensing</a> · <a href="${REPO}/issues/new/choose" rel="noopener">${bn ? BN_UI.suggest : 'Suggest or correct'}</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md" rel="noopener">Contribute</a> · <a href="${REPO}/blob/main/SECURITY.md" rel="noopener">Security</a> · ${langLink} · <a href="#main">${bn ? 'উপরে যান' : 'Back to top'}</a></p></div>
 </div></footer>
 <script src="${r}assets/site.js" defer></script>
 </body>
