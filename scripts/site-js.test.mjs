@@ -143,7 +143,7 @@ test('prompt pages get a Copy button that copies the prompt text', async () => {
   assert.ok(btn);
   btn.click(); await tick();
   assert.match(w.__copied, /Symptom: \{\{SYMPTOM\}\}/);
-  assert.equal(btn.textContent, 'Copied');
+  assert.match(btn.textContent, /^Copied/);
 });
 
 test('theme toggle flips data-theme, aria-pressed and persists the choice', () => {
@@ -165,10 +165,29 @@ test('header menus: Escape closes and returns focus, outside click closes', () =
   assert.equal(b.open, false);
 });
 
-test('mobile menu toggles aria-expanded', () => {
-  const w = open('tools/'), d = w.document, b = d.querySelector('.menu-btn'), nav = d.getElementById('nav');
-  b.click();
-  assert.equal(b.getAttribute('aria-expanded'), 'true'); assert.equal(nav.dataset.open, 'true');
-  b.click();
-  assert.equal(b.getAttribute('aria-expanded'), 'false');
+test('home: topics become keyboard-friendly tabs; the page is complete without motion support', () => {
+  const dom = new JSDOM(readFileSync(join(out, 'index.html'), 'utf8'), { url: 'http://local/', runScripts: 'outside-only', pretendToBeVisual: true });
+  const w = dom.window, d = w.document; w.fetch = async () => ({ json: async () => [] }); w.eval(js);
+  const tabs = [...d.querySelectorAll('[role="tab"]')], panels = [...d.querySelectorAll('.topic')];
+  assert.equal(tabs.length, panels.length);
+  assert.deepEqual(panels.map((p) => p.hidden), panels.map((_, i) => i !== 0));
+  tabs[2].click();
+  assert.equal(panels[2].hidden, false); assert.equal(panels[0].hidden, true); assert.equal(tabs[2].getAttribute('aria-selected'), 'true');
+  key(w, tabs[2], 'ArrowRight'); assert.equal(d.activeElement, tabs[3]); assert.equal(panels[3].hidden, false);
+  assert.equal(d.querySelectorAll('.reveal.wait').length, 0, 'nothing is hidden when scroll cannot be observed');
+  const shown = () => [...d.querySelectorAll('.term-body')].filter((t) => !t.hidden);
+  assert.equal(shown().length, 1); assert.match(shown()[0].textContent, /checklist done/);
+  const vibe = d.getElementById('vibe'); vibe.value = '0'; vibe.dispatchEvent(new w.Event('input'));
+  assert.equal(shown().length, 1); assert.match(shown()[0].textContent, /works on my machine/);
+  assert.equal(vibe.getAttribute('aria-valuetext'), 'Vibe coding');
+});
+
+test('dock menu: one key per step, each panel links to its sections, only one stays open', () => {
+  const w = open('tools/'), d = w.document, menus = [...d.querySelectorAll('nav.dock .menu')];
+  assert.equal(menus.length, 3);
+  assert.equal(d.querySelector('nav.dock a.key.s0').getAttribute('href'), '../', 'Home is in the dock');
+  assert.equal(d.querySelectorAll('nav.dock .panel li a').length, 8, 'every section is reachable from the dock');
+  assert.ok(menus[1].querySelector('summary').classList.contains('on'), 'the current step is marked');
+  menus[0].open = true; menus[2].open = true; menus[2].dispatchEvent(new w.Event('toggle'));
+  assert.equal(menus[0].open, false);
 });

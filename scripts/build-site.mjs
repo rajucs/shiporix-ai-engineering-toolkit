@@ -34,6 +34,9 @@ const ICONS = {
   templates: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
   paths: '<path d="M4 20c6 0 4-8 8-8s2-8 8-8"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/>',
   examples: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/>',
+  ship: '<path d="M12 3c4 2 6 6 5 11l-3 3h-4l-3-3C6 9 8 5 12 3z"/><circle cx="12" cy="10" r="1.8"/><path d="M9 17l-2 4M15 17l2 4M12 18v3"/>',
+  home: '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>',
+  topics: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
   resources: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
 };
 const icon = (k) => `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">${ICONS[k]}</svg></span>`;
@@ -74,7 +77,7 @@ const EXPLAIN = {
 const explain = (dir, ui = { what: 'What it is', when: 'When to use it', how: 'How to use it' }, row = EXPLAIN[dir]) => `<dl class="explain">${[[ui.what, row[0]], [ui.when, row[1]], [ui.how, row[2]]].map(([t, d]) => `<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`;
 const EN_UI = { skip: 'Skip to content', search: 'Search', searchLong: 'Search tools, prompts, workflows, guides…', searchLabel: 'Search tools, prompts, workflows and guides', menu: 'Menu', dark: 'Dark theme', navLabel: 'Main', move: 'to move', openKey: 'to open', closeKey: 'to close', empty: '' };
 // header menu: the same three steps as the home page route
-const GROUPS = [['Learn', ['learning-paths/', 'resources/', 'ai-applications/']], ['Build', ['tools/', 'prompts/', 'templates/']], ['Ship', ['workflows/', 'examples/']]];
+const GROUPS = [['Learn', ['learning-paths/', 'resources/', 'ai-applications/'], 'resources'], ['Build', ['tools/', 'prompts/', 'templates/'], 'tools'], ['Ship', ['workflows/', 'examples/'], 'ship']];
 const SECTION_ICON = { 'tools/': 'tools', 'prompts/': 'prompts', 'workflows/': 'workflows', 'ai-applications/': 'apps', 'templates/': 'templates', 'learning-paths/': 'paths', 'resources/': 'resources', 'examples/': 'examples' };
 const BN_PAGES = ['', ...NAV.map(([p]) => p)]; // every English path listed here has a Bangla twin under bn/
 const ld = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -192,7 +195,9 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
   const mark = `<svg class="mark" viewBox="0 0 40 40" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="8" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/><path d="M13 20h8" stroke="currentColor" stroke-width="2.5"/><circle cx="26" cy="20" r="5" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M23.5 20.5l2 2 3.5-4" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
   function page({ path, title, description, body, depth, h1Visible = true, jsonld = '', noindex = false, lang = 'en', wide = false }) {
-    const r = root(depth) || './';
+    // the 404 page is served at any address, so it cannot use relative paths
+    const lost = path === '404.html';
+    const r = lost ? new URL(siteUrl).pathname : root(depth) || './';
     const bn = lang === 'bn';
     const ui = bn ? BN_UI : EN_UI;
     const full = path === '' ? meta.projectTitle : bn && path === 'bn/' ? title : `${title} | Shiporix`;
@@ -209,8 +214,10 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
     const switchTo = bn ? r + enPath : `${r}bn/${BN_PAGES.includes(enPath) ? enPath : section}`;
     const langLink = `<a class="lang" href="${switchTo || './'}" hreflang="${bn ? 'en' : 'bn'}" lang="${bn ? 'en' : 'bn'}">${bn ? 'English' : 'বাংলা'}</a>`;
     const quick = `<div role="group" aria-label="Browse">${items.map(([p, label]) => `<a role="option" id="qo-${p.replace(/\W/g, '')}" href="${base}${p}"><span class="o-main"><strong>${label}</strong></span></a>`).join('')}</div>`;
-    const nav = GROUPS.map(([en, dirs], i) => `<li><details class="menu s${i + 1}" name="mainnav"><summary${dirs.includes(section) ? ' class="on"' : ''}>${bn ? BN_STAGES[i][0] : en}</summary><div class="panel"><p class="panel-h">${bn ? BN_STAGES[i][1] : STAGES[i][1]}</p><ul>${dirs.map((p) => `<li><a href="${base}${p}"${p === section ? ' aria-current="page"' : ''}>${icon(SECTION_ICON[p])}<span><strong>${bn ? BN_SECTIONS[p].title : items.find(([x]) => x === p)[1]}</strong><span class="muted">${bn ? BN_SECTIONS[p].what : EXPLAIN[p][0]}</span></span></a></li>`).join('')}</ul></div></details></li>`).join('')
-      + `<li><a class="navlink" href="${base}#topics">${bn ? 'বিষয়' : 'Topics'}</a></li>`;
+    const count = { 'tools/': data.filter((x) => x.type !== 'learning').length, 'resources/': data.filter((x) => x.type === 'learning').length, 'prompts/': S.prompts.files.length, 'workflows/': S.workflows.files.length, 'ai-applications/': S.apps.files.length, 'learning-paths/': S.paths.files.length, 'templates/': tplFiles.filter((f) => f !== 'mcp-config.md').length, 'examples/': exIdx.t.rows.length };
+    const home = `<li><a class="key s0" href="${base}"${enPath === '' && !noindex ? ' aria-current="page"' : ''}>${icon('home')}<span>${bn ? 'হোম' : 'Home'}</span></a></li>`;
+    const nav = home + GROUPS.map(([en, dirs, ic], i) => { const stage = bn ? BN_STAGES[i] : STAGES[i]; const extra = stage[2].filter(([p]) => !dirs.includes(p)); return `<li><details class="menu s${i + 1}" name="mainnav"><summary class="key${dirs.includes(section) ? ' on' : ''}">${icon(ic)}<span>${bn ? stage[0] : en}</span></summary><div class="panel"><div class="panel-top"><span class="panel-n" aria-hidden="true">${i + 1}</span><p><strong>${bn ? stage[0] : en}</strong>${stage[1]}</p></div><ul>${dirs.map((p) => `<li><a href="${base}${p}"${p === section ? ' aria-current="page"' : ''}>${icon(SECTION_ICON[p])}<span class="txt"><strong>${bn ? BN_SECTIONS[p].title : items.find(([x]) => x === p)[1]}</strong><span class="muted">${bn ? BN_SECTIONS[p].what : EXPLAIN[p][0]}</span></span><span class="num">${count[p]}</span></a></li>`).join('')}</ul>${extra.length ? `<p class="panel-more">${extra.map(([p, label]) => `<a href="${r}${p}">${label} →</a>`).join('')}</p>` : ''}</div></details></li>`; }).join('')
+      + `<li><a class="key s4" href="${base}#topics">${icon('topics')}<span>${bn ? 'বিষয়' : 'Topics'}</span></a></li>`;
     const html = `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -243,8 +250,6 @@ ${graph.length ? `<script type="application/ld+json">${ld({ '@context': 'https:/
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="${base}" aria-label="Shiporix home">${mark}<span>Shiporix</span></a>
-    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="${ui.menu}"><span aria-hidden="true">☰</span></button>
-    <nav id="nav" aria-label="${ui.navLabel}"><ul>${nav}</ul></nav>
     <div class="tools">
       <button class="search-btn" type="button" aria-haspopup="dialog" aria-controls="palette"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sb-text">${ui.search}</span><kbd class="sb-kbd" aria-hidden="true">⌘K</kbd></button>
       <button class="icon-btn theme-btn" type="button" aria-pressed="false" aria-label="${ui.dark}"><span aria-hidden="true">◐</span></button>
@@ -253,6 +258,7 @@ ${graph.length ? `<script type="application/ld+json">${ld({ '@context': 'https:/
     </div>
   </div>
 </header>
+<nav id="nav" class="dock" aria-label="${ui.navLabel}"><ul>${nav}</ul></nav>
 <div id="palette" class="palette"${bn ? ` data-empty="${esc(BN_UI.empty)}"` : ''} hidden>
   <div class="pal-backdrop" data-close></div>
   <div class="pal-box" role="dialog" aria-modal="true" aria-label="Search Shiporix">
@@ -265,14 +271,14 @@ ${graph.length ? `<script type="application/ld+json">${ld({ '@context': 'https:/
   </div>
 </div>
 <main id="main" class="${wide ? 'full' : 'wrap'}">
-${fill(body, depth)}
+${lost ? body.replaceAll('__ROOT__', r) : fill(body, depth)}
 </main>
-<footer class="site-footer"><div class="wrap foot">
-  <div><p class="foot-brand">${mark}<strong>Shiporix</strong></p><p>${esc(meta.tagline)}</p><p class="muted">${esc(meta.brandLine)}</p></div>
-  <nav aria-label="${bn ? 'সব বিভাগ' : 'All sections'}"><ul>${items.map(([p, label]) => `<li><a href="${base}${p}">${label}</a></li>`).join('')}</ul></nav>
-  <div><p class="muted">${bn ? `${BN_UI.made} ${esc(meta.founder)}। ${BN_UI.footNote}` : `Created and maintained by ${esc(meta.founder)}. No tracking, no cookies.`}</p>
-  <p class="muted">Code: <a href="${REPO}/blob/main/LICENSE" rel="noopener">MIT</a> · Content: <a href="${REPO}/blob/main/LICENSE-CONTENT" rel="noopener">CC BY 4.0</a> · <a href="${REPO}/blob/main/LICENSING.md" rel="noopener">Licensing</a></p>
-  <p class="muted"><a href="${REPO}/issues/new/choose" rel="noopener">${bn ? BN_UI.suggest : 'Suggest a resource or report a correction'}</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md" rel="noopener">Contribute</a> · <a href="${REPO}/blob/main/SECURITY.md" rel="noopener">Security</a> · ${langLink}</p></div>
+<footer class="site-footer"><div class="wrap">
+  <div class="foot-cta"><div><p class="foot-big">${bn ? 'ভাইব অনেক হলো। এবার ঠিকমতো রিলিজ করুন।' : 'Enough vibes. Ship it properly.'}</p><p>${bn ? 'যে ধাপে আছেন, সেখান থেকেই শুরু করুন।' : 'Start from whichever step you are on.'}</p></div><p class="foot-actions"><a class="btn" href="${base}#route">${bn ? BN_HOME.start : 'Start here'}</a><a class="btn ghost" href="${REPO}" rel="noopener">${bn ? 'GitHub-এ দেখুন' : 'Star it on GitHub'}</a></p></div>
+  <nav class="foot-cols" aria-label="${bn ? 'সব বিভাগ' : 'All sections'}">${GROUPS.map(([en, dirs], i) => `<div class="fc s${i + 1}"><h2><span aria-hidden="true">${i + 1}</span>${bn ? BN_STAGES[i][0] : en}</h2><ul>${dirs.map((p) => `<li><a href="${base}${p}">${bn ? BN_SECTIONS[p].title : items.find(([x]) => x === p)[1]}</a></li>`).join('')}</ul></div>`).join('')}<div class="fc s4"><h2><span aria-hidden="true">#</span>${bn ? 'বিষয়' : 'Topics'}</h2><ul>${TOPICS.map((t) => `<li><a href="${base}#t-${t.id}">${bn ? t.bn : t.en}</a></li>`).join('')}</ul></div></nav>
+  <div class="foot-base"><p class="foot-brand">${mark}<strong>Shiporix</strong><span>${esc(meta.brandLine)}</span></p>
+  <p>${bn ? `${BN_UI.made} ${esc(meta.founder)}। কোনো ট্র্যাকিং বা কুকি নেই, চকলেটওয়ালাও না।` : `Created and maintained by ${esc(meta.founder)}. No tracking, no cookies. Not even the chocolate ones.`}</p>
+  <p>Code: <a href="${REPO}/blob/main/LICENSE" rel="noopener">MIT</a> · Content: <a href="${REPO}/blob/main/LICENSE-CONTENT" rel="noopener">CC BY 4.0</a> · <a href="${REPO}/blob/main/LICENSING.md" rel="noopener">Licensing</a> · <a href="${REPO}/issues/new/choose" rel="noopener">${bn ? BN_UI.suggest : 'Suggest or correct'}</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md" rel="noopener">Contribute</a> · <a href="${REPO}/blob/main/SECURITY.md" rel="noopener">Security</a> · ${langLink} · <a href="#main">${bn ? 'উপরে যান' : 'Back to top'}</a></p></div>
 </div></footer>
 <script src="${r}assets/site.js" defer></script>
 </body>
@@ -340,28 +346,37 @@ ${fill(body, depth)}
     const goals = GOALS.map(([p, ic, title, desc], i) => { const [g, d] = bn ? BN_GOALS[i] : [title, desc]; return `<li><a class="start" href="__ROOT__${p}">${icon(ic)}<span><strong>${g}</strong><span class="muted">${d}</span></span></a></li>`; }).join('');
     const tiles = NAV.map(([p]) => { const [ic, title, count] = sectionInfo[p]; const b = BN_SECTIONS[p]; return `<a class="tile" href="${at(p)}">${icon(ic)}<h3>${bn ? b.title : title}</h3><p>${bn ? b.what : EXPLAIN[p][0]}</p><p class="use"><strong>${bn ? BN_UI.when : 'Use it when'}:</strong> ${bn ? b.when : EXPLAIN[p][1]}</p><span class="more">${bn ? BN_UI.open : count} <span aria-hidden="true">→</span></span></a>`; }).join('');
     const faq = bn ? BN_FAQ : FAQ;
-    const stats = [[counts.tools, bn ? 'টুল ও স্ট্যান্ডার্ড' : 'tools and specs'], [counts.prompts, bn ? 'প্রম্পট' : 'prompts'], [counts.apps, bn ? 'AI গাইড' : 'AI app guides'], [counts.examples, bn ? 'পরীক্ষিত উদাহরণ' : 'tested examples']].map(([n, l]) => `<li><strong>${n}</strong> <span>${l}</span></li>`).join('');
-    const body = `<section class="hero"><div class="wrap">
+    const stats = [[counts.tools, bn ? 'টুল ও স্ট্যান্ডার্ড' : 'tools and specs'], [counts.prompts, bn ? 'প্রম্পট' : 'prompts'], [counts.apps, bn ? 'AI গাইড' : 'AI app guides'], [counts.examples, bn ? 'পরীক্ষিত উদাহরণ' : 'tested examples']].map(([n, l]) => `<li><strong data-count="${n}">${n}</strong> <span>${l}</span></li>`).join('');
+    const session = [['cmd', '$ plan  "answer questions from our docs"'], ['dim', bn ? '  → রিকোয়ারমেন্ট প্রম্পট · আর্কিটেকচার সিদ্ধান্ত' : '  → requirements prompt · architecture decision'], ['cmd', '$ build --one-slice-at-a-time'], ['dim', bn ? '  → AGENTS.md পড়া হয়েছে · diff আপনি দেখেছেন' : '  → AGENTS.md loaded · diff reviewed by you'], ['cmd', '$ test'], ['ok', bn ? '  ✓ অনুমতি যাচাই, তারপর র‍্যাংকিং' : '  ✓ permissions filtered before ranking'], ['ok', bn ? '  ✓ প্রতিটি উৎস যাচাই' : '  ✓ every citation checked'], ['cmd', '$ ship  --with-rollback'], ['ok', bn ? '  ✓ চেকলিস্ট শেষ। রিলিজ।' : '  ✓ checklist done. Released.']];
+    const vibes = [
+      { name: bn ? 'ভাইব কোডিং' : 'Vibe coding', lines: [['cmd', '$ ship'], ['warn', bn ? '  "আমার মেশিনে তো চলে।" 🚀' : '  "It works on my machine." 🚀'], ['dim', bn ? '  → টেস্ট? পরে দেখা যাবে।' : '  → tests? later. definitely later.']] },
+      { name: bn ? 'একটু চিন্তিত' : 'Slightly worried', lines: [['cmd', '$ test'], ['warn', bn ? '  ০টা টেস্ট পাওয়া গেছে। ০টা fail।' : '  0 tests found. 0 failures.'], ['ok', bn ? '  নিখুঁত স্কোর!' : '  Perfect score!'], ['cmd', '$ git commit -m "final_final_v2"']] },
+      { name: bn ? 'প্রায় ইঞ্জিনিয়ার' : 'Almost engineering', lines: [['cmd', '$ test'], ['warn', bn ? '  ✗ ৩টা টেস্ট fail' : '  ✗ 3 tests failing'], ['dim', bn ? '  → ভালো খবর: টেস্টগুলো কাজ করছে' : '  → good news: the tests work'], ['cmd', '$ fix && test'], ['ok', bn ? '  ✓ সব pass। rollback? কাল।' : '  ✓ all pass. rollback plan? tomorrow.']] },
+      { name: bn ? 'প্রোডাকশন-রেডি' : 'Production-ready', lines: session },
+    ];
+    const terminal = `<div class="term-wrap"><figure class="term"><figcaption><i></i><i></i><i></i>${bn ? 'উদাহরণ · আইডিয়া থেকে রিলিজ' : 'Illustration · from idea to release'}</figcaption>${vibes.map((v, i) => `<div class="term-body" data-level="${i}"${i === vibes.length - 1 ? '' : ' hidden'}>${v.lines.map(([c, line]) => `<div class="${c}">${esc(line)}</div>`).join('')}</div>`).join('')}</figure><div class="vibe"><label for="vibe">${bn ? 'ভাইব মিটার: বাঁ দিকে টেনে দেখুন' : 'Vibe meter: drag it left, if you dare'}</label><input id="vibe" type="range" min="0" max="3" step="1" value="3" data-names="${esc(vibes.map((v) => v.name).join('|'))}" aria-valuetext="${esc(vibes[3].name)}"><p class="vibe-ends" aria-hidden="true"><span>${vibes[0].name}</span><span>${vibes[3].name}</span></p></div></div>`;
+    const body = `<section class="hero"><div class="blob a"></div><div class="blob b"></div><div class="wrap"><div class="hero-grid"><div>
   <p class="eyebrow">${bn ? 'ওপেন-সোর্স AI ইঞ্জিনিয়ারিং টুলকিট' : 'Open-source AI engineering toolkit'}</p>
   <h1>${t.h1}</h1>
   <p class="lead">${t.lead}</p>
   <button class="hero-search search-btn" type="button" aria-haspopup="dialog" aria-controls="palette"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sb-text">${bn ? BN_UI.searchLong : EN_UI.searchLong}</span><kbd class="sb-kbd" aria-hidden="true">⌘K</kbd></button>
   <p class="cta"><a class="btn" href="#route">${t.start}</a><a class="btn ghost" href="__ROOT__tools/">${t.browse}</a></p>
+</div>${terminal}</div>
   <ul class="stats">${stats}</ul>
 </div></section>
 <div class="wrap">
-<section aria-labelledby="route"><h2 id="route">${t.journey}</h2><p class="sub">${t.journeySub}</p><ol class="route">${stages}</ol></section>
-<section aria-labelledby="where"><h2 id="where">${t.goals}</h2><p class="sub">${t.goalsSub}</p><ul class="starts">${goals}</ul></section>
-<section aria-labelledby="topics"><h2 id="topics">${bn ? 'বিষয় ধরে খুঁজুন' : 'Explore by topic'}</h2><p class="sub">${bn ? 'একটা কাজের সব প্রম্পট, ওয়ার্কফ্লো, টেমপ্লেট ও গাইড এক জায়গায়।' : 'Everything for one job in one place: prompts, workflows, templates and guides.'}</p>${topicCards(lang)}</section>
-<section aria-labelledby="all"><h2 id="all">${t.sections}</h2><div class="grid tiles">${tiles}</div></section>
-${bn ? '' : `<section aria-labelledby="trust" class="trust"><div><h2 id="trust">How we keep it honest</h2>
+<section aria-labelledby="route" class="reveal"><h2 id="route">${t.journey}</h2><p class="sub">${t.journeySub}</p><div class="journey"><div class="rail" aria-hidden="true"><div class="fill"></div></div><ol class="route">${stages}</ol></div></section>
+<section aria-labelledby="where" class="reveal"><h2 id="where">${t.goals}</h2><p class="sub">${t.goalsSub}</p><ul class="starts">${goals}</ul></section>
+<section aria-labelledby="topics" class="reveal"><h2 id="topics">${bn ? 'বিষয় ধরে খুঁজুন' : 'Explore by topic'}</h2><p class="sub">${bn ? 'একটা কাজের সব প্রম্পট, ওয়ার্কফ্লো, টেমপ্লেট ও গাইড এক জায়গায়।' : 'Everything for one job in one place: prompts, workflows, templates and guides.'}</p>${topicCards(lang)}</section>
+<section aria-labelledby="all" class="reveal"><h2 id="all">${t.sections}</h2><div class="grid tiles">${tiles}</div></section>
+${bn ? '' : `<section aria-labelledby="trust" class="trust reveal"><div><h2 id="trust">How we keep it honest</h2>
 <ul><li>Entries are checked against the official site or repository. Unknowns say <em>Not verified</em>. We never quote prices.</li>
 <li>One data file feeds the README, this website and the tests, so they cannot disagree.</li>
 <li>Only examples whose tests pass are called verified.</li></ul>
 <p><a class="btn ghost" href="${REPO}/issues/new/choose" rel="noopener">Suggest a resource or fix an error</a></p></div>
 <div><h2 id="fresh">Recently changed tools</h2><p class="muted">AI tooling moves fast. Check these caveats before you rely on them.</p>
 <ul class="flagged">${flagged.map((r) => `<li><a href="__ROOT__tools/#r-${esc(r.id)}"><strong>${esc(r.name)}</strong></a> <span class="badge warn">${esc(r.status)}</span><span class="muted small">${esc(r.notes)}</span></li>`).join('')}</ul></div></section>`}
-<section aria-labelledby="faq" class="faq"><h2 id="faq">${t.faqTitle}</h2>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
+<section aria-labelledby="faq" class="faq reveal"><h2 id="faq">${t.faqTitle}</h2>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
 </div>`;
     const site = { '@type': 'WebSite', name: 'Shiporix', alternateName: meta.projectTitle, url: siteUrl, inLanguage: ['en', 'bn'], description: meta.description, creator: { '@type': 'Person', name: meta.founder }, license: 'https://creativecommons.org/licenses/by/4.0/' };
     page({ path: bn ? 'bn/' : '', title: bn ? BN_HOME.title : 'Shiporix', description: bn ? BN_HOME.description : meta.description, body, depth: bn ? 1 : 0, lang, wide: true, jsonld: JSON.stringify(bn ? faqLd(faq) : site) });
@@ -449,7 +464,7 @@ ${bn ? '' : `<section aria-labelledby="trust" class="trust"><div><h2 id="trust">
     body: `<p class="eyebrow">Runnable</p><h1>Examples</h1><div class="doc">${makeMarkdown('examples/README.md', links).parse(stripFirstH1(exIdx.t.intro))}</div>${explain('examples/')}<div class="grid tiles">${ex}</div><div class="doc">${makeMarkdown('examples/README.md', links).parse(exIdx.t.outro)}</div>` });
 
   // --- 404, assets, robots, sitemap, search index ---
-  page({ path: '404.html', title: 'Page not found', description: 'This page does not exist on the Shiporix site. Use the navigation to find the tools, prompts, workflows or templates.', depth: 0, noindex: true, body: `<h1>Page not found</h1><p class="lead">That page does not exist. Try the <a href="./">home page</a> or the <a href="tools/">tools directory</a>.</p>` });
+  page({ path: '404.html', title: 'Page not found', description: 'This page does not exist on the Shiporix site. Use the navigation to find the tools, prompts, workflows or templates.', depth: 0, noindex: true, body: `<div class="lost"><p class="lost-n" aria-hidden="true">404</p><h1>This page was hallucinated.</h1><p class="lead">Our citation check found no source for it. Try the <a href="__ROOT__">home page</a> or the <a href="__ROOT__tools/">tools directory</a>.</p><p class="muted" lang="bn">এই পেজটা আসলে নেই, কেউ বানিয়ে বলেছে। <a href="__ROOT__bn/">বাংলা হোমপেজে যান</a>।</p></div>` });
   cpSync(join(ROOT, 'site/assets'), join(out, 'assets'), { recursive: true });
   cpSync(join(ROOT, 'assets/social-preview.png'), join(out, 'assets/social-preview.png'));
   writeFileSync(join(out, '.nojekyll'), '');

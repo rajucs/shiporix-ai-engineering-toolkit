@@ -5,6 +5,9 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 ## [Unreleased]
 
 ### Added
+- Homepage: animated light hero with an illustrated session and "vibe meter", Learn/Build/Ship timeline, topic tabs.
+- Navigation: 3D side dock (bottom dock on phones) with Home, a floating top bar and a new footer.
+- 404 page now loads its styles from any address.
 - Guide: LLM fundamentals, with three official sources.
 - Website redesign: Learn / Build / Ship route, task shortcuts, "what / when / how" box on section pages, FAQ.
 - Header menu grouped as Learn / Build / Ship; topic hubs that link prompts, workflows, templates and guides (`scripts/topics.mjs`); related links and a module sidebar on articles; "Start here" highlights.

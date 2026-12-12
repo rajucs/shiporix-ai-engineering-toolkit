@@ -14,16 +14,12 @@
   applyTheme(document.documentElement.dataset.theme || 'light');
   tb.addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(t); try { localStorage.setItem('shiporix:theme', t); } catch { /* ignore */ } });
 
-  // header menus: native <details>; here we add Esc, outside click and one-open-at-a-time
+  // dock menus: native <details>; here we add Esc, outside click and one-open-at-a-time
   const menus = $$('.menu');
   const closeMenus = (except) => menus.forEach((m) => { if (m !== except) m.open = false; });
   menus.forEach((m) => m.addEventListener('toggle', () => { if (m.open) closeMenus(m); }));
   document.addEventListener('click', (e) => { closeMenus(e.target.closest('.menu')); });
   document.addEventListener('keydown', (e) => { const m = menus.find((x) => x.open); if (e.key === 'Escape' && m) { m.open = false; $('summary', m).focus(); } });
-
-  // mobile menu
-  const mb = $('.menu-btn'), nav = $('#nav');
-  mb.addEventListener('click', () => { const open = nav.dataset.open !== 'true'; nav.dataset.open = String(open); mb.setAttribute('aria-expanded', String(open)); });
 
   // copy buttons
   $$('pre').forEach((pre) => {
@@ -31,11 +27,62 @@
     b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
     b.addEventListener('click', async () => {
       const text = pre.querySelector('code').textContent;
-      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Press Ctrl+C'; const r = document.createRange(); r.selectNodeContents(pre.querySelector('code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied. Read before pasting.'; } catch { b.textContent = 'Press Ctrl+C'; const r = document.createRange(); r.selectNodeContents(pre.querySelector('code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
       setTimeout(() => { b.textContent = 'Copy'; }, 1800);
     });
     pre.append(b);
   });
+
+  // vibe meter: slide between four illustrated sessions
+  let typingOff = false, stopTyping = () => {};
+  const vibe = $('#vibe');
+  if (vibe) vibe.addEventListener('input', () => { stopTyping(); const n = +vibe.value; $$('.term-body').forEach((t) => { t.hidden = +t.dataset.level !== n; }); vibe.setAttribute('aria-valuetext', vibe.dataset.names.split('|')[n]); });
+
+  // motion: only where the browser can watch scrolling and the reader has not asked for less of it
+  const calm = !('IntersectionObserver' in window) || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (!calm) {
+    const countUp = (el) => { const end = +el.dataset.count, t0 = performance.now(); const tick = (t) => { const p = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(end * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+    $$('[data-count]').forEach(countUp);
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+    $$('.reveal').forEach((el) => { el.classList.add('wait'); io.observe(el); });
+
+    // the illustrated session types itself once
+    const lines = $$('.term-body:not([hidden]) > div');
+    if (lines.length) {
+      const texts = lines.map((l) => l.textContent);
+      $('.term-body').style.minHeight = `${$('.term-body').offsetHeight}px`;
+      lines.forEach((l) => { l.textContent = '\u00a0'; });
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      (async () => { for (let i = 0; i < lines.length && !typingOff; i++) { if (lines[i].className === 'cmd') { lines[i].textContent = ''; for (const ch of texts[i]) { if (typingOff) break; lines[i].textContent += ch; await wait(24); } } else lines[i].textContent = texts[i]; await wait(320); } })();
+      stopTyping = () => { typingOff = true; lines.forEach((l, i) => { l.textContent = texts[i]; }); };
+    }
+
+    // cards light up under the mouse
+    document.addEventListener('pointermove', (e) => { const c = e.target.closest?.('.tile, .start, .stage'); if (!c || e.pointerType !== 'mouse') return; const r = c.getBoundingClientRect(); c.style.setProperty('--x', `${e.clientX - r.left}px`); c.style.setProperty('--y', `${e.clientY - r.top}px`); }, { passive: true });
+  }
+
+  // the Learn, Build, Ship line fills as you scroll
+  const journey = $('.journey');
+  if (journey) {
+    const fill = $('.fill', journey), steps = $$('.stage', journey);
+    const paint = () => { const r = journey.getBoundingClientRect(), mark = innerHeight * 0.7; fill.style.transform = `scaleY(${calm ? 1 : Math.max(0, Math.min(1, (mark - r.top) / r.height))})`; steps.forEach((s) => s.classList.toggle('on', calm || s.getBoundingClientRect().top < mark)); };
+    addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); paint();
+  }
+
+  // topics: without script every topic is listed; with it they become tabs
+  const topics = $('.topics');
+  if (topics) {
+    const panels = $$('.topic', topics), list = document.createElement('div');
+    list.className = 'tabs'; list.setAttribute('role', 'tablist');
+    const tabs = panels.map((p, i) => { const h = $('h3', p), b = document.createElement('button'); b.type = 'button'; b.id = `tab-${i}`; b.textContent = h.textContent; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', `panel-${i}`); p.id = `panel-${i}`; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); list.append(b); return b; });
+    const select = (n, focus) => { tabs.forEach((b, i) => { b.setAttribute('aria-selected', String(i === n)); b.tabIndex = i === n ? 0 : -1; panels[i].hidden = i !== n; }); if (focus) tabs[n].focus(); };
+    tabs.forEach((b, i) => { b.addEventListener('click', () => select(i)); b.addEventListener('keydown', (e) => { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (step) { e.preventDefault(); select((i + step + tabs.length) % tabs.length, true); } }); });
+    topics.before(list); topics.classList.add('tabbed');
+    // links elsewhere point at #t-<topic>: open that tab
+    const fromHash = () => { const n = panels.findIndex((p) => location.hash && p.querySelector(location.hash.replace(/[^#\w-]/g, ''))); if (n >= 0) { select(n); list.scrollIntoView?.({ block: 'center' }); } return n >= 0; };
+    if (!fromHash()) select(0);
+    addEventListener('hashchange', fromHash);
+  }
 
   // site search: command palette (Ctrl/Cmd+K or "/")
   const pal = $('#palette'), q = $('#q'), box = $('#results'), status = $('#pal-status');
@@ -66,7 +113,7 @@
       if (!words.every((w) => hay.includes(w))) return null;
       return { e, score: (t === term ? 6 : 0) + (t.startsWith(term) ? 4 : 0) + words.filter((w) => t.includes(w)).length * 2 + (e.k.toLowerCase().includes(term) ? 1 : 0) };
     }).filter(Boolean).sort((x, y) => y.score - x.score);
-    if (!scored.length) { box.innerHTML = pal.dataset.empty ? `<p class="pal-empty">${esc(pal.dataset.empty)}</p>` : `<p class="pal-empty">No results for <strong>${esc(q.value.trim())}</strong>. Try a tool name, a task such as "debugging", or a topic such as "MCP".</p>`; items = []; setActive(-1); status.textContent = 'No results'; return; }
+    if (!scored.length) { box.innerHTML = pal.dataset.empty ? `<p class="pal-empty">${esc(pal.dataset.empty)}</p>` : `<p class="pal-empty">No results for <strong>${esc(q.value.trim())}</strong>. grep came back empty-handed. Try a tool name, a task such as "debugging", or a topic such as "MCP".</p>`; items = []; setActive(-1); status.textContent = 'No results'; return; }
     const groups = new Map();
     for (const { e } of scored) { if (!groups.has(e.k)) groups.set(e.k, []); if (groups.get(e.k).length < 5) groups.get(e.k).push(e); }
     const kinds = [...groups.keys()].sort((a, b) => (KIND_ORDER.indexOf(a) + 99) % 99 - (KIND_ORDER.indexOf(b) + 99) % 99);
