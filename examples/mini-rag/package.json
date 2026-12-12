@@ -1,0 +1,14 @@
+{
+  "name": "mini-rag",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A small retrieval-augmented generation pipeline with permission filtering, citation checking and an offline evaluation.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node src/cli.mjs \"How many days do I have to ask for a refund?\"",
+    "eval": "node src/eval.mjs"
+  }
+}

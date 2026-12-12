@@ -24,7 +24,7 @@ Status key: ✅ done · 🟡 partial · ⬜ not started. Detail and validation r
 - 🟡 `learning-paths/`: 3 of 7 roadmaps (the rest need the `ai-applications/` guides)
 - 🟡 `ai-applications/`: 7 guides done (AI-assisted vs AI-powered, structured outputs, tool calling and agents, prompt injection and data safety, evaluation, embeddings and vector search, RAG). Still to write: LLM fundamentals, local inference, multimodal, cost, observability, human-in-the-loop
 - ⬜ `engineering/` fundamentals (security, testing, architecture, multi-tenant SaaS)
-- 🟡 `examples/`: 2 of ~10 (structured-output-guard, tool-approval-gate; core verified in CI)
+- 🟡 `examples/`: 3 of ~10 (structured-output-guard, tool-approval-gate, mini-rag; core verified in CI)
 - ⬜ Remaining prompts, workflows, templates
 
 ## Phase 3: Website 🟡

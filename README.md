@@ -38,7 +38,7 @@ AI can produce a working prototype in an afternoon. Turning it into software you
 | [Templates](templates/README.md) | AGENTS.md, CLAUDE.md, MCP config, env example, PRD, ADR, PR and review checklists | 9 templates |
 | [AI application guides](ai-applications/README.md) | Building software that *uses* models: structured outputs, tools and agents, prompt injection and data safety, retrieval, evaluation | 7 guides |
 | [Learning paths](learning-paths/README.md) | Prerequisites, stages, exercises, mini-projects, self-assessment and completion criteria; no "expert in N days" promises | 3 paths |
-| [Examples](examples/README.md) | Small runnable examples with tests and a status line saying what was verified | 2 examples |
+| [Examples](examples/README.md) | Small runnable examples with tests and a status line saying what was verified | 3 examples |
 
 Counts are of what exists now, not of what is planned.
 

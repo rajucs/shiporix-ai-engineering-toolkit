@@ -1,6 +1,6 @@
 # Embeddings and vector search: finding text by meaning
 
-> Level: intermediate · Status: **Untested** as a guide. There is no runnable example for it yet.
+> Level: intermediate · Status: **Untested** as a guide. The [mini-rag example](../examples/mini-rag/README.md) has passing tests for the pipeline.
 
 ## Why it matters
 Keyword search misses a question that uses different words from the answer ("cancel my plan" vs "ending a subscription"). Embeddings turn text into vectors of numbers so that texts with related meaning end up close together. This is the retrieval step behind many search, recommendation and [RAG](retrieval-augmented-generation.md) features.
