@@ -13,7 +13,7 @@
 
 **From vibe coding to production-ready software.** Shiporix helps you build with AI coding tools (Claude Code, OpenAI Codex, Cursor, Copilot and others) and then do the engineering that makes the result trustworthy. It is not another list of links: it combines verified AI coding tool data, reusable prompts, agentic development workflows with human approval points, `AGENTS.md` and `CLAUDE.md` templates, MCP configuration examples, and production-readiness checklists.
 
-> **Status: pre-release.** Phase 1 (foundation) is in progress. What exists today is listed honestly below; what is planned is in the [roadmap](ROADMAP.md). Prompts and workflows are labelled **Untested** until proven otherwise.
+> **Status: early release (v0.1.0).** What exists today is listed honestly below; what is planned is in the [roadmap](ROADMAP.md). Prompts and workflows are labelled **Untested** until proven otherwise.
 
 ## Why this exists
 
@@ -31,7 +31,7 @@ AI can produce a working prototype in an afternoon. Turning it into software you
 
 | Section | What you get | Count |
 |---|---|---|
-| [AI tools directory](tools/README.md) | Coding agents, IDEs, local models, MCP, agent frameworks, browser automation, testing and security tools, each with licence, cost *link*, status and a `last verified` date | 30 entries |
+| [AI tools directory](tools/README.md) | Coding agents, IDEs, local models, MCP, agent frameworks, browser automation, testing and security tools, each with licence, cost *link*, status and a `last verified` date | 31 entries |
 | [Learning resources](resources/README.md) | Official docs and free, reputable material for AI apps and engineering fundamentals | 28 entries |
 | [Prompt library](prompts/README.md) | Original prompts with objective, inputs, constraints, deliverables, validation and safety | 10 prompts |
 | [Workflows](workflows/README.md) | Step-by-step processes with approval checkpoints, failure modes and rollback | 5 workflows |
@@ -71,7 +71,7 @@ Easy first contributions: report a dead link, fix a licence or status, or sugges
 
 ## Roadmap
 
-Next: more learning paths, AI application engineering guides (RAG, tool calling, evals, prompt-injection defence), small tested runnable examples, a searchable GitHub Pages site fed by the same JSON, and scheduled link-health reports. Details: [ROADMAP.md](ROADMAP.md) · Project memory for contributors and agents: [AGENTS.md](AGENTS.md) · Current state: [docs/STATUS.md](docs/STATUS.md) · [CHANGELOG](CHANGELOG.md).
+Next: the remaining AI application guides (LLM fundamentals, local inference, multimodal, cost, observability, human-in-the-loop), more learning paths, more tested examples, and the remaining prompts, workflows and templates. Details: [ROADMAP.md](ROADMAP.md) · Project memory for contributors and agents: [AGENTS.md](AGENTS.md) · Current state: [docs/STATUS.md](docs/STATUS.md) · [CHANGELOG](CHANGELOG.md).
 
 ## Project history
 
