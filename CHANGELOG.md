@@ -7,6 +7,7 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 Foundation merged to `main` via PR #6. No release published yet.
 
 ### Added
+- Example `mini-rag`: permission filtering before ranking, citation checking, retrieval evaluation (13 tests, mutation-checked; no real model used).
 - Orkas in the open-source coding assistants directory (contributed in #17).
 - Guides on embeddings/vector search and retrieval-augmented generation, with six verified sources.
 - Example `tool-approval-gate`: agent loop with a code-level human-approval gate, sandboxed file tools and audit log (9 tests, mutation-checked; scripted model only).

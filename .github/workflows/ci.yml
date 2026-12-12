@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 10
     strategy:
       matrix:
-        example: [structured-output-guard, tool-approval-gate]
+        example: [structured-output-guard, tool-approval-gate, mini-rag]
     defaults:
       run:
         working-directory: examples/${{ matrix.example }}

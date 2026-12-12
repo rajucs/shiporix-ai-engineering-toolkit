@@ -6,5 +6,6 @@ Small, independently runnable examples. Each has a purpose, requirements, instal
 |---|---|---|---|
 | [structured-output-guard](structured-output-guard/README.md) | Validate LLM JSON against a schema and auto-repair, with an offline demo | Yes (no keys; optional Ollama) | Core verified (CI); Ollama adapter not run live |
 | [tool-approval-gate](tool-approval-gate/README.md) | Agent loop where read tools run automatically and side-effecting tools need human approval, with an audit log | Yes (no keys, no dependencies) | Core verified (CI, scripted model only) |
+| [mini-rag](mini-rag/README.md) | Retrieval with permission filtering, citation checks and an offline retrieval evaluation | Yes (no keys, no dependencies; optional Ollama) | Core verified (CI); Ollama adapter not run live |
 
-Planned: document RAG assistant, AI-generated code-review workflow, Node/TypeScript and Laravel integration examples. See [ROADMAP](../ROADMAP.md).
+Planned: AI-generated code-review workflow, Node/TypeScript and Laravel integration examples. See [ROADMAP](../ROADMAP.md).
