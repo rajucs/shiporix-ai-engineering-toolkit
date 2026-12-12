@@ -3,7 +3,7 @@
 
 Official documentation and reputable, freely readable material for AI application engineering and software engineering fundamentals. The philosophy of this project: AI speeds up engineering, it does not replace engineering knowledge.
 
-**31 entries.** Source of truth: [data/resources.json](../data/resources.json). To add or correct an entry, see [CONTRIBUTING.md](../CONTRIBUTING.md).
+**38 entries.** Source of truth: [data/resources.json](../data/resources.json). To add or correct an entry, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Building AI applications
 
@@ -13,18 +13,23 @@ Official documentation and reputable, freely readable material for AI applicatio
 | **Claude: Context windows** | Official explanation of how the context window works and why more context is not always better. | Not verified | Free to read | beginner, intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/context-windows) | 2026-12-12 |
 | **Claude: Embeddings** | Official Claude documentation on text embeddings, including that Anthropic does not offer its own embedding model. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/build-with-claude/embeddings) | 2026-12-11 |
 | **Claude: Glossary** | Official definitions of terms such as context window, tokens and temperature. | Not verified | Free to read | beginner, intermediate | [site](https://platform.claude.com/docs/en/about-claude/glossary) | 2026-12-12 |
+| **Claude: Prompt caching** | Official guide to reusing a repeated prompt prefix. | Not verified | Free to read | intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | 2026-12-12 |
 | **Claude: Structured outputs** | Official Claude documentation for getting responses that follow a schema. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | 2026-12-09 |
+| **Claude: Token counting** | Official guide to counting tokens before sending a request. | Not verified | Free to read | intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/token-counting) | 2026-12-12 |
 | **Claude: Tool use** | Official Claude documentation on tool use (function calling): the model returns a structured call that your application, or the provider, runs. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) | 2026-12-09 |
 | **DeepLearning.AI courses** | Courses and short courses on LLM applications, RAG and agents. | Not verified | See vendor | beginner, intermediate, advanced | [site](https://www.deeplearning.ai/courses) | 2026-12-09 |
 | **Gemini API documentation** | Official Gemini API documentation (resolves to Google AI Studio docs). | Not verified | Free to read | beginner, intermediate, advanced | [site](https://ai.google.dev/gemini-api/docs) | 2026-12-09 |
 | **Hugging Face Learn** | Free courses on LLMs, agents, diffusion and more from Hugging Face. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://huggingface.co/learn) | 2026-12-09 |
 | **Ollama: Embeddings** | Official Ollama documentation on generating embeddings with local models for search and RAG. | Not verified | Free to read | intermediate, advanced | [site](https://docs.ollama.com/capabilities/embeddings) | 2026-12-11 |
+| **Ollama: FAQ** | Official answers on configuring the local runtime, including caching and network settings. | Not verified | Free to read | intermediate | [site](https://docs.ollama.com/faq) | 2026-12-12 |
 | **Ollama: Structured outputs** | Official Ollama documentation on constraining a local model's reply to JSON or a JSON Schema via the chat API. | Not verified | Free to read | intermediate, advanced | [site](https://docs.ollama.com/capabilities/structured-outputs) | 2026-12-09 |
 | **OpenAI API documentation** | Official documentation for OpenAI models, the API and guides. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://developers.openai.com/api/docs) | 2026-12-09 |
+| **OpenAI: Cost optimization** | Official guidance on lowering cost with smaller models, batching and flexible processing. | Not verified | Free to read | intermediate | [site](https://developers.openai.com/api/docs/guides/cost-optimization) | 2026-12-12 |
 | **OpenAI: Function calling** | Official OpenAI guide to function calling (tools) so models can call code you define. | Not verified | Free to read | intermediate, advanced | [site](https://developers.openai.com/api/docs/guides/function-calling) | 2026-12-09 |
 | **OpenAI: Key concepts** | Official introduction to tokens, models and other basics of the OpenAI API. | Not verified | Free to read | beginner, intermediate | [site](https://developers.openai.com/api/docs/concepts) | 2026-12-12 |
 | **OpenAI: Structured model outputs** | Official OpenAI guide to getting model responses that conform to a JSON Schema. | Not verified | Free to read | intermediate, advanced | [site](https://developers.openai.com/api/docs/guides/structured-outputs) | 2026-12-09 |
 | **OpenAI: Vector embeddings** | Official OpenAI guide to creating embeddings and using them for search and similarity. | Not verified | Free to read | intermediate, advanced | [site](https://developers.openai.com/api/docs/guides/embeddings) | 2026-12-11 |
+| **OpenTelemetry: Generative AI semantic conventions** | Shared names for tracing and measuring generative AI calls. | Not verified | Free to read | intermediate | [site](https://github.com/open-telemetry/semantic-conventions-genai) | 2026-12-12 |
 | **pgvector** | README of the Postgres extension for storing vectors and running exact or approximate nearest-neighbour search. | Not verified | Free to read | intermediate, advanced | [site](https://github.com/pgvector/pgvector) | 2026-12-11 |
 | **Retrieval-Augmented Generation paper (Lewis et al., 2020)** | The research paper that introduced the term retrieval-augmented generation. | Not verified | Free to read | advanced | [site](https://arxiv.org/abs/2005.11401) | 2026-12-11 |
 
@@ -43,9 +48,11 @@ Official documentation and reputable, freely readable material for AI applicatio
 | **OWASP Cheat Sheet Series** | Concise, practical security guidance on authentication, sessions, injection, secrets and more. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://cheatsheetseries.owasp.org/) | 2026-12-09 |
 | **OWASP LLM Prompt Injection Prevention Cheat Sheet** | Practical defensive guidance on prompt injection: attack types, why input filtering is not a security boundary, and layered defenses. | Not verified | Free to read | intermediate, advanced | [site](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) | 2026-12-09 |
 | **OWASP LLM01: Prompt Injection** | OWASP's description of prompt injection (direct and indirect), its impact and seven mitigation strategies for LLM applications. | Not verified | Free to read | intermediate, advanced | [site](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | 2026-12-09 |
+| **OWASP LLM06: Excessive Agency** | Risk of giving an LLM system more functions, permissions or autonomy than it needs. | Not verified | Free to read | intermediate | [site](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) | 2026-12-12 |
 | **OWASP LLM08: Vector and Embedding Weaknesses** | OWASP description of access-control, leakage and poisoning risks in retrieval systems, with mitigations. | Not verified | Free to read | intermediate, advanced | [site](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) | 2026-12-11 |
 | **OWASP Top 10 for LLM Applications** | OWASP's catalogue of the most critical security risks for LLM-based applications, including prompt injection. | Not verified | Free to read | intermediate, advanced | [site](https://genai.owasp.org/llm-top-10/) | 2026-12-09 |
 | **OWASP Top Ten** | Awareness document for the most critical web application security risks. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://owasp.org/www-project-top-ten/) | 2026-12-09 |
+| **OWASP: Logging Cheat Sheet** | What to log, what never to log and how to protect logs. | Not verified | Free to read | intermediate | [site](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | 2026-12-12 |
 
 ## Git and GitHub
 

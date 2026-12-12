@@ -16,5 +16,9 @@ Each guide has: why it matters, core ideas, a practical checklist, common failur
 | [Embeddings and vector search](embeddings-and-vector-search.md) | Find text by meaning, and know the limits |
 | [Retrieval-augmented generation (RAG)](retrieval-augmented-generation.md) | Answer from your own documents with citations and access control |
 | [Evaluating LLM applications](evaluating-llm-applications.md) | Test model-driven behaviour repeatably |
+| [Human-in-the-loop design](human-in-the-loop.md) | Put a person in front of actions that matter |
+| [Observability](observability.md) | See what happened without logging private data |
+| [Cost optimization](cost-optimization.md) | Measure, limit and lower the cost of model calls |
+| [Local model inference](local-model-inference.md) | Run models on your own hardware and know the trade-offs |
 
-Planned: local model inference, multimodal applications, cost optimization, observability, human-in-the-loop design.
+Planned: multimodal applications.

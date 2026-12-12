@@ -84,6 +84,10 @@ export const BN_ITEMS = {
     'prompt-injection-and-data-safety.md': ['Prompt injection ও ডেটা সুরক্ষা', 'বিকৃত ইনপুট ধরে নিয়ে ডিজাইন, ডেটা ও গোপন key রক্ষা।'],
     'embeddings-and-vector-search.md': ['Embedding ও vector search', 'অর্থ দিয়ে লেখা খোঁজা, এবং এর সীমাবদ্ধতা।'],
     'retrieval-augmented-generation.md': ['RAG', 'নিজের ডকুমেন্ট থেকে উৎস ও অ্যাক্সেস কন্ট্রোলসহ উত্তর।'],
+    'human-in-the-loop.md': ['মানুষের অনুমোদন সহ ডিজাইন', 'গুরুত্বপূর্ণ কাজের আগে একজন মানুষকে রাখা।'],
+    'observability.md': ['Observability', 'ব্যক্তিগত তথ্য লগ না করে কী ঘটল তা দেখা।'],
+    'cost-optimization.md': ['খরচ নিয়ন্ত্রণ', 'মডেল ব্যবহারের খরচ মাপা, সীমা দেওয়া ও কমানো।'],
+    'local-model-inference.md': ['নিজের কম্পিউটারে মডেল চালানো', 'নিজের হার্ডওয়্যারে মডেল চালানোর সুবিধা ও সীমা।'],
     'evaluating-llm-applications.md': ['LLM অ্যাপ মূল্যায়ন', 'মডেল-নির্ভর আচরণ বারবার পরীক্ষা করার উপায়।'],
   },
   'templates/': {

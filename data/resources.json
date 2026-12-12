@@ -1368,6 +1368,138 @@
         "llm",
         "concepts"
       ]
+    },
+    {
+      "id": "ollama-faq",
+      "name": "Ollama: FAQ",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official answers on configuring the local runtime, including caching and network settings.",
+      "url": "https://docs.ollama.com/faq",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-12",
+      "tags": [
+        "local",
+        "ollama"
+      ]
+    },
+    {
+      "id": "claude-token-counting",
+      "name": "Claude: Token counting",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official guide to counting tokens before sending a request.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-12",
+      "tags": [
+        "cost",
+        "tokens"
+      ]
+    },
+    {
+      "id": "claude-prompt-caching",
+      "name": "Claude: Prompt caching",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official guide to reusing a repeated prompt prefix.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-12",
+      "tags": [
+        "cost",
+        "caching"
+      ]
+    },
+    {
+      "id": "openai-cost-optimization",
+      "name": "OpenAI: Cost optimization",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official guidance on lowering cost with smaller models, batching and flexible processing.",
+      "url": "https://developers.openai.com/api/docs/guides/cost-optimization",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-12",
+      "tags": [
+        "cost"
+      ]
+    },
+    {
+      "id": "otel-genai-semconv",
+      "name": "OpenTelemetry: Generative AI semantic conventions",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Shared names for tracing and measuring generative AI calls.",
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-12",
+      "tags": [
+        "observability",
+        "tracing"
+      ]
+    },
+    {
+      "id": "owasp-logging-cheatsheet",
+      "name": "OWASP: Logging Cheat Sheet",
+      "type": "learning",
+      "category": "security",
+      "summary": "What to log, what never to log and how to protect logs.",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-12",
+      "tags": [
+        "logging",
+        "owasp"
+      ]
+    },
+    {
+      "id": "owasp-llm06-excessive-agency",
+      "name": "OWASP LLM06: Excessive Agency",
+      "type": "learning",
+      "category": "security",
+      "summary": "Risk of giving an LLM system more functions, permissions or autonomy than it needs.",
+      "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-12",
+      "tags": [
+        "agents",
+        "owasp"
+      ]
     }
   ]
 }
