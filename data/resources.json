@@ -460,6 +460,33 @@
       ]
     },
     {
+      "id": "health-vietnam-mcp",
+      "name": "Health Vietnam MCP & Clinical Skills",
+      "type": "tool",
+      "category": "mcp",
+      "summary": "Zero-auth Streamable HTTP Remote MCP server (https://healthvietnam.com/mcp), OpenAPI 3.1 REST API, 5 SKILL.md skills, 16 browser-private clinical calculators, and 15-language medical reference directory.",
+      "url": "https://github.com/healthvietnam/healthvietnam.com",
+      "docs": "https://github.com/healthvietnam/healthvietnam.com/tree/main/mcp",
+      "repo": "https://github.com/healthvietnam/healthvietnam.com",
+      "openSource": false,
+      "license": "CC-BY-4.0",
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-16",
+      "notes": "Docs, 5 SKILL.md files, and multilingual health reference are CC-BY-4.0 (reported as NOASSERTION on GitHub); the Remote MCP server and web calculators are hosted free on Cloudflare Workers with no API key. Informational and non-diagnostic.",
+      "tags": [
+        "mcp",
+        "remote-mcp",
+        "openapi",
+        "skills",
+        "healthcare"
+      ]
+    },
+    {
       "id": "langgraph",
       "name": "LangGraph",
       "type": "tool",

@@ -5,7 +5,7 @@ Coding agents, local models, MCP, agent frameworks, browser automation, testing 
 
 > The AI tooling landscape changes weekly. Products get renamed, restricted, archived or acquired. Read the **Notes and caveats** under each table before choosing a tool.
 
-**31 entries.** Source of truth: [data/resources.json](../data/resources.json). To add or correct an entry, see [CONTRIBUTING.md](../CONTRIBUTING.md).
+**32 entries.** Source of truth: [data/resources.json](../data/resources.json). To add or correct an entry, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Terminal coding agents
 
@@ -81,6 +81,7 @@ Coding agents, local models, MCP, agent frameworks, browser automation, testing 
 | Name | What it is | Open source | Cost | Level | Links | Verified |
 |---|---|---|---|---|---|---|
 | **GitHub MCP Server** | GitHub's official MCP server for repository, issue and pull-request access from AI tools. | Yes (MIT) | Free software¹ | intermediate, advanced | [site](https://github.com/github/github-mcp-server) · [repo](https://github.com/github/github-mcp-server) | 2026-12-09 |
+| **Health Vietnam MCP & Clinical Skills** | Zero-auth Streamable HTTP Remote MCP server (https://healthvietnam.com/mcp), OpenAPI 3.1 REST API, 5 SKILL.md skills, 16 browser-private clinical calculators, and 15-language medical reference directory. | No | Free to read | beginner, intermediate | [site](https://github.com/healthvietnam/healthvietnam.com) · [docs](https://github.com/healthvietnam/healthvietnam.com/tree/main/mcp) · [repo](https://github.com/healthvietnam/healthvietnam.com) | 2026-12-16 |
 | **MCP reference servers** | Reference MCP server implementations maintained with the protocol; the README points to the MCP Registry for published servers. | Yes (see repo) | Free software¹ | intermediate, advanced | [site](https://github.com/modelcontextprotocol/servers) · [repo](https://github.com/modelcontextprotocol/servers) | 2026-12-09 |
 | **Model Context Protocol** | Open protocol for connecting AI applications to tools and data sources. Official documentation and specification. | Yes (see repo) | Free to read | beginner, intermediate, advanced | [site](https://modelcontextprotocol.io/) · [docs](https://modelcontextprotocol.io/specification/latest) · [repo](https://github.com/modelcontextprotocol/modelcontextprotocol) | 2026-12-09 |
 | **Playwright MCP** | MCP server from Microsoft that lets agents drive a browser through Playwright. | Yes (Apache-2.0) | Free software¹ | intermediate, advanced | [site](https://github.com/microsoft/playwright-mcp) · [repo](https://github.com/microsoft/playwright-mcp) | 2026-12-09 |
@@ -88,6 +89,7 @@ Coding agents, local models, MCP, agent frameworks, browser automation, testing 
 <details><summary>Notes and caveats</summary>
 
 - **GitHub MCP Server:** Grant the narrowest token scopes that work; review what the tools can write.
+- **Health Vietnam MCP & Clinical Skills:** Docs, 5 SKILL.md files, and multilingual health reference are CC-BY-4.0 (reported as NOASSERTION on GitHub); the Remote MCP server and web calculators are hosted free on Cloudflare Workers with no API key. Informational and non-diagnostic.
 - **MCP reference servers:** README states these are reference/educational implementations, not production-ready solutions. License reported as NOASSERTION; read the repository LICENSE.
 - **Model Context Protocol:** The 'latest' specification link currently resolves to the 2026-07-28 revision. Repository license is reported as non-standard (NOASSERTION); read the repository LICENSE.
 
