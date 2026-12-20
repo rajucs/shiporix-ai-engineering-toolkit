@@ -20,5 +20,4 @@ Each guide has: why it matters, core ideas, a practical checklist, common failur
 | [Observability](observability.md) | See what happened without logging private data |
 | [Cost optimization](cost-optimization.md) | Measure, limit and lower the cost of model calls |
 | [Local model inference](local-model-inference.md) | Run models on your own hardware and know the trade-offs |
-
-Planned: multimodal applications.
+| [Multimodal applications](multimodal-applications.md) | Work with images, PDFs and audio without trusting what was read |
