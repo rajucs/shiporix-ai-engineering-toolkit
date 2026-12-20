@@ -9,14 +9,14 @@ Coding agents, local models, MCP, agent frameworks, browser automation, testing 
 
 ## Terminal coding agents
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **Aider** | Open-source AI pair-programming tool in the terminal that edits files in a git repository and commits changes. | Yes (Apache-2.0) | Free software¹ | beginner, intermediate, advanced | [site](https://aider.chat/) · [docs](https://aider.chat/docs/) · [repo](https://github.com/Aider-AI/aider) | 2026-12-09 |
-| **Antigravity CLI** | Google's interactive multi-agent coding terminal (command: agy), the successor path for free and Google AI Pro/Ultra users of Gemini CLI. | Not verified | See vendor | beginner, intermediate, advanced | [site](https://antigravity.google/product/antigravity-cli) · [docs](https://antigravity.google/docs/cli/gcli-migration) | 2026-12-09 |
-| **Claude Code** | Anthropic's agentic coding tool that reads a codebase, edits files, runs commands and integrates with development tools. | No | See vendor | beginner, intermediate, advanced | [site](https://claude.com/product/claude-code) · [docs](https://code.claude.com/docs/en/overview) · [repo](https://github.com/anthropics/claude-code) · [pricing](https://claude.com/pricing) | 2026-12-09 |
-| **Gemini CLI** ⚠ restricted | Open-source Google terminal agent, now maintained for Gemini Code Assist Standard/Enterprise and Code Assist for GitHub. | Yes (Apache-2.0) | See vendor | intermediate, advanced | [site](https://geminicli.com/) · [docs](https://geminicli.com/docs/) · [repo](https://github.com/google-gemini/gemini-cli) | 2026-12-09 |
-| **OpenAI Codex (CLI)** | OpenAI's coding agent that runs in the terminal, with IDE and cloud variants. | Yes (Apache-2.0) | See vendor | beginner, intermediate, advanced | [site](https://openai.com/codex/) · [docs](https://developers.openai.com/codex/cli) · [repo](https://github.com/openai/codex) | 2026-12-09 |
-| **OpenCode** | Open-source coding agent for the terminal that works with many model providers. | Yes (MIT) | Free software¹ | beginner, intermediate, advanced | [site](https://opencode.ai/) · [docs](https://opencode.ai/docs/) · [repo](https://github.com/anomalyco/opencode) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **Aider** | Open-source AI pair-programming tool in the terminal that edits files in a git repository and commits changes. | Yes (Apache-2.0) | Free software¹ | beginner, intermediate, advanced | 50.5k / 5.2k (2026-12-20) | [site](https://aider.chat/) · [docs](https://aider.chat/docs/) · [repo](https://github.com/Aider-AI/aider) | 2026-12-09 |
+| **Antigravity CLI** | Google's interactive multi-agent coding terminal (command: agy), the successor path for free and Google AI Pro/Ultra users of Gemini CLI. | Not verified | See vendor | beginner, intermediate, advanced | - | [site](https://antigravity.google/product/antigravity-cli) · [docs](https://antigravity.google/docs/cli/gcli-migration) | 2026-12-09 |
+| **Claude Code** | Anthropic's agentic coding tool that reads a codebase, edits files, runs commands and integrates with development tools. | No | See vendor | beginner, intermediate, advanced | 160k / 24.8k (2026-12-20) | [site](https://claude.com/product/claude-code) · [docs](https://code.claude.com/docs/en/overview) · [repo](https://github.com/anthropics/claude-code) · [pricing](https://claude.com/pricing) | 2026-12-09 |
+| **Gemini CLI** ⚠ restricted | Open-source Google terminal agent, now maintained for Gemini Code Assist Standard/Enterprise and Code Assist for GitHub. | Yes (Apache-2.0) | See vendor | intermediate, advanced | 110k / 15.2k (2026-12-20) | [site](https://geminicli.com/) · [docs](https://geminicli.com/docs/) · [repo](https://github.com/google-gemini/gemini-cli) | 2026-12-09 |
+| **OpenAI Codex (CLI)** | OpenAI's coding agent that runs in the terminal, with IDE and cloud variants. | Yes (Apache-2.0) | See vendor | beginner, intermediate, advanced | 139k / 22k (2026-12-20) | [site](https://openai.com/codex/) · [docs](https://developers.openai.com/codex/cli) · [repo](https://github.com/openai/codex) | 2026-12-09 |
+| **OpenCode** | Open-source coding agent for the terminal that works with many model providers. | Yes (MIT) | Free software¹ | beginner, intermediate, advanced | 235k / 32.3k (2026-12-20) | [site](https://opencode.ai/) · [docs](https://opencode.ai/docs/) · [repo](https://github.com/anomalyco/opencode) | 2026-12-09 |
 
 <details><summary>Notes and caveats</summary>
 
@@ -31,10 +31,10 @@ Coding agents, local models, MCP, agent frameworks, browser automation, testing 
 
 ## AI-powered IDEs and editors
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **Cursor** ⚠ restricted | AI coding editor/agent product from Anysphere. | No | See vendor | beginner, intermediate, advanced | [site](https://cursor.com/) | 2026-12-09 |
-| **GitHub Copilot** | GitHub's AI assistant: completions, chat and agent features in IDEs and on github.com. | No | See vendor | beginner, intermediate, advanced | [site](https://github.com/features/copilot) · [docs](https://docs.github.com/en/copilot) · [pricing](https://github.com/features/copilot/plans) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **Cursor** ⚠ restricted | AI coding editor/agent product from Anysphere. | No | See vendor | beginner, intermediate, advanced | - | [site](https://cursor.com/) | 2026-12-09 |
+| **GitHub Copilot** | GitHub's AI assistant: completions, chat and agent features in IDEs and on github.com. | No | See vendor | beginner, intermediate, advanced | - | [site](https://github.com/features/copilot) · [docs](https://docs.github.com/en/copilot) · [pricing](https://github.com/features/copilot/plans) | 2026-12-09 |
 
 <details><summary>Notes and caveats</summary>
 
@@ -44,13 +44,13 @@ Coding agents, local models, MCP, agent frameworks, browser automation, testing 
 
 ## Open-source coding assistants
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **Cline** | Open-source coding agent for the editor with permissioned file edits and command execution. | Yes (Apache-2.0) | Free software¹ | beginner, intermediate, advanced | [site](https://cline.bot/) · [docs](https://docs.cline.bot/cline-overview) · [repo](https://github.com/cline/cline) | 2026-12-09 |
-| **Continue** | Open-source assistant for IDEs and CI with configurable models and rules. | Yes (Apache-2.0) | Free software¹ | beginner, intermediate, advanced | [site](https://www.continue.dev/) · [docs](https://docs.continue.dev/) · [repo](https://github.com/continuedev/continue) | 2026-12-09 |
-| **goose** | Open-source, extensible AI agent that installs, executes, edits and tests with any LLM. | Yes (Apache-2.0) | Free software¹ | intermediate, advanced | [site](https://goose-docs.ai/) · [repo](https://github.com/aaif-goose/goose) | 2026-12-09 |
-| **Orkas** | Local-first desktop workspace for macOS and Windows that coordinates repository tasks across specialist agents and supported local coding CLIs. | Yes (MIT) | Free software¹ | intermediate | [site](https://orkas.ai/) · [repo](https://github.com/Orkas-AI/Orkas) · [pricing](https://orkas.ai/pricing/) | 2026-12-11 |
-| **Roo Code** ⚠ archived | Editor-based multi-mode coding agent. Its repository is archived (read-only). | Yes (Apache-2.0) | Free software¹ | intermediate, advanced | [site](https://roocodeinc.github.io/Roo-Code/) · [repo](https://github.com/RooCodeInc/Roo-Code) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **Cline** | Open-source coding agent for the editor with permissioned file edits and command execution. | Yes (Apache-2.0) | Free software¹ | beginner, intermediate, advanced | 72.3k / 8.2k (2026-12-20) | [site](https://cline.bot/) · [docs](https://docs.cline.bot/cline-overview) · [repo](https://github.com/cline/cline) | 2026-12-09 |
+| **Continue** | Open-source assistant for IDEs and CI with configurable models and rules. | Yes (Apache-2.0) | Free software¹ | beginner, intermediate, advanced | 36.7k / 5.6k (2026-12-20) | [site](https://www.continue.dev/) · [docs](https://docs.continue.dev/) · [repo](https://github.com/continuedev/continue) | 2026-12-09 |
+| **goose** | Open-source, extensible AI agent that installs, executes, edits and tests with any LLM. | Yes (Apache-2.0) | Free software¹ | intermediate, advanced | 57.9k / 6.8k (2026-12-20) | [site](https://goose-docs.ai/) · [repo](https://github.com/aaif-goose/goose) | 2026-12-09 |
+| **Orkas** | Local-first desktop workspace for macOS and Windows that coordinates repository tasks across specialist agents and supported local coding CLIs. | Yes (MIT) | Free software¹ | intermediate | 6.4k / 431 (2026-12-20) | [site](https://orkas.ai/) · [repo](https://github.com/Orkas-AI/Orkas) · [pricing](https://orkas.ai/pricing/) | 2026-12-11 |
+| **Roo Code** ⚠ archived | Editor-based multi-mode coding agent. Its repository is archived (read-only). | Yes (Apache-2.0) | Free software¹ | intermediate, advanced | 24.2k / 3.4k (2026-12-20) | [site](https://roocodeinc.github.io/Roo-Code/) · [repo](https://github.com/RooCodeInc/Roo-Code) | 2026-12-09 |
 
 <details><summary>Notes and caveats</summary>
 
@@ -62,11 +62,11 @@ Coding agents, local models, MCP, agent frameworks, browser automation, testing 
 
 ## Local models
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **llama.cpp** | C/C++ inference engine for running GGUF models on consumer hardware. | Yes (MIT) | Free software¹ | intermediate, advanced | [site](https://github.com/ggml-org/llama.cpp) · [repo](https://github.com/ggml-org/llama.cpp) | 2026-12-09 |
-| **LM Studio** | Desktop app for downloading and running local models. | Not verified | See vendor | beginner, intermediate | [site](https://lmstudio.ai/) | 2026-12-09 |
-| **Ollama** | Run open-weight language models locally with a simple CLI and local HTTP API. | Yes (MIT) | Free software¹ | beginner, intermediate, advanced | [site](https://ollama.com/) · [docs](https://docs.ollama.com/) · [repo](https://github.com/ollama/ollama) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **llama.cpp** | C/C++ inference engine for running GGUF models on consumer hardware. | Yes (MIT) | Free software¹ | intermediate, advanced | 140k / 27.5k (2026-12-20) | [site](https://github.com/ggml-org/llama.cpp) · [repo](https://github.com/ggml-org/llama.cpp) | 2026-12-09 |
+| **LM Studio** | Desktop app for downloading and running local models. | Not verified | See vendor | beginner, intermediate | - | [site](https://lmstudio.ai/) | 2026-12-09 |
+| **Ollama** | Run open-weight language models locally with a simple CLI and local HTTP API. | Yes (MIT) | Free software¹ | beginner, intermediate, advanced | 191k / 19.7k (2026-12-20) | [site](https://ollama.com/) · [docs](https://docs.ollama.com/) · [repo](https://github.com/ollama/ollama) | 2026-12-09 |
 
 <details><summary>Notes and caveats</summary>
 
@@ -78,12 +78,12 @@ Coding agents, local models, MCP, agent frameworks, browser automation, testing 
 
 ## MCP (Model Context Protocol)
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **GitHub MCP Server** | GitHub's official MCP server for repository, issue and pull-request access from AI tools. | Yes (MIT) | Free software¹ | intermediate, advanced | [site](https://github.com/github/github-mcp-server) · [repo](https://github.com/github/github-mcp-server) | 2026-12-09 |
-| **MCP reference servers** | Reference MCP server implementations maintained with the protocol; the README points to the MCP Registry for published servers. | Yes (see repo) | Free software¹ | intermediate, advanced | [site](https://github.com/modelcontextprotocol/servers) · [repo](https://github.com/modelcontextprotocol/servers) | 2026-12-09 |
-| **Model Context Protocol** | Open protocol for connecting AI applications to tools and data sources. Official documentation and specification. | Yes (see repo) | Free to read | beginner, intermediate, advanced | [site](https://modelcontextprotocol.io/) · [docs](https://modelcontextprotocol.io/specification/latest) · [repo](https://github.com/modelcontextprotocol/modelcontextprotocol) | 2026-12-09 |
-| **Playwright MCP** | MCP server from Microsoft that lets agents drive a browser through Playwright. | Yes (Apache-2.0) | Free software¹ | intermediate, advanced | [site](https://github.com/microsoft/playwright-mcp) · [repo](https://github.com/microsoft/playwright-mcp) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **GitHub MCP Server** | GitHub's official MCP server for repository, issue and pull-request access from AI tools. | Yes (MIT) | Free software¹ | intermediate, advanced | 35.4k / 5.6k (2026-12-20) | [site](https://github.com/github/github-mcp-server) · [repo](https://github.com/github/github-mcp-server) | 2026-12-09 |
+| **MCP reference servers** | Reference MCP server implementations maintained with the protocol; the README points to the MCP Registry for published servers. | Yes (see repo) | Free software¹ | intermediate, advanced | 93k / 12.1k (2026-12-20) | [site](https://github.com/modelcontextprotocol/servers) · [repo](https://github.com/modelcontextprotocol/servers) | 2026-12-09 |
+| **Model Context Protocol** | Open protocol for connecting AI applications to tools and data sources. Official documentation and specification. | Yes (see repo) | Free to read | beginner, intermediate, advanced | 10k / 2k (2026-12-20) | [site](https://modelcontextprotocol.io/) · [docs](https://modelcontextprotocol.io/specification/latest) · [repo](https://github.com/modelcontextprotocol/modelcontextprotocol) | 2026-12-09 |
+| **Playwright MCP** | MCP server from Microsoft that lets agents drive a browser through Playwright. | Yes (Apache-2.0) | Free software¹ | intermediate, advanced | 41.3k / 3.6k (2026-12-20) | [site](https://github.com/microsoft/playwright-mcp) · [repo](https://github.com/microsoft/playwright-mcp) | 2026-12-09 |
 
 <details><summary>Notes and caveats</summary>
 
@@ -95,14 +95,14 @@ Coding agents, local models, MCP, agent frameworks, browser automation, testing 
 
 ## Agent and AI application frameworks
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **Claude Agent SDK (Python)** | Anthropic's SDK for building agents on the same agent loop that powers Claude Code. | Yes (MIT) | Free software¹ | intermediate, advanced | [site](https://github.com/anthropics/claude-agent-sdk-python) · [repo](https://github.com/anthropics/claude-agent-sdk-python) | 2026-12-09 |
-| **LangGraph** | Framework for building stateful, controllable agent workflows as graphs. | Yes (MIT) | Free software¹ | intermediate, advanced | [site](https://langchain-ai.github.io/langgraph/) · [repo](https://github.com/langchain-ai/langgraph) | 2026-12-09 |
-| **LlamaIndex** | Framework for building RAG pipelines and agents over your own data. | Yes (MIT) | Free software¹ | intermediate, advanced | [site](https://developers.llamaindex.ai/python/framework/) · [repo](https://github.com/run-llama/llama_index) | 2026-12-09 |
-| **OpenAI Agents SDK (Python)** | OpenAI's lightweight SDK for multi-agent workflows with tools, handoffs and guardrails. | Yes (MIT) | Free software¹ | intermediate, advanced | [site](https://openai.github.io/openai-agents-python/) · [repo](https://github.com/openai/openai-agents-python) | 2026-12-09 |
-| **Pydantic AI** | Python agent framework built around typed, validated outputs. | Yes (MIT) | Free software¹ | intermediate, advanced | [site](https://pydantic.dev/docs/ai/overview/) · [repo](https://github.com/pydantic/pydantic-ai) | 2026-12-09 |
-| **Vercel AI SDK** | TypeScript toolkit for building AI applications with streaming, structured output and tool calling. | Yes (see repo) | Free software¹ | beginner, intermediate, advanced | [site](https://ai-sdk.dev/) · [repo](https://github.com/vercel/ai) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **Claude Agent SDK (Python)** | Anthropic's SDK for building agents on the same agent loop that powers Claude Code. | Yes (MIT) | Free software¹ | intermediate, advanced | 8.8k / 1.6k (2026-12-20) | [site](https://github.com/anthropics/claude-agent-sdk-python) · [repo](https://github.com/anthropics/claude-agent-sdk-python) | 2026-12-09 |
+| **LangGraph** | Framework for building stateful, controllable agent workflows as graphs. | Yes (MIT) | Free software¹ | intermediate, advanced | 46.5k / 8.1k (2026-12-20) | [site](https://langchain-ai.github.io/langgraph/) · [repo](https://github.com/langchain-ai/langgraph) | 2026-12-09 |
+| **LlamaIndex** | Framework for building RAG pipelines and agents over your own data. | Yes (MIT) | Free software¹ | intermediate, advanced | 53.3k / 8.9k (2026-12-20) | [site](https://developers.llamaindex.ai/python/framework/) · [repo](https://github.com/run-llama/llama_index) | 2026-12-09 |
+| **OpenAI Agents SDK (Python)** | OpenAI's lightweight SDK for multi-agent workflows with tools, handoffs and guardrails. | Yes (MIT) | Free software¹ | intermediate, advanced | 31.4k / 5.3k (2026-12-20) | [site](https://openai.github.io/openai-agents-python/) · [repo](https://github.com/openai/openai-agents-python) | 2026-12-09 |
+| **Pydantic AI** | Python agent framework built around typed, validated outputs. | Yes (MIT) | Free software¹ | intermediate, advanced | 21.8k / 3.5k (2026-12-20) | [site](https://pydantic.dev/docs/ai/overview/) · [repo](https://github.com/pydantic/pydantic-ai) | 2026-12-09 |
+| **Vercel AI SDK** | TypeScript toolkit for building AI applications with streaming, structured output and tool calling. | Yes (see repo) | Free software¹ | beginner, intermediate, advanced | 28.7k / 6k (2026-12-20) | [site](https://ai-sdk.dev/) · [repo](https://github.com/vercel/ai) | 2026-12-09 |
 
 <details><summary>Notes and caveats</summary>
 
@@ -114,9 +114,9 @@ Coding agents, local models, MCP, agent frameworks, browser automation, testing 
 
 ## Browser automation
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **browser-use** | Open-source Python library that lets AI agents control a web browser. | Yes (MIT) | Free software¹ | intermediate, advanced | [site](https://github.com/browser-use/browser-use) · [repo](https://github.com/browser-use/browser-use) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **browser-use** | Open-source Python library that lets AI agents control a web browser. | Yes (MIT) | Free software¹ | intermediate, advanced | 124k / 13.9k (2026-12-20) | [site](https://github.com/browser-use/browser-use) · [repo](https://github.com/browser-use/browser-use) | 2026-12-09 |
 
 <details><summary>Notes and caveats</summary>
 
@@ -126,21 +126,23 @@ Coding agents, local models, MCP, agent frameworks, browser automation, testing 
 
 ## Testing and evaluation
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **Playwright** | End-to-end browser testing framework; the base for most browser-agent tooling. | Yes (Apache-2.0) | Free software¹ | beginner, intermediate, advanced | [site](https://playwright.dev/) · [repo](https://github.com/microsoft/playwright) | 2026-12-09 |
-| **promptfoo** | CLI and library for evaluating prompts and models and red-teaming LLM applications. | Yes (MIT) | Free software¹ | intermediate, advanced | [site](https://www.promptfoo.dev/) · [repo](https://github.com/promptfoo/promptfoo) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **Playwright** | End-to-end browser testing framework; the base for most browser-agent tooling. | Yes (Apache-2.0) | Free software¹ | beginner, intermediate, advanced | 103k / 7.2k (2026-12-20) | [site](https://playwright.dev/) · [repo](https://github.com/microsoft/playwright) | 2026-12-09 |
+| **promptfoo** | CLI and library for evaluating prompts and models and red-teaming LLM applications. | Yes (MIT) | Free software¹ | intermediate, advanced | 28.6k / 3.1k (2026-12-20) | [site](https://www.promptfoo.dev/) · [repo](https://github.com/promptfoo/promptfoo) | 2026-12-09 |
 
 ## Security
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **Gitleaks** | Open-source scanner that detects hard-coded secrets in git repositories. | Yes (MIT) | Free software¹ | beginner, intermediate, advanced | [site](https://github.com/gitleaks/gitleaks) · [repo](https://github.com/gitleaks/gitleaks) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **Gitleaks** | Open-source scanner that detects hard-coded secrets in git repositories. | Yes (MIT) | Free software¹ | beginner, intermediate, advanced | 32k / 2.5k (2026-12-20) | [site](https://github.com/gitleaks/gitleaks) · [repo](https://github.com/gitleaks/gitleaks) | 2026-12-09 |
 
 ## Standards and configuration
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **AGENTS.md** | Simple, open format for giving coding agents project instructions; used across many tools. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://agents.md/) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **AGENTS.md** | Simple, open format for giving coding agents project instructions; used across many tools. | Not verified | Free to read | beginner, intermediate, advanced | - | [site](https://agents.md/) | 2026-12-09 |
 
 ¹ *Free software* means the software is under an open-source licence as reported by GitHub. Model or API usage you connect to it can still cost money. We never state prices; use the vendor's pricing link.
+
+Stars and forks are GitHub numbers for the linked repository on the date in brackets. They show popularity, not quality. "-" means there is no linked GitHub repository.

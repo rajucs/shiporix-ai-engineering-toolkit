@@ -76,6 +76,7 @@ npm install          # once
 npm run validate     # schema + duplicates + quality rules
 npm run build        # regenerate tools/ and resources/ pages
 npm run check        # validate + generated-docs freshness + tests (run before every commit)
+npm run stats        # network: refresh data/github-stats.json, then npm run build
 npm run links        # network: check every URL in data/*.json
 npm run links:md     # network: check external links in all Markdown files
 npm run site         # build the website into dist/ (gitignored)

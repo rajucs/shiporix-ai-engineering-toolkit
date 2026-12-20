@@ -5,6 +5,7 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 ## [Unreleased]
 
 ### Added
+- GitHub stars, forks and last push date in the tools and resources directories (dated snapshot in `data/github-stats.json`), with a minimum-stars filter and sorting.
 - Guide: multimodal applications (images, PDFs, audio), with three official sources.
 - Guides: local model inference, cost, observability and human-in-the-loop, with seven new official sources.
 - Homepage: animated light hero with an illustrated session and "vibe meter", Learn/Build/Ship timeline, topic tabs.

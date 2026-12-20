@@ -7,34 +7,34 @@ Official documentation and reputable, freely readable material for AI applicatio
 
 ## Building AI applications
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **Claude developer documentation** | Official documentation for the Claude API, tool use, prompt engineering and agents. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://platform.claude.com/docs/en/home) | 2026-12-09 |
-| **Claude: Context windows** | Official explanation of how the context window works and why more context is not always better. | Not verified | Free to read | beginner, intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/context-windows) | 2026-12-12 |
-| **Claude: Embeddings** | Official Claude documentation on text embeddings, including that Anthropic does not offer its own embedding model. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/build-with-claude/embeddings) | 2026-12-11 |
-| **Claude: Glossary** | Official definitions of terms such as context window, tokens and temperature. | Not verified | Free to read | beginner, intermediate | [site](https://platform.claude.com/docs/en/about-claude/glossary) | 2026-12-12 |
-| **Claude: PDF support** | Official guide to sending PDF documents to Claude, with limits and cost notes. | Not verified | Free to read | intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/pdf-support) | 2026-12-20 |
-| **Claude: Prompt caching** | Official guide to reusing a repeated prompt prefix. | Not verified | Free to read | intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | 2026-12-12 |
-| **Claude: Structured outputs** | Official Claude documentation for getting responses that follow a schema. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | 2026-12-09 |
-| **Claude: Token counting** | Official guide to counting tokens before sending a request. | Not verified | Free to read | intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/token-counting) | 2026-12-12 |
-| **Claude: Tool use** | Official Claude documentation on tool use (function calling): the model returns a structured call that your application, or the provider, runs. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) | 2026-12-09 |
-| **Claude: Vision** | Official guide to sending images to Claude, with size rules and stated limitations. | Not verified | Free to read | intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/vision) | 2026-12-20 |
-| **DeepLearning.AI courses** | Courses and short courses on LLM applications, RAG and agents. | Not verified | See vendor | beginner, intermediate, advanced | [site](https://www.deeplearning.ai/courses) | 2026-12-09 |
-| **Gemini API documentation** | Official Gemini API documentation (resolves to Google AI Studio docs). | Not verified | Free to read | beginner, intermediate, advanced | [site](https://ai.google.dev/gemini-api/docs) | 2026-12-09 |
-| **Hugging Face Learn** | Free courses on LLMs, agents, diffusion and more from Hugging Face. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://huggingface.co/learn) | 2026-12-09 |
-| **Ollama: Embeddings** | Official Ollama documentation on generating embeddings with local models for search and RAG. | Not verified | Free to read | intermediate, advanced | [site](https://docs.ollama.com/capabilities/embeddings) | 2026-12-11 |
-| **Ollama: FAQ** | Official answers on configuring the local runtime, including caching and network settings. | Not verified | Free to read | intermediate | [site](https://docs.ollama.com/faq) | 2026-12-12 |
-| **Ollama: Structured outputs** | Official Ollama documentation on constraining a local model's reply to JSON or a JSON Schema via the chat API. | Not verified | Free to read | intermediate, advanced | [site](https://docs.ollama.com/capabilities/structured-outputs) | 2026-12-09 |
-| **OpenAI API documentation** | Official documentation for OpenAI models, the API and guides. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://developers.openai.com/api/docs) | 2026-12-09 |
-| **OpenAI: Cost optimization** | Official guidance on lowering cost with smaller models, batching and flexible processing. | Not verified | Free to read | intermediate | [site](https://developers.openai.com/api/docs/guides/cost-optimization) | 2026-12-12 |
-| **OpenAI: File transcription** | Official guide to turning recorded audio into text, with supported formats and size limits. | Not verified | Free to read | intermediate | [site](https://developers.openai.com/api/docs/guides/speech-to-text) | 2026-12-20 |
-| **OpenAI: Function calling** | Official OpenAI guide to function calling (tools) so models can call code you define. | Not verified | Free to read | intermediate, advanced | [site](https://developers.openai.com/api/docs/guides/function-calling) | 2026-12-09 |
-| **OpenAI: Key concepts** | Official introduction to tokens, models and other basics of the OpenAI API. | Not verified | Free to read | beginner, intermediate | [site](https://developers.openai.com/api/docs/concepts) | 2026-12-12 |
-| **OpenAI: Structured model outputs** | Official OpenAI guide to getting model responses that conform to a JSON Schema. | Not verified | Free to read | intermediate, advanced | [site](https://developers.openai.com/api/docs/guides/structured-outputs) | 2026-12-09 |
-| **OpenAI: Vector embeddings** | Official OpenAI guide to creating embeddings and using them for search and similarity. | Not verified | Free to read | intermediate, advanced | [site](https://developers.openai.com/api/docs/guides/embeddings) | 2026-12-11 |
-| **OpenTelemetry: Generative AI semantic conventions** | Shared names for tracing and measuring generative AI calls. | Not verified | Free to read | intermediate | [site](https://github.com/open-telemetry/semantic-conventions-genai) | 2026-12-12 |
-| **pgvector** | README of the Postgres extension for storing vectors and running exact or approximate nearest-neighbour search. | Not verified | Free to read | intermediate, advanced | [site](https://github.com/pgvector/pgvector) | 2026-12-11 |
-| **Retrieval-Augmented Generation paper (Lewis et al., 2020)** | The research paper that introduced the term retrieval-augmented generation. | Not verified | Free to read | advanced | [site](https://arxiv.org/abs/2005.11401) | 2026-12-11 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **Claude developer documentation** | Official documentation for the Claude API, tool use, prompt engineering and agents. | Not verified | Free to read | beginner, intermediate, advanced | - | [site](https://platform.claude.com/docs/en/home) | 2026-12-09 |
+| **Claude: Context windows** | Official explanation of how the context window works and why more context is not always better. | Not verified | Free to read | beginner, intermediate | - | [site](https://platform.claude.com/docs/en/build-with-claude/context-windows) | 2026-12-12 |
+| **Claude: Embeddings** | Official Claude documentation on text embeddings, including that Anthropic does not offer its own embedding model. | Not verified | Free to read | intermediate, advanced | - | [site](https://platform.claude.com/docs/en/build-with-claude/embeddings) | 2026-12-11 |
+| **Claude: Glossary** | Official definitions of terms such as context window, tokens and temperature. | Not verified | Free to read | beginner, intermediate | - | [site](https://platform.claude.com/docs/en/about-claude/glossary) | 2026-12-12 |
+| **Claude: PDF support** | Official guide to sending PDF documents to Claude, with limits and cost notes. | Not verified | Free to read | intermediate | - | [site](https://platform.claude.com/docs/en/build-with-claude/pdf-support) | 2026-12-20 |
+| **Claude: Prompt caching** | Official guide to reusing a repeated prompt prefix. | Not verified | Free to read | intermediate | - | [site](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | 2026-12-12 |
+| **Claude: Structured outputs** | Official Claude documentation for getting responses that follow a schema. | Not verified | Free to read | intermediate, advanced | - | [site](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | 2026-12-09 |
+| **Claude: Token counting** | Official guide to counting tokens before sending a request. | Not verified | Free to read | intermediate | - | [site](https://platform.claude.com/docs/en/build-with-claude/token-counting) | 2026-12-12 |
+| **Claude: Tool use** | Official Claude documentation on tool use (function calling): the model returns a structured call that your application, or the provider, runs. | Not verified | Free to read | intermediate, advanced | - | [site](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) | 2026-12-09 |
+| **Claude: Vision** | Official guide to sending images to Claude, with size rules and stated limitations. | Not verified | Free to read | intermediate | - | [site](https://platform.claude.com/docs/en/build-with-claude/vision) | 2026-12-20 |
+| **DeepLearning.AI courses** | Courses and short courses on LLM applications, RAG and agents. | Not verified | See vendor | beginner, intermediate, advanced | - | [site](https://www.deeplearning.ai/courses) | 2026-12-09 |
+| **Gemini API documentation** | Official Gemini API documentation (resolves to Google AI Studio docs). | Not verified | Free to read | beginner, intermediate, advanced | - | [site](https://ai.google.dev/gemini-api/docs) | 2026-12-09 |
+| **Hugging Face Learn** | Free courses on LLMs, agents, diffusion and more from Hugging Face. | Not verified | Free to read | beginner, intermediate, advanced | - | [site](https://huggingface.co/learn) | 2026-12-09 |
+| **Ollama: Embeddings** | Official Ollama documentation on generating embeddings with local models for search and RAG. | Not verified | Free to read | intermediate, advanced | - | [site](https://docs.ollama.com/capabilities/embeddings) | 2026-12-11 |
+| **Ollama: FAQ** | Official answers on configuring the local runtime, including caching and network settings. | Not verified | Free to read | intermediate | - | [site](https://docs.ollama.com/faq) | 2026-12-12 |
+| **Ollama: Structured outputs** | Official Ollama documentation on constraining a local model's reply to JSON or a JSON Schema via the chat API. | Not verified | Free to read | intermediate, advanced | - | [site](https://docs.ollama.com/capabilities/structured-outputs) | 2026-12-09 |
+| **OpenAI API documentation** | Official documentation for OpenAI models, the API and guides. | Not verified | Free to read | beginner, intermediate, advanced | - | [site](https://developers.openai.com/api/docs) | 2026-12-09 |
+| **OpenAI: Cost optimization** | Official guidance on lowering cost with smaller models, batching and flexible processing. | Not verified | Free to read | intermediate | - | [site](https://developers.openai.com/api/docs/guides/cost-optimization) | 2026-12-12 |
+| **OpenAI: File transcription** | Official guide to turning recorded audio into text, with supported formats and size limits. | Not verified | Free to read | intermediate | - | [site](https://developers.openai.com/api/docs/guides/speech-to-text) | 2026-12-20 |
+| **OpenAI: Function calling** | Official OpenAI guide to function calling (tools) so models can call code you define. | Not verified | Free to read | intermediate, advanced | - | [site](https://developers.openai.com/api/docs/guides/function-calling) | 2026-12-09 |
+| **OpenAI: Key concepts** | Official introduction to tokens, models and other basics of the OpenAI API. | Not verified | Free to read | beginner, intermediate | - | [site](https://developers.openai.com/api/docs/concepts) | 2026-12-12 |
+| **OpenAI: Structured model outputs** | Official OpenAI guide to getting model responses that conform to a JSON Schema. | Not verified | Free to read | intermediate, advanced | - | [site](https://developers.openai.com/api/docs/guides/structured-outputs) | 2026-12-09 |
+| **OpenAI: Vector embeddings** | Official OpenAI guide to creating embeddings and using them for search and similarity. | Not verified | Free to read | intermediate, advanced | - | [site](https://developers.openai.com/api/docs/guides/embeddings) | 2026-12-11 |
+| **OpenTelemetry: Generative AI semantic conventions** | Shared names for tracing and measuring generative AI calls. | Not verified | Free to read | intermediate | - | [site](https://github.com/open-telemetry/semantic-conventions-genai) | 2026-12-12 |
+| **pgvector** | README of the Postgres extension for storing vectors and running exact or approximate nearest-neighbour search. | Not verified | Free to read | intermediate, advanced | - | [site](https://github.com/pgvector/pgvector) | 2026-12-11 |
+| **Retrieval-Augmented Generation paper (Lewis et al., 2020)** | The research paper that introduced the term retrieval-augmented generation. | Not verified | Free to read | advanced | - | [site](https://arxiv.org/abs/2005.11401) | 2026-12-11 |
 
 <details><summary>Notes and caveats</summary>
 
@@ -46,52 +46,54 @@ Official documentation and reputable, freely readable material for AI applicatio
 
 ## Security
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **OWASP Cheat Sheet Series** | Concise, practical security guidance on authentication, sessions, injection, secrets and more. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://cheatsheetseries.owasp.org/) | 2026-12-09 |
-| **OWASP LLM Prompt Injection Prevention Cheat Sheet** | Practical defensive guidance on prompt injection: attack types, why input filtering is not a security boundary, and layered defenses. | Not verified | Free to read | intermediate, advanced | [site](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) | 2026-12-09 |
-| **OWASP LLM01: Prompt Injection** | OWASP's description of prompt injection (direct and indirect), its impact and seven mitigation strategies for LLM applications. | Not verified | Free to read | intermediate, advanced | [site](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | 2026-12-09 |
-| **OWASP LLM06: Excessive Agency** | Risk of giving an LLM system more functions, permissions or autonomy than it needs. | Not verified | Free to read | intermediate | [site](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) | 2026-12-12 |
-| **OWASP LLM08: Vector and Embedding Weaknesses** | OWASP description of access-control, leakage and poisoning risks in retrieval systems, with mitigations. | Not verified | Free to read | intermediate, advanced | [site](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) | 2026-12-11 |
-| **OWASP Top 10 for LLM Applications** | OWASP's catalogue of the most critical security risks for LLM-based applications, including prompt injection. | Not verified | Free to read | intermediate, advanced | [site](https://genai.owasp.org/llm-top-10/) | 2026-12-09 |
-| **OWASP Top Ten** | Awareness document for the most critical web application security risks. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://owasp.org/www-project-top-ten/) | 2026-12-09 |
-| **OWASP: Logging Cheat Sheet** | What to log, what never to log and how to protect logs. | Not verified | Free to read | intermediate | [site](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | 2026-12-12 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **OWASP Cheat Sheet Series** | Concise, practical security guidance on authentication, sessions, injection, secrets and more. | Not verified | Free to read | beginner, intermediate, advanced | - | [site](https://cheatsheetseries.owasp.org/) | 2026-12-09 |
+| **OWASP LLM Prompt Injection Prevention Cheat Sheet** | Practical defensive guidance on prompt injection: attack types, why input filtering is not a security boundary, and layered defenses. | Not verified | Free to read | intermediate, advanced | - | [site](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) | 2026-12-09 |
+| **OWASP LLM01: Prompt Injection** | OWASP's description of prompt injection (direct and indirect), its impact and seven mitigation strategies for LLM applications. | Not verified | Free to read | intermediate, advanced | - | [site](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | 2026-12-09 |
+| **OWASP LLM06: Excessive Agency** | Risk of giving an LLM system more functions, permissions or autonomy than it needs. | Not verified | Free to read | intermediate | - | [site](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) | 2026-12-12 |
+| **OWASP LLM08: Vector and Embedding Weaknesses** | OWASP description of access-control, leakage and poisoning risks in retrieval systems, with mitigations. | Not verified | Free to read | intermediate, advanced | - | [site](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) | 2026-12-11 |
+| **OWASP Top 10 for LLM Applications** | OWASP's catalogue of the most critical security risks for LLM-based applications, including prompt injection. | Not verified | Free to read | intermediate, advanced | - | [site](https://genai.owasp.org/llm-top-10/) | 2026-12-09 |
+| **OWASP Top Ten** | Awareness document for the most critical web application security risks. | Not verified | Free to read | beginner, intermediate, advanced | - | [site](https://owasp.org/www-project-top-ten/) | 2026-12-09 |
+| **OWASP: Logging Cheat Sheet** | What to log, what never to log and how to protect logs. | Not verified | Free to read | intermediate | - | [site](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | 2026-12-12 |
 
 ## Git and GitHub
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **Pro Git** | The Pro Git book, free to read online. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://git-scm.com/book/en/v2) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **Pro Git** | The Pro Git book, free to read online. | Not verified | Free to read | beginner, intermediate, advanced | - | [site](https://git-scm.com/book/en/v2) | 2026-12-09 |
 
 ## Fundamentals
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **roadmap.sh** | Community-driven learning roadmaps for developer roles and skills. | Not verified | Free to read | beginner, intermediate | [site](https://roadmap.sh/) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **roadmap.sh** | Community-driven learning roadmaps for developer roles and skills. | Not verified | Free to read | beginner, intermediate | - | [site](https://roadmap.sh/) | 2026-12-09 |
 
 ## Architecture
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **The Twelve-Factor App** | Methodology for building portable, deployable software-as-a-service apps. | Not verified | Free to read | intermediate, advanced | [site](https://12factor.net/) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **The Twelve-Factor App** | Methodology for building portable, deployable software-as-a-service apps. | Not verified | Free to read | intermediate, advanced | - | [site](https://12factor.net/) | 2026-12-09 |
 
 ## DevOps and operations
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **Docker documentation: Learn** | Official getting-started and learning material for Docker. | Not verified | Free to read | beginner, intermediate | [site](https://docs.docker.com/learn/) | 2026-12-09 |
-| **Site Reliability Engineering (Google)** | Google's SRE book, free to read online: monitoring, incident response, postmortems. | Not verified | Free to read | advanced | [site](https://sre.google/sre-book/table-of-contents/) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **Docker documentation: Learn** | Official getting-started and learning material for Docker. | Not verified | Free to read | beginner, intermediate | - | [site](https://docs.docker.com/learn/) | 2026-12-09 |
+| **Site Reliability Engineering (Google)** | Google's SRE book, free to read online: monitoring, incident response, postmortems. | Not verified | Free to read | advanced | - | [site](https://sre.google/sre-book/table-of-contents/) | 2026-12-09 |
 
 ## Accessibility
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **MDN: Accessibility** | Mozilla's guides to building accessible web content. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://developer.mozilla.org/en-US/docs/Web/Accessibility) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **MDN: Accessibility** | Mozilla's guides to building accessible web content. | Not verified | Free to read | beginner, intermediate, advanced | - | [site](https://developer.mozilla.org/en-US/docs/Web/Accessibility) | 2026-12-09 |
 
 ## Web and performance
 
-| Name | What it is | Open source | Cost | Level | Links | Verified |
-|---|---|---|---|---|---|---|
-| **web.dev Learn** | Google's free courses on HTML, CSS, accessibility, performance and more. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://web.dev/learn) | 2026-12-09 |
+| Name | What it is | Open source | Cost | Level | Stars / forks | Links | Verified |
+|---|---|---|---|---|---|---|---|
+| **web.dev Learn** | Google's free courses on HTML, CSS, accessibility, performance and more. | Not verified | Free to read | beginner, intermediate, advanced | - | [site](https://web.dev/learn) | 2026-12-09 |
 
 ¹ *Free software* means the software is under an open-source licence as reported by GitHub. Model or API usage you connect to it can still cost money. We never state prices; use the vendor's pricing link.
+
+Stars and forks are GitHub numbers for the linked repository on the date in brackets. They show popularity, not quality. "-" means there is no linked GitHub repository.
