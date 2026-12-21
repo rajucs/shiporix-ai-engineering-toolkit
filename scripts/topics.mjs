@@ -1,7 +1,7 @@
 // Topics join the modules: every article page belongs to at least one, and its "Related" box comes from here.
 // Paths are site paths. scripts/site.test.mjs fails if an article is missing or a link does not resolve.
 export const TOPICS = [
-  { id: 'plan', en: 'Plan a new project', bn: 'নতুন প্রজেক্ট পরিকল্পনা', links: ['workflows/idea-to-mvp/', 'prompts/requirements-analysis/', 'prompts/software-architecture/', 'prompts/database-design/', 'templates/prd-md/', 'templates/adr-md/', 'learning-paths/beginner-to-ai-assisted-developer/'] },
+  { id: 'plan', en: 'Plan a new project', bn: 'নতুন প্রজেক্ট পরিকল্পনা', links: ['workflows/idea-to-mvp/', 'prompts/requirements-analysis/', 'prompts/software-architecture/', 'prompts/database-design/', 'templates/prd-md/', 'templates/adr-md/', 'learning-paths/beginner-to-ai-assisted-developer/', 'learning-paths/technical-founder/'] },
   { id: 'agents', en: 'Work with a coding agent', bn: 'কোডিং এজেন্টের সাথে কাজ', links: ['templates/agents-md/', 'templates/claude-md/', 'workflows/feature-implementation/', 'prompts/codebase-understanding/', 'templates/mcp-config-md/', 'templates/mcp-example-json/', 'ai-applications/human-in-the-loop/', 'learning-paths/experienced-developer-to-ai-enabled-engineer/', 'tools/#g-terminal-agent'] },
   { id: 'debug', en: 'Debug and fix', bn: 'বাগ খোঁজা ও ঠিক করা', links: ['prompts/debugging/', 'workflows/bug-investigation/', 'prompts/test-generation/', 'prompts/incident-troubleshooting/', 'prompts/legacy-modernization/'] },
   { id: 'review', en: 'Review code', bn: 'কোড রিভিউ', links: ['prompts/code-review/', 'workflows/ai-assisted-code-review/', 'templates/code-review-checklist-md/', 'templates/pull-request-template-md/', 'prompts/test-generation/'] },

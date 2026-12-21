@@ -8,7 +8,8 @@ External links in these pages must already exist in [`data/resources.json`](../d
 |---|---|---|
 | [Beginner to AI-assisted developer](beginner-to-ai-assisted-developer.md) | Newcomers, career changers | Fundamentals first, AI as a reviewed assistant |
 | [Experienced developer to AI-enabled engineer](experienced-developer-to-ai-enabled-engineer.md) | Working developers | Agent workflows, instruction files, review and approval |
+| [Technical founder](technical-founder.md) | Founders and solo builders shipping a first product with AI tools | Scope, decisions you keep, security, readiness, rollback, handover |
 | [AI application developer](ai-application-developer.md) | Developers adding model features to a product | Structured output, tools, safety, RAG, evaluation, approval, cost |
 | [Production engineering with AI](production-engineering-with-ai.md) | Anyone shipping AI-built software | Security, testing, CI/CD, operations, rollback |
 
-Planned: technical founder, agentic software engineer, full-stack AI developer.
+Planned: agentic software engineer, full-stack AI developer.
