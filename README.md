@@ -34,7 +34,7 @@ AI can produce a working prototype in an afternoon. Turning it into software you
 | [AI tools directory](tools/README.md) | Coding agents, IDEs, local models, MCP, agent frameworks, browser automation, testing and security tools, each with licence, cost *link*, status and a `last verified` date | 31 entries |
 | [Learning resources](resources/README.md) | Official docs and free, reputable material for AI apps and engineering fundamentals | 41 entries |
 | [Prompt library](prompts/README.md) | Original prompts with objective, inputs, constraints, deliverables, validation and safety | 14 prompts |
-| [Workflows](workflows/README.md) | Step-by-step processes with approval checkpoints, failure modes and rollback | 5 workflows |
+| [Workflows](workflows/README.md) | Step-by-step processes with approval checkpoints, failure modes and rollback | 9 workflows |
 | [Templates](templates/README.md) | AGENTS.md, CLAUDE.md, MCP config, env example, PRD, ADR, PR and review checklists | 9 templates |
 | [AI application guides](ai-applications/README.md) | Building software that *uses* models: structured outputs, tools and agents, prompt injection and data safety, retrieval, evaluation | 13 guides |
 | [Learning paths](learning-paths/README.md) | Prerequisites, stages, exercises, mini-projects, self-assessment and completion criteria; no "expert in N days" promises | 5 paths |

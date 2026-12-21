@@ -5,6 +5,7 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 ## [Unreleased]
 
 ### Added
+- Workflows: security review, test-driven development with an agent, database migrations and codebase onboarding.
 - Prompts: API design, accessibility review, performance investigation and safe refactoring.
 - Learning path: technical founder (scope, decisions to keep, security, readiness, rollback, handover).
 - Learning path: AI application developer (nine stages, exercises, three mini-projects), linking all application guides and examples.
