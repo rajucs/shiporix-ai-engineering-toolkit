@@ -1,12 +1,12 @@
 # Project status
 
-Last updated: 2026-12-20 · Default branch `main` is the only branch. Foundation merged via PR #6 (CI green on GitHub). Repository renamed to `rajucs/shiporix-ai-engineering-toolkit` (stars/forks/history preserved; old URL redirects). Auto-delete of merged branches is enabled.
+Last updated: 2026-12-21 · Default branch `main` is the only branch. Foundation merged via PR #6 (CI green on GitHub). Repository renamed to `rajucs/shiporix-ai-engineering-toolkit` (stars/forks/history preserved; old URL redirects). Auto-delete of merged branches is enabled.
 
 ## Completed
 - First release **v0.1.0** (2026-12-12).
 - `ai-applications/`: 13 guides. Examples: `structured-output-guard`, `tool-approval-gate`, `mini-rag` (31 tests in total, run in CI; no real model used).
 - Website generator (Phase 3): 44 pages from the same data/Markdown; light theme by default; Ctrl/Cmd+K search palette; contents sidebar and pager on guides; tested (metadata, links, privacy, contrast, axe-core, JS behaviour). **Deployed to GitHub Pages** (live URL checked: all key pages, assets, sitemap return 200; 404 page works).
-- Phase 2 started: 3 learning paths, `examples/structured-output-guard`, social preview PNG (not yet uploaded to GitHub settings).
+- Phase 2 started: 4 learning paths, `examples/structured-output-guard`, social preview PNG (not yet uploaded to GitHub settings).
 - Licensing (LICENSE, LICENSE-CONTENT, LICENSING.md).
 - Phase 0 audit ([AUDIT.md](AUDIT.md)).
 - Data layer: `data/resources.json` (72 entries: 29 tools, 2 specs, 41 learning) + JSON Schema + validators + generator + tests.
@@ -28,7 +28,7 @@ Last updated: 2026-12-20 · Default branch `main` is the only branch. Foundation
 2. Owner: upload the social preview, decide on private vulnerability reporting, check the site on a phone.
 
 ## Pending
-Remaining prompts (API design, backend, frontend, UI/UX, accessibility, SEO, performance, refactoring, docs, deployment/DevOps) · 10 more workflows · 8 more templates (incl. Cursor rules after re-verifying format) · 4 more learning paths · more examples · human accessibility pass · launch plan review.
+Remaining prompts (API design, backend, frontend, UI/UX, accessibility, SEO, performance, refactoring, docs, deployment/DevOps) · 10 more workflows · 8 more templates (incl. Cursor rules after re-verifying format) · 3 more learning paths · more examples · human accessibility pass · launch plan review.
 
 ## Known issues
 - Counts in README ("30 entries", "10 prompts", ...) are hand-maintained. A future task should generate them.

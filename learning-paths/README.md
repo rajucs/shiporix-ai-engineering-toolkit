@@ -8,6 +8,7 @@ External links in these pages must already exist in [`data/resources.json`](../d
 |---|---|---|
 | [Beginner to AI-assisted developer](beginner-to-ai-assisted-developer.md) | Newcomers, career changers | Fundamentals first, AI as a reviewed assistant |
 | [Experienced developer to AI-enabled engineer](experienced-developer-to-ai-enabled-engineer.md) | Working developers | Agent workflows, instruction files, review and approval |
+| [AI application developer](ai-application-developer.md) | Developers adding model features to a product | Structured output, tools, safety, RAG, evaluation, approval, cost |
 | [Production engineering with AI](production-engineering-with-ai.md) | Anyone shipping AI-built software | Security, testing, CI/CD, operations, rollback |
 
-Planned: AI application developer, agentic software engineer, full-stack AI developer, technical founder. They need the Phase 2 `ai-applications/` guides first.
+Planned: technical founder, agentic software engineer, full-stack AI developer.
