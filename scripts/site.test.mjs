@@ -87,6 +87,12 @@ test('sitemap lists every indexable page and robots.txt points to it', () => {
 
 test('all internal links, anchors, downloads and search-index targets resolve', () => {
   const bad = [];
+  // Parse each target page once. Parsing it again for every anchor link made memory grow with the number of pages and links.
+  const idCache = new Map();
+  const hasId = (file, id) => {
+    if (!idCache.has(file)) { const w = dom(file).window; idCache.set(file, new Set([...w.document.querySelectorAll('[id]')].map((e) => e.id))); w.close(); }
+    return idCache.get(file).has(id);
+  };
   const target = (fromFile, href) => {
     const base = new URL(rel(fromFile).replace(/index\.html$/, ''), 'http://local/');
     const u = new URL(href, base);
@@ -102,12 +108,12 @@ test('all internal links, anchors, downloads and search-index targets resolve', 
       const t = target(f, href);
       if (f.endsWith('404.html')) continue;
       if (!existsSync(t.file)) { bad.push(`${rel(f)} -> ${href}`); continue; }
-      if (t.hash && t.file.endsWith('.html') && !dom(t.file).window.document.getElementById(t.hash)) bad.push(`${rel(f)} -> ${href} (anchor)`);
+      if (t.hash && t.file.endsWith('.html') && !hasId(t.file, t.hash)) bad.push(`${rel(f)} -> ${href} (anchor)`);
     }
   }
   for (const e of JSON.parse(readFileSync(join(out, 'assets/search-index.json'), 'utf8'))) {
     const t = target(join(out, 'index.html'), e.u);
-    if (!existsSync(t.file) || (t.hash && !dom(t.file).window.document.getElementById(t.hash))) bad.push(`search index -> ${e.u}`);
+    if (!existsSync(t.file) || (t.hash && !hasId(t.file, t.hash))) bad.push(`search index -> ${e.u}`);
   }
   assert.deepEqual(bad, []);
 });
@@ -174,6 +180,7 @@ test('axe-core finds no accessibility violations on any page', async () => {
     d.window.eval(axe.source);
     const r = await d.window.axe.run(d.window.document, { rules: { 'color-contrast': { enabled: false } } });
     for (const v of r.violations) problems.push(`${rel(f)}: ${v.id} (${v.impact}) ${v.nodes[0]?.html.slice(0, 90)}`);
+    d.window.close(); // free this page and its copy of axe before the next one
   }
   assert.deepEqual(problems, []);
 });
