@@ -74,6 +74,7 @@ export const BN_ITEMS = {
   'learning-paths/': {
     'beginner-to-ai-assisted-developer.md': ['একদম নতুন থেকে AI-সহায়ক ডেভেলপার', 'নতুনদের জন্য: আগে ভিত্তি, AI থাকবে যাচাই করা সহকারী হিসেবে।'],
     'experienced-developer-to-ai-enabled-engineer.md': ['অভিজ্ঞ ডেভেলপার থেকে AI-সক্ষম ইঞ্জিনিয়ার', 'এজেন্ট ওয়ার্কফ্লো, নির্দেশনা ফাইল, রিভিউ ও অনুমোদন।'],
+    'ai-application-developer.md': ['AI অ্যাপ ডেভেলপার', 'প্রোডাক্টে মডেল যোগ করা: নিরাপদ আউটপুট, টুল, RAG, মূল্যায়ন ও খরচ।'],
     'production-engineering-with-ai.md': ['AI দিয়ে প্রোডাকশন ইঞ্জিনিয়ারিং', 'নিরাপত্তা, টেস্টিং, CI/CD, পরিচালনা ও রোলব্যাক।'],
   },
   'ai-applications/': {
