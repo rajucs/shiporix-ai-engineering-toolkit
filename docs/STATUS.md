@@ -1,17 +1,17 @@
 # Project status
 
-Last updated: 2026-12-12 · Default branch `main` is the only branch. Foundation merged via PR #6 (CI green on GitHub). Repository renamed to `rajucs/shiporix-ai-engineering-toolkit` (stars/forks/history preserved; old URL redirects). Auto-delete of merged branches is enabled.
+Last updated: 2026-12-20 · Default branch `main` is the only branch. Foundation merged via PR #6 (CI green on GitHub). Repository renamed to `rajucs/shiporix-ai-engineering-toolkit` (stars/forks/history preserved; old URL redirects). Auto-delete of merged branches is enabled.
 
 ## Completed
 - First release **v0.1.0** (2026-12-12).
-- `ai-applications/`: 12 guides. Examples: `structured-output-guard`, `tool-approval-gate`, `mini-rag` (31 tests in total, run in CI; no real model used).
+- `ai-applications/`: 13 guides. Examples: `structured-output-guard`, `tool-approval-gate`, `mini-rag` (31 tests in total, run in CI; no real model used).
 - Website generator (Phase 3): 44 pages from the same data/Markdown; light theme by default; Ctrl/Cmd+K search palette; contents sidebar and pager on guides; tested (metadata, links, privacy, contrast, axe-core, JS behaviour). **Deployed to GitHub Pages** (live URL checked: all key pages, assets, sitemap return 200; 404 page works).
 - Phase 2 started: 3 learning paths, `examples/structured-output-guard`, social preview PNG (not yet uploaded to GitHub settings).
 - Licensing (LICENSE, LICENSE-CONTENT, LICENSING.md).
 - Phase 0 audit ([AUDIT.md](AUDIT.md)).
-- Data layer: `data/resources.json` (69 entries: 29 tools, 2 specs, 38 learning) + JSON Schema + validators + generator + tests.
+- Data layer: `data/resources.json` (72 entries: 29 tools, 2 specs, 41 learning) + JSON Schema + validators + generator + tests.
 - Pages: `tools/`, `resources/` (generated), `prompts/` (10), `workflows/` (5), `templates/` (9).
-- Governance: AGENTS.md, ROADMAP, CHANGELOG, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue forms, PR template, CI and weekly link-health workflows (**not yet run on GitHub**).
+- Governance: AGENTS.md, ROADMAP, CHANGELOG, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue forms, PR template, CI and weekly link-health workflows (link health ran successfully on 2026-12-14).
 - README and accessible SVG banner (rendered and checked in Chrome).
 
 ## Validation results (2026-12-12, local)
@@ -20,16 +20,15 @@ Last updated: 2026-12-12 · Default branch `main` is the only branch. Foundation
 | `npm run check` (data, generated pages, tests, website) | 38 of 38 pass |
 | Example suites | 31 of 31 pass (mini-rag 13, structured-output-guard 9, tool-approval-gate 9) |
 | `npm run links` (data URLs) | 92 checked: 92 ok, 0 broken; 2 redirects to a different host |
-| Link-health workflow on GitHub | not run yet (scheduled weekly, or run manually) |
+| Link-health workflow on GitHub | scheduled run succeeded on 2026-12-14 |
 | Real-browser visual check | Screenshots in headless Chrome only. **No** Lighthouse audit, screen-reader or physical-device testing |
 
 ## Current priorities
-1. Multimodal guide (the last planned `ai-applications/` guide).
-2. Remaining learning paths, then prompts, workflows and templates.
-3. Owner: upload the social preview, decide on private vulnerability reporting, check the site on a phone.
+1. Remaining learning paths, then prompts, workflows and templates.
+2. Owner: upload the social preview, decide on private vulnerability reporting, check the site on a phone.
 
 ## Pending
-Remaining prompts (API design, backend, frontend, UI/UX, accessibility, SEO, performance, refactoring, docs, deployment/DevOps) · 10 more workflows · 8 more templates (incl. Cursor rules after re-verifying format) · 4 more learning paths · 1 guide · more examples · human accessibility pass · launch plan review.
+Remaining prompts (API design, backend, frontend, UI/UX, accessibility, SEO, performance, refactoring, docs, deployment/DevOps) · 10 more workflows · 8 more templates (incl. Cursor rules after re-verifying format) · 4 more learning paths · more examples · human accessibility pass · launch plan review.
 
 ## Known issues
 - Counts in README ("30 entries", "10 prompts", ...) are hand-maintained. A future task should generate them.

@@ -3,7 +3,7 @@
 
 Official documentation and reputable, freely readable material for AI application engineering and software engineering fundamentals. The philosophy of this project: AI speeds up engineering, it does not replace engineering knowledge.
 
-**38 entries.** Source of truth: [data/resources.json](../data/resources.json). To add or correct an entry, see [CONTRIBUTING.md](../CONTRIBUTING.md).
+**41 entries.** Source of truth: [data/resources.json](../data/resources.json). To add or correct an entry, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Building AI applications
 
@@ -13,10 +13,12 @@ Official documentation and reputable, freely readable material for AI applicatio
 | **Claude: Context windows** | Official explanation of how the context window works and why more context is not always better. | Not verified | Free to read | beginner, intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/context-windows) | 2026-12-12 |
 | **Claude: Embeddings** | Official Claude documentation on text embeddings, including that Anthropic does not offer its own embedding model. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/build-with-claude/embeddings) | 2026-12-11 |
 | **Claude: Glossary** | Official definitions of terms such as context window, tokens and temperature. | Not verified | Free to read | beginner, intermediate | [site](https://platform.claude.com/docs/en/about-claude/glossary) | 2026-12-12 |
+| **Claude: PDF support** | Official guide to sending PDF documents to Claude, with limits and cost notes. | Not verified | Free to read | intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/pdf-support) | 2026-12-20 |
 | **Claude: Prompt caching** | Official guide to reusing a repeated prompt prefix. | Not verified | Free to read | intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | 2026-12-12 |
 | **Claude: Structured outputs** | Official Claude documentation for getting responses that follow a schema. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | 2026-12-09 |
 | **Claude: Token counting** | Official guide to counting tokens before sending a request. | Not verified | Free to read | intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/token-counting) | 2026-12-12 |
 | **Claude: Tool use** | Official Claude documentation on tool use (function calling): the model returns a structured call that your application, or the provider, runs. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) | 2026-12-09 |
+| **Claude: Vision** | Official guide to sending images to Claude, with size rules and stated limitations. | Not verified | Free to read | intermediate | [site](https://platform.claude.com/docs/en/build-with-claude/vision) | 2026-12-20 |
 | **DeepLearning.AI courses** | Courses and short courses on LLM applications, RAG and agents. | Not verified | See vendor | beginner, intermediate, advanced | [site](https://www.deeplearning.ai/courses) | 2026-12-09 |
 | **Gemini API documentation** | Official Gemini API documentation (resolves to Google AI Studio docs). | Not verified | Free to read | beginner, intermediate, advanced | [site](https://ai.google.dev/gemini-api/docs) | 2026-12-09 |
 | **Hugging Face Learn** | Free courses on LLMs, agents, diffusion and more from Hugging Face. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://huggingface.co/learn) | 2026-12-09 |
@@ -25,6 +27,7 @@ Official documentation and reputable, freely readable material for AI applicatio
 | **Ollama: Structured outputs** | Official Ollama documentation on constraining a local model's reply to JSON or a JSON Schema via the chat API. | Not verified | Free to read | intermediate, advanced | [site](https://docs.ollama.com/capabilities/structured-outputs) | 2026-12-09 |
 | **OpenAI API documentation** | Official documentation for OpenAI models, the API and guides. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://developers.openai.com/api/docs) | 2026-12-09 |
 | **OpenAI: Cost optimization** | Official guidance on lowering cost with smaller models, batching and flexible processing. | Not verified | Free to read | intermediate | [site](https://developers.openai.com/api/docs/guides/cost-optimization) | 2026-12-12 |
+| **OpenAI: File transcription** | Official guide to turning recorded audio into text, with supported formats and size limits. | Not verified | Free to read | intermediate | [site](https://developers.openai.com/api/docs/guides/speech-to-text) | 2026-12-20 |
 | **OpenAI: Function calling** | Official OpenAI guide to function calling (tools) so models can call code you define. | Not verified | Free to read | intermediate, advanced | [site](https://developers.openai.com/api/docs/guides/function-calling) | 2026-12-09 |
 | **OpenAI: Key concepts** | Official introduction to tokens, models and other basics of the OpenAI API. | Not verified | Free to read | beginner, intermediate | [site](https://developers.openai.com/api/docs/concepts) | 2026-12-12 |
 | **OpenAI: Structured model outputs** | Official OpenAI guide to getting model responses that conform to a JSON Schema. | Not verified | Free to read | intermediate, advanced | [site](https://developers.openai.com/api/docs/guides/structured-outputs) | 2026-12-09 |

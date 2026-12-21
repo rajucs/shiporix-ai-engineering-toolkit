@@ -1500,6 +1500,63 @@
         "agents",
         "owasp"
       ]
+    },
+    {
+      "id": "claude-vision-docs",
+      "name": "Claude: Vision",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official guide to sending images to Claude, with size rules and stated limitations.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-20",
+      "tags": [
+        "multimodal",
+        "vision"
+      ]
+    },
+    {
+      "id": "claude-pdf-support-docs",
+      "name": "Claude: PDF support",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official guide to sending PDF documents to Claude, with limits and cost notes.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-20",
+      "tags": [
+        "multimodal",
+        "pdf"
+      ]
+    },
+    {
+      "id": "openai-file-transcription",
+      "name": "OpenAI: File transcription",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official guide to turning recorded audio into text, with supported formats and size limits.",
+      "url": "https://developers.openai.com/api/docs/guides/speech-to-text",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-20",
+      "tags": [
+        "multimodal",
+        "audio"
+      ]
     }
   ]
 }
