@@ -11,5 +11,9 @@ Step-by-step processes with **human approval checkpoints**, expected artifacts, 
 | [Bug investigation](bug-investigation.md) | Reproduce, root-cause and fix with a regression test |
 | [AI-assisted code review](ai-assisted-code-review.md) | Add an AI reviewer without losing human sign-off |
 | [Deployment and rollback](deployment-and-rollback.md) | Release gradually with a rehearsed way back |
+| [Security review](security-review.md) | Find and fix likely vulnerabilities with evidence and human triage |
+| [Test-driven development](test-driven-development.md) | Let tests steer the agent, one behaviour at a time |
+| [Database migrations](database-migrations.md) | Change a schema with expand-and-contract, rehearsal and a restore plan |
+| [Codebase onboarding](codebase-onboarding.md) | Learn an unfamiliar codebase and leave verified notes behind |
 
-Planned: MVP to production, onboarding, multi-agent collaboration, TDD, legacy migration, database migrations, API integration, security review, CI, production maintenance.
+Planned: MVP to production, multi-agent collaboration, legacy migration, API integration, CI, production maintenance.
