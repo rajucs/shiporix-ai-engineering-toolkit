@@ -4,6 +4,9 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 
 ## [Unreleased]
 
+### Fixed
+- Site test no longer runs out of memory as the site grows (anchor targets are parsed once instead of once per link). The deploy after the workflows merge had failed with this error.
+
 ### Added
 - Workflows: security review, test-driven development with an agent, database migrations and codebase onboarding.
 - Prompts: API design, accessibility review, performance investigation and safe refactoring.
