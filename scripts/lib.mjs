@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 
@@ -41,3 +41,10 @@ export function qualityProblems(resources, today = new Date()) {
   }
   return out;
 }
+
+// GitHub numbers snapshot (scripts/fetch-stats.mjs), keyed by repository URL
+export function loadStats() {
+  const file = new URL('../data/github-stats.json', import.meta.url);
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).repos : {};
+}
+export const shortNum = (n) => (n < 1000 ? String(n) : `${(n / 1000).toFixed(n < 100000 ? 1 : 0).replace(/\.0$/, '')}k`);

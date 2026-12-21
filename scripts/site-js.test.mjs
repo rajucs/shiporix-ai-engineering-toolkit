@@ -191,3 +191,19 @@ test('dock menu: one key per step, each panel links to its sections, only one st
   menus[0].open = true; menus[2].open = true; menus[2].dispatchEvent(new w.Event('toggle'));
   assert.equal(menus[0].open, false);
 });
+
+test('tools: GitHub numbers can filter by minimum stars and sort within a category', () => {
+  const w = open('tools/'), d = w.document;
+  const set = (id, v) => { const el = d.getElementById(id); el.value = v; el.dispatchEvent(new w.Event('input')); };
+  set('f-stars', '10000');
+  assert.ok(visible(w).length > 0 && visible(w).every((c) => Number(c.dataset.stars) >= 10000));
+  set('f-stars', '');
+  set('f-sort', 'stars');
+  for (const g of d.querySelectorAll('.group')) {
+    const nums = [...g.querySelectorAll('article.card')].map((c) => Number(c.dataset.stars || -1));
+    assert.deepEqual(nums, [...nums].sort((a, b) => b - a), g.dataset.group);
+  }
+  set('f-sort', '');
+  const names = [...d.querySelector('.group').querySelectorAll('article.card')].map((c) => c.dataset.name);
+  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b)));
+});

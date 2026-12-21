@@ -149,7 +149,7 @@
   const dir = $('#dir');
   if (dir) {
     const cards = $$('.card', dir), groups = $$('.group', dir);
-    const f = { q: $('#f-q'), cat: $('#f-cat'), lvl: $('#f-lvl'), oss: $('#f-oss'), free: $('#f-free'), fav: $('#f-fav') };
+    const f = { q: $('#f-q'), cat: $('#f-cat'), lvl: $('#f-lvl'), oss: $('#f-oss'), free: $('#f-free'), fav: $('#f-fav'), stars: $('#f-stars'), sort: $('#f-sort') };
     const key = 'shiporix:favs';
     let favs = new Set(store.get(key, []));
     const paintFav = (c) => { const on = favs.has(c.dataset.id), b = $('.fav', c); b.setAttribute('aria-pressed', String(on)); b.firstElementChild.textContent = on ? '♥' : '♡'; };
@@ -159,9 +159,14 @@
       let shown = 0;
       cards.forEach((c) => {
         const ok = term.every((w) => c.dataset.text.includes(w)) && (!f.cat.value || c.dataset.cat === f.cat.value) && (!f.lvl.value || c.dataset.level.split(' ').includes(f.lvl.value))
-          && (!f.oss || !f.oss.checked || c.dataset.oss === 'true') && (!f.free.checked || c.dataset.free === 'true') && (!f.fav.checked || favs.has(c.dataset.id));
+          && (!f.oss || !f.oss.checked || c.dataset.oss === 'true') && (!f.free.checked || c.dataset.free === 'true') && (!f.fav.checked || favs.has(c.dataset.id))
+          && (!f.stars.value || Number(c.dataset.stars) >= Number(f.stars.value));
         c.hidden = !ok; if (ok) shown++;
       });
+      // sort inside each category; entries without numbers go last
+      const by = f.sort.value;
+      const val = (c) => (!c.dataset[by] ? -1 : by === 'pushed' ? Date.parse(c.dataset[by]) : Number(c.dataset[by]));
+      groups.forEach((g) => { const grid = $('.grid', g); $$('.card', grid).sort((a, b) => (by ? val(b) - val(a) : 0) || a.dataset.name.localeCompare(b.dataset.name)).forEach((c) => grid.appendChild(c)); });
       groups.forEach((g) => { g.hidden = !$$('.card', g).some((c) => !c.hidden); });
       $('#count').textContent = `Showing ${shown} of ${dir.dataset.total}`;
       $('#empty').hidden = shown !== 0;

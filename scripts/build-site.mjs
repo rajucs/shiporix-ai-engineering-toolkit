@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
 import { BN_NAV, BN_UI, BN_HOME, BN_STAGES, BN_GOALS, BN_SECTIONS, BN_ITEMS, BN_FAQ } from './i18n-bn.mjs';
 import { TOPICS, FEATURED } from './topics.mjs';
+import { loadStats, shortNum } from './lib.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const REPO = 'https://github.com/rajucs/shiporix-ai-engineering-toolkit';
@@ -120,6 +121,7 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
   rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
   const data = JSON.parse(read('data/resources.json')).resources;
   const meta = JSON.parse(read('data/repo-metadata.json'));
+  const stats = loadStats();
   const pages = []; // { path, title, description }
   const search = [];
 
@@ -297,11 +299,14 @@ ${lost ? body.replaceAll('__ROOT__', r) : fill(body, depth)}
     const oss = r.openSource === true ? `Open source${r.license ? ` · ${r.license}` : ''}` : r.openSource === false ? 'Not open source' : 'Licence not verified';
     const links = [['Site', r.url], r.docs && r.docs !== r.url ? ['Docs', r.docs] : null, r.repo ? ['Repo', r.repo] : null, r.costUrl ? ['Pricing', r.costUrl] : null].filter(Boolean)
       .map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${t}<span class="sr-only"> for ${esc(r.name)}</span></a>`).join('');
-    return `<article class="card" id="r-${esc(r.id)}" data-id="${esc(r.id)}" data-cat="${esc(r.category)}" data-level="${esc(r.level.join(' '))}" data-oss="${r.openSource === true}" data-free="${r.cost !== 'see-vendor'}" data-text="${esc((r.name + ' ' + r.summary + ' ' + r.tags.join(' ')).toLowerCase())}">
+    const s = stats[r.repo];
+    const nums = s ? `<p class="repo-stats"><span><strong>${shortNum(s.stars)}</strong> stars</span><span><strong>${shortNum(s.forks)}</strong> forks</span><span>Last push ${s.pushedAt}</span></p><p class="muted small">GitHub numbers checked ${s.checkedAt}</p>` : '';
+    return `<article class="card" id="r-${esc(r.id)}" data-stars="${s ? s.stars : ''}" data-forks="${s ? s.forks : ''}" data-pushed="${s ? s.pushedAt : ''}" data-name="${esc(r.name)}" data-id="${esc(r.id)}" data-cat="${esc(r.category)}" data-level="${esc(r.level.join(' '))}" data-oss="${r.openSource === true}" data-free="${r.cost !== 'see-vendor'}" data-text="${esc((r.name + ' ' + r.summary + ' ' + r.tags.join(' ')).toLowerCase())}">
   <div class="card-head"><span class="mono" aria-hidden="true">${esc(r.name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2))}</span><h3>${esc(r.name)}</h3><button class="fav" type="button" aria-pressed="false" aria-label="Favorite ${esc(r.name)}"><span aria-hidden="true">♡</span></button></div>
   ${r.status !== 'active' ? `<p class="status ${r.status}"><strong>${cap(r.status)}.</strong> ${esc(r.notes)}</p>` : ''}
   <p>${esc(r.summary)}</p>
   <p class="badges">${badge(oss, r.openSource ? 'ok' : '')}${badge(COST[r.cost])}${r.level.map((l) => badge(cap(l), 'lvl')).join('')}</p>
+  ${nums}
   <p class="links">${links}</p>
   ${r.status === 'active' && r.notes ? `<details><summary>Notes</summary><p>${esc(r.notes)}</p></details>` : ''}
   <p class="muted small">Verified ${dateFmt(r.lastVerified)}</p>
@@ -318,12 +323,15 @@ ${lost ? body.replaceAll('__ROOT__', r) : fill(body, depth)}
   <div class="field"><label for="f-q">Search</label><input id="f-q" type="search" placeholder="Name, topic…"></div>
   <div class="field"><label for="f-cat">Category</label><select id="f-cat"><option value="">All</option>${opts}</select></div>
   <div class="field"><label for="f-lvl">Level</label><select id="f-lvl"><option value="">All</option><option>beginner</option><option>intermediate</option><option>advanced</option></select></div>
+  <div class="field"><label for="f-stars">GitHub stars</label><select id="f-stars"><option value="">Any</option><option value="1000">1k or more</option><option value="10000">10k or more</option><option value="50000">50k or more</option></select></div>
+  <div class="field"><label for="f-sort">Sort within category</label><select id="f-sort"><option value="">Name</option><option value="stars">Most stars</option><option value="forks">Most forks</option><option value="pushed">Recently pushed</option></select></div>
   ${hasOss ? '<label class="check"><input id="f-oss" type="checkbox"> Open source only</label>' : ''}
   <label class="check"><input id="f-free" type="checkbox"> Free to use or read</label>
   <label class="check"><input id="f-fav" type="checkbox"> Favorites only</label>
   <button type="reset" class="btn ghost" id="f-reset">Reset</button>
 </form>
 <div class="countrow"><p id="count" class="muted" role="status" aria-live="polite">Showing ${items.length} of ${items.length}</p><p class="favtools" hidden><button type="button" class="btn ghost sm" id="fav-export">Export favorites</button> <label class="btn ghost sm" for="fav-import">Import favorites</label><input id="fav-import" type="file" accept="application/json" class="sr-only"> <span class="muted small">Favorites are saved in this browser only. Export them to move to another device.</span></p></div>
+<p class="muted small">Stars and forks show popularity, not quality. Entries without a linked GitHub repository have no numbers.</p>
 <div id="dir" data-total="${items.length}">${groups}</div>
 <p id="empty" class="empty" hidden>Nothing matches these filters.</p>`;
   }

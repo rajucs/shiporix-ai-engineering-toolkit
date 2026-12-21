@@ -17,6 +17,7 @@
     "links:md": "node scripts/check-links.mjs --md",
     "test": "node --test scripts/*.test.mjs",
     "check": "npm run validate && npm run check:built && npm test",
+    "stats": "node scripts/fetch-stats.mjs",
     "site": "node scripts/build-site.mjs",
     "site:preview": "node scripts/serve-site.mjs"
   },
