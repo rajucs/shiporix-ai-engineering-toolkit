@@ -8,6 +8,7 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 - Site test no longer runs out of memory as the site grows (anchor targets are parsed once instead of once per link). The deploy after the workflows merge had failed with this error.
 
 ### Added
+- Learning path: agentic software engineer (briefs, plans, test-led work, least privilege, approval gates, review, recovery, teamwork).
 - Workflows: security review, test-driven development with an agent, database migrations and codebase onboarding.
 - Prompts: API design, accessibility review, performance investigation and safe refactoring.
 - Learning path: technical founder (scope, decisions to keep, security, readiness, rollback, handover).

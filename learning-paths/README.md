@@ -10,6 +10,7 @@ External links in these pages must already exist in [`data/resources.json`](../d
 | [Experienced developer to AI-enabled engineer](experienced-developer-to-ai-enabled-engineer.md) | Working developers | Agent workflows, instruction files, review and approval |
 | [Technical founder](technical-founder.md) | Founders and solo builders shipping a first product with AI tools | Scope, decisions you keep, security, readiness, rollback, handover |
 | [AI application developer](ai-application-developer.md) | Developers adding model features to a product | Structured output, tools, safety, RAG, evaluation, approval, cost |
+| [Agentic software engineer](agentic-software-engineer.md) | Developers giving agents larger, multi-step tasks | Briefs, plans, test-led work, least privilege, approval gates, review, recovery |
 | [Production engineering with AI](production-engineering-with-ai.md) | Anyone shipping AI-built software | Security, testing, CI/CD, operations, rollback |
 
-Planned: agentic software engineer, full-stack AI developer.
+Planned: full-stack AI developer.
