@@ -45,3 +45,6 @@ Remaining prompts (backend, frontend, UI/UX, SEO, docs, deployment/DevOps) · 6 
 5. ~~Description and topics~~ Applied on 2026-12-09 (16 topics; those for unbuilt content are held back).
 6. **Issue #5** ("Where are the books?"): suggested reply once relaunched: *"The book collection was removed because of copyright concerns. This repository is being rebuilt as an AI engineering toolkit that links only to official and legally free resources. See the README."*
 7. **Maintainer contact** for the Code of Conduct and Security policy beyond GitHub's own tools.
+
+## Bangla
+Every article and template has a Bangla twin page (title, menus, headings, labels in Bangla). The article **bodies are still English**, and each Bangla page says so. Translating bodies is open work: prompts first (shortest, most copied), then guides. Prompt text itself should stay English unless a Bangla version is tested.

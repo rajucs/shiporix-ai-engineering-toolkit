@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, rmSync, ex
 import { join, posix, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
-import { BN_NAV, BN_UI, BN_HOME, BN_STAGES, BN_GOALS, BN_SECTIONS, BN_ITEMS, BN_FAQ } from './i18n-bn.mjs';
+import { BN_NAV, BN_UI, BN_HOME, BN_STAGES, BN_GOALS, BN_SECTIONS, BN_ITEMS, BN_FAQ, BN_HEADS, BN_ART, BN_DIR, bnNum } from './i18n-bn.mjs';
 import { TOPICS, FEATURED } from './topics.mjs';
 import { loadStats, shortNum } from './lib.mjs';
 
@@ -76,7 +76,7 @@ const EXPLAIN = {
   'examples/': ['Small runnable projects with tests.', 'You want to see a guide idea as code.', 'Clone the repository, then run npm ci, npm test and npm run demo in the example folder.'],
 };
 const explain = (dir, ui = { what: 'What it is', when: 'When to use it', how: 'How to use it' }, row = EXPLAIN[dir]) => `<dl class="explain">${[[ui.what, row[0]], [ui.when, row[1]], [ui.how, row[2]]].map(([t, d]) => `<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`;
-const EN_UI = { skip: 'Skip to content', search: 'Search', searchLong: 'Search tools, prompts, workflows, guides…', searchLabel: 'Search tools, prompts, workflows and guides', menu: 'Menu', dark: 'Dark theme', navLabel: 'Main', move: 'to move', openKey: 'to open', closeKey: 'to close', empty: '' };
+const EN_UI = { skip: 'Skip to content', search: 'Search', searchLong: 'Search tools, prompts, workflows, guides…', searchLabel: 'Search tools, prompts, workflows and guides', menu: 'Menu', dark: 'Dark theme', navLabel: 'Main', move: 'to move', openKey: 'to open', closeKey: 'to close', empty: '', dlg: 'Search Shiporix', closeSearch: 'Close search', results: 'Results' };
 // header menu: the same three steps as the home page route
 const GROUPS = [['Learn', ['learning-paths/', 'resources/', 'ai-applications/'], 'resources'], ['Build', ['tools/', 'prompts/', 'templates/'], 'tools'], ['Ship', ['workflows/', 'examples/'], 'ship']];
 const SECTION_ICON = { 'tools/': 'tools', 'prompts/': 'prompts', 'workflows/': 'workflows', 'ai-applications/': 'apps', 'templates/': 'templates', 'learning-paths/': 'paths', 'resources/': 'resources', 'examples/': 'examples' };
@@ -141,6 +141,8 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
   const TPL_NAMES = { 'prd.md': 'Product requirements (PRD)', 'adr.md': 'Architecture decision record (ADR)', 'pull-request-template.md': 'Pull request description' };
   const tplTitle = (f) => TPL_NAMES[f] || (f.endsWith('.md') ? firstH1(read(`templates/${f}`), f) : f);
   const exIdx = section('examples'); // README index only; code lives on GitHub
+  // every article and template has a Bangla twin under bn/ (Bangla title, menus and headings; the body is still English)
+  const TWINS = new Set([...[S.prompts, S.workflows, S.paths, S.apps].flatMap((sec) => sec.files.map((f) => `${sec.dir}/${slugify(f.replace(/\.md$/, ''))}/`)), ...tplFiles.map((f) => `templates/${slugify(f)}/`)]);
 
   // --- link rewriting from repo-relative Markdown links to site pages or GitHub ---
   const secMap = { prompts: 'prompts', workflows: 'workflows', 'learning-paths': 'learning-paths', 'ai-applications': 'ai-applications' };
@@ -170,8 +172,8 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
     const bn = lang === 'bn';
     const [dir, rest] = [path.split('/')[0], path.slice(path.indexOf('/') + 1).replace(/\/$/, '')];
     const [en, b, ic] = KIND[dir];
-    let title, href = `__ROOT__${path}`;
-    if (dir === 'tools') title = CAT[rest.replace('#g-', '')];
+    let title, href = `__ROOT__${bn && dir !== 'examples' ? 'bn/' : ''}${path}`;
+    if (dir === 'tools') title = (bn ? BN_DIR.cats : CAT)[rest.replace('#g-', '')];
     else if (dir === 'examples') { title = bn ? BN_ITEMS['examples/'][rest][0] : rest; href = `${REPO}/tree/main/examples/${rest}`; }
     else {
       const file = (dir === 'templates' ? tplFiles : S[{ prompts: 'prompts', workflows: 'workflows', 'ai-applications': 'apps', 'learning-paths': 'paths' }[dir]].files).find((f) => slugify(dir === 'templates' ? f : f.replace(/\.md$/, '')) === rest);
@@ -181,13 +183,14 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
     return { path, title: title.replace(/^(Workflow|Learning path):\s*/, ''), href, kind: bn ? b : en, icon: ic };
   }
   const refLink = (r) => `<a href="${r.href}"><span class="kind">${r.kind}</span>${esc(r.title)}</a>`;
-  function related(path) {
+  function related(path, lang = 'en') {
+    const bn = lang === 'bn';
     const mine = TOPICS.filter((t) => t.links.includes(path));
     const dir = path.split('/')[0];
     const all = [...new Set(mine.flatMap((t) => t.links))].filter((p) => p !== path);
     all.sort((a, b) => a.startsWith(dir + '/') - b.startsWith(dir + '/')); // other modules first
     if (!all.length) return '';
-    return `<aside class="related" aria-labelledby="rel"><h2 id="rel">Keep going: related pages</h2><p class="muted small">Topic: ${mine.map((t) => `<a href="__ROOT__#t-${t.id}">${t.en}</a>`).join(' · ')}</p><ul>${all.slice(0, 6).map((p) => `<li>${refLink(ref(p))}</li>`).join('')}</ul></aside>`;
+    return `<aside class="related" aria-labelledby="rel"><h2 id="rel">${bn ? BN_ART.keepGoing : 'Keep going: related pages'}</h2><p class="muted small">${bn ? BN_ART.topic : 'Topic'}: ${mine.map((t) => `<a href="__ROOT__${bn ? 'bn/' : ''}#t-${t.id}">${bn ? t.bn : t.en}</a>`).join(' · ')}</p><ul>${all.slice(0, 6).map((p) => `<li>${refLink(ref(p, lang))}</li>`).join('')}</ul></aside>`;
   }
   const topicCards = (lang) => `<div class="topics">${TOPICS.map((t) => `<section class="topic" aria-labelledby="t-${t.id}"><h3 id="t-${t.id}">${lang === 'bn' ? t.bn : t.en}</h3><ul>${t.links.map((p) => `<li>${refLink(ref(p, lang))}</li>`).join('')}</ul></section>`).join('')}</div>`;
 
@@ -201,11 +204,11 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
     const lost = path === '404.html';
     const r = lost ? new URL(siteUrl).pathname : root(depth) || './';
     const bn = lang === 'bn';
-    const ui = bn ? BN_UI : EN_UI;
+    const ui = bn ? { ...BN_UI, dlg: BN_DIR.dlg, closeSearch: BN_DIR.closeSearch, results: BN_DIR.results } : EN_UI;
     const full = path === '' ? meta.projectTitle : bn && path === 'bn/' ? title : `${title} | Shiporix`;
     const url = siteUrl + path;
     const enPath = bn ? path.slice(3) : path;
-    const hasTwin = BN_PAGES.includes(enPath) && !noindex;
+    const hasTwin = (BN_PAGES.includes(enPath) || TWINS.has(enPath)) && !noindex;
     const section = NAV.map(([p]) => p).find((p) => enPath.startsWith(p)) || '';
     const base = bn ? `${r}bn/` : r;
     const items = NAV.map(([p, label]) => [p, bn ? BN_NAV[p] : label]);
@@ -213,7 +216,7 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
     const crumbs = noindex || !enPath ? null : [['Shiporix', bn ? 'bn/' : ''], ...(section && section !== enPath ? [[items.find(([p]) => p === section)[1], (bn ? 'bn/' : '') + section]] : []), [title, path]];
     const graph = [jsonld && JSON.parse(jsonld), crumbs && { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: siteUrl + p })) }].filter(Boolean);
     const alternates = hasTwin ? [['en', enPath], ['bn', `bn/${enPath}`], ['x-default', enPath]].map(([h, p]) => `<link rel="alternate" hreflang="${h}" href="${esc(siteUrl + p)}">`).join('\n') : '';
-    const switchTo = bn ? r + enPath : `${r}bn/${BN_PAGES.includes(enPath) ? enPath : section}`;
+    const switchTo = bn ? r + enPath : `${r}bn/${hasTwin ? enPath : section}`;
     const langLink = `<a class="lang" href="${switchTo || './'}" hreflang="${bn ? 'en' : 'bn'}" lang="${bn ? 'en' : 'bn'}">${bn ? 'English' : 'বাংলা'}</a>`;
     const quick = `<div role="group" aria-label="Browse">${items.map(([p, label]) => `<a role="option" id="qo-${p.replace(/\W/g, '')}" href="${base}${p}"><span class="o-main"><strong>${label}</strong></span></a>`).join('')}</div>`;
     const count = { 'tools/': data.filter((x) => x.type !== 'learning').length, 'resources/': data.filter((x) => x.type === 'learning').length, 'prompts/': S.prompts.files.length, 'workflows/': S.workflows.files.length, 'ai-applications/': S.apps.files.length, 'learning-paths/': S.paths.files.length, 'templates/': tplFiles.filter((f) => f !== 'mcp-config.md').length, 'examples/': exIdx.t.rows.length };
@@ -247,7 +250,7 @@ ${noindex ? '' : '<meta name="robots" content="index,follow,max-image-preview:la
 <script>try{var t=localStorage.getItem('shiporix:theme')||'light';document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
 ${graph.length ? `<script type="application/ld+json">${ld({ '@context': 'https://schema.org', '@graph': graph })}</script>` : ''}
 </head>
-<body data-root="${r}">
+<body data-root="${r}"${bn ? ` data-copy="${esc(BN_DIR.copy)}" data-copied="${esc(BN_DIR.copied)}" data-press="${esc(BN_DIR.press)}"` : ''}>
 <a class="skip" href="#main">${ui.skip}</a>
 <header class="site-header">
   <div class="wrap bar">
@@ -263,12 +266,12 @@ ${graph.length ? `<script type="application/ld+json">${ld({ '@context': 'https:/
 <nav id="nav" class="dock" aria-label="${ui.navLabel}"><ul>${nav}</ul></nav>
 <div id="palette" class="palette"${bn ? ` data-empty="${esc(BN_UI.empty)}"` : ''} hidden>
   <div class="pal-backdrop" data-close></div>
-  <div class="pal-box" role="dialog" aria-modal="true" aria-label="Search Shiporix">
+  <div class="pal-box" role="dialog" aria-modal="true" aria-label="${ui.dlg}">
     <div class="pal-top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <label class="sr-only" for="q">${ui.searchLabel}</label>
       <input id="q" type="search" role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" placeholder="${ui.searchLong}" autocomplete="off" disabled>
-      <button class="pal-close" type="button" data-close aria-label="Close search">Esc</button></div>
-    <div id="results" class="pal-results" role="listbox" aria-label="Results">${quick}</div>
+      <button class="pal-close" type="button" data-close aria-label="${ui.closeSearch}">Esc</button></div>
+    <div id="results" class="pal-results" role="listbox" aria-label="${ui.results}">${quick}</div>
     <p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> ${ui.move}</span><span><kbd>↵</kbd> ${ui.openKey}</span><span><kbd>Esc</kbd> ${ui.closeKey}</span><span id="pal-status" class="sr-only" role="status" aria-live="polite"></span></p>
   </div>
 </div>
@@ -295,45 +298,51 @@ ${lost ? body.replaceAll('__ROOT__', r) : fill(body, depth)}
   const dateFmt = (d) => d;
   // --- components ---
   const badge = (txt, cls = '') => `<span class="badge ${cls}">${esc(txt)}</span>`;
-  function card(r) {
-    const oss = r.openSource === true ? `Open source${r.license ? ` · ${r.license}` : ''}` : r.openSource === false ? 'Not open source' : 'Licence not verified';
-    const links = [['Site', r.url], r.docs && r.docs !== r.url ? ['Docs', r.docs] : null, r.repo ? ['Repo', r.repo] : null, r.costUrl ? ['Pricing', r.costUrl] : null].filter(Boolean)
-      .map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${t}<span class="sr-only"> for ${esc(r.name)}</span></a>`).join('');
+  function card(r, lang = 'en') {
+    const bn = lang === 'bn', D = BN_DIR;
+    const oss = r.openSource === true ? `${bn ? D.oss1 : 'Open source'}${r.license ? ` · ${r.license}` : ''}` : r.openSource === false ? (bn ? D.oss0 : 'Not open source') : (bn ? D.ossU : 'Licence not verified');
+    const links = [[bn ? D.site : 'Site', r.url], r.docs && r.docs !== r.url ? [bn ? D.docs : 'Docs', r.docs] : null, r.repo ? [bn ? D.repo : 'Repo', r.repo] : null, r.costUrl ? [bn ? D.pricing : 'Pricing', r.costUrl] : null].filter(Boolean)
+      .map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${t}<span class="sr-only"> ${bn ? `${D.forName}: ${esc(r.name)}` : `for ${esc(r.name)}`}</span></a>`).join('');
     const s = stats[r.repo];
-    const nums = s ? `<p class="repo-stats"><span><strong>${shortNum(s.stars)}</strong> stars</span><span><strong>${shortNum(s.forks)}</strong> forks</span><span>Last push ${s.pushedAt}</span></p><p class="muted small">GitHub numbers checked ${s.checkedAt}</p>` : '';
+    const nums = s ? `<p class="repo-stats"><span><strong>${shortNum(s.stars)}</strong> ${bn ? D.starsW : 'stars'}</span><span><strong>${shortNum(s.forks)}</strong> ${bn ? D.forksW : 'forks'}</span><span>${bn ? D.lastPush : 'Last push'} ${s.pushedAt}</span></p><p class="muted small">${bn ? D.ghChecked : 'GitHub numbers checked'} ${s.checkedAt}</p>` : '';
+    const en = bn ? ' lang="en"' : ''; // card text comes from the data file and is English
     return `<article class="card" id="r-${esc(r.id)}" data-stars="${s ? s.stars : ''}" data-forks="${s ? s.forks : ''}" data-pushed="${s ? s.pushedAt : ''}" data-name="${esc(r.name)}" data-id="${esc(r.id)}" data-cat="${esc(r.category)}" data-level="${esc(r.level.join(' '))}" data-oss="${r.openSource === true}" data-free="${r.cost !== 'see-vendor'}" data-text="${esc((r.name + ' ' + r.summary + ' ' + r.tags.join(' ')).toLowerCase())}">
-  <div class="card-head"><span class="mono" aria-hidden="true">${esc(r.name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2))}</span><h3>${esc(r.name)}</h3><button class="fav" type="button" aria-pressed="false" aria-label="Favorite ${esc(r.name)}"><span aria-hidden="true">♡</span></button></div>
-  ${r.status !== 'active' ? `<p class="status ${r.status}"><strong>${cap(r.status)}.</strong> ${esc(r.notes)}</p>` : ''}
-  <p>${esc(r.summary)}</p>
-  <p class="badges">${badge(oss, r.openSource ? 'ok' : '')}${badge(COST[r.cost])}${r.level.map((l) => badge(cap(l), 'lvl')).join('')}</p>
+  <div class="card-head"><span class="mono" aria-hidden="true">${esc(r.name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2))}</span><h3${en}>${esc(r.name)}</h3><button class="fav" type="button" aria-pressed="false" aria-label="${bn ? `${D.favLabel}: ${esc(r.name)}` : `Favorite ${esc(r.name)}`}"><span aria-hidden="true">♡</span></button></div>
+  ${r.status !== 'active' ? `<p class="status ${r.status}"><strong>${bn ? D.statuses[r.status] : cap(r.status)}.</strong> <span${en}>${esc(r.notes)}</span></p>` : ''}
+  <p${en}>${esc(r.summary)}</p>
+  <p class="badges">${badge(oss, r.openSource ? 'ok' : '')}${badge(bn ? D.cost[r.cost] : COST[r.cost])}${r.level.map((l) => badge(bn ? D.levels[l] : cap(l), 'lvl')).join('')}</p>
   ${nums}
   <p class="links">${links}</p>
-  ${r.status === 'active' && r.notes ? `<details><summary>Notes</summary><p>${esc(r.notes)}</p></details>` : ''}
-  <p class="muted small">Verified ${dateFmt(r.lastVerified)}</p>
+  ${r.status === 'active' && r.notes ? `<details><summary>${bn ? D.notes : 'Notes'}</summary><p${en}>${esc(r.notes)}</p></details>` : ''}
+  <p class="muted small">${bn ? D.verified : 'Verified'} ${dateFmt(r.lastVerified)}</p>
 </article>`;
   }
-  function directory({ types, order, id }) {
+  function directory({ types, order, id }, lang = 'en') {
+    const bn = lang === 'bn', D = BN_DIR, cn = (c) => (bn ? D.cats[c] : CAT[c]);
     const items = data.filter((r) => types.includes(r.type));
     const cats = order.filter((c) => items.some((r) => r.category === c));
-    const groups = cats.map((c) => `<section class="group" data-group="${c}" aria-labelledby="g-${c}"><h2 id="g-${c}">${CAT[c]}</h2><div class="grid">${items.filter((r) => r.category === c).sort((a, b) => a.name.localeCompare(b.name)).map(card).join('')}</div></section>`).join('\n');
-    const opts = cats.map((c) => `<option value="${c}">${CAT[c]}</option>`).join('');
+    const groups = cats.map((c) => `<section class="group" data-group="${c}" aria-labelledby="g-${c}"><h2 id="g-${c}">${cn(c)}</h2><div class="grid">${items.filter((r) => r.category === c).sort((a, b) => a.name.localeCompare(b.name)).map((r) => card(r, lang)).join('')}</div></section>`).join('\n');
+    const opts = cats.map((c) => `<option value="${c}">${cn(c)}</option>`).join('');
     const hasOss = items.some((r) => r.openSource === true);
-    const jump = `<nav class="jump" aria-label="Jump to category">${cats.map((c) => `<a href="#g-${c}">${CAT[c]}</a>`).join('')}</nav>`;
-    return `${jump}<form class="filters" role="search" aria-label="Filter ${id}" onsubmit="return false">
-  <div class="field"><label for="f-q">Search</label><input id="f-q" type="search" placeholder="Name, topic…"></div>
-  <div class="field"><label for="f-cat">Category</label><select id="f-cat"><option value="">All</option>${opts}</select></div>
-  <div class="field"><label for="f-lvl">Level</label><select id="f-lvl"><option value="">All</option><option>beginner</option><option>intermediate</option><option>advanced</option></select></div>
-  <div class="field"><label for="f-stars">GitHub stars</label><select id="f-stars"><option value="">Any</option><option value="1000">1k or more</option><option value="10000">10k or more</option><option value="50000">50k or more</option></select></div>
-  <div class="field"><label for="f-sort">Sort within category</label><select id="f-sort"><option value="">Name</option><option value="stars">Most stars</option><option value="forks">Most forks</option><option value="pushed">Recently pushed</option></select></div>
-  ${hasOss ? '<label class="check"><input id="f-oss" type="checkbox"> Open source only</label>' : ''}
-  <label class="check"><input id="f-free" type="checkbox"> Free to use or read</label>
-  <label class="check"><input id="f-fav" type="checkbox"> Favorites only</label>
-  <button type="reset" class="btn ghost" id="f-reset">Reset</button>
+    const jump = `<nav class="jump" aria-label="${bn ? D.jump : 'Jump to category'}">${cats.map((c) => `<a href="#g-${c}">${cn(c)}</a>`).join('')}</nav>`;
+    const T = bn ? { search: D.search, ph: D.placeholder, cat: D.category, lvl: D.level, all: D.all, stars: D.stars, any: D.any, s1: D.s1k, s2: D.s10k, s3: D.s50k, sort: D.sort, name: D.byName, ms: D.byStars, mf: D.byForks, rp: D.byPushed, oss: D.oss, free: D.free, fav: D.fav, reset: D.reset, ex: D.exportFav, im: D.importFav, fnote: D.favNote, note: D.starsNote, bg: D.levels.beginner, im2: D.levels.intermediate, ad: D.levels.advanced, label: D.filter, empty: D.empty }
+      : { search: 'Search', ph: 'Name, topic…', cat: 'Category', lvl: 'Level', all: 'All', stars: 'GitHub stars', any: 'Any', s1: '1k or more', s2: '10k or more', s3: '50k or more', sort: 'Sort within category', name: 'Name', ms: 'Most stars', mf: 'Most forks', rp: 'Recently pushed', oss: 'Open source only', free: 'Free to use or read', fav: 'Favorites only', reset: 'Reset', ex: 'Export favorites', im: 'Import favorites', fnote: 'Favorites are saved in this browser only. Export them to move to another device.', note: 'Stars and forks show popularity, not quality. Entries without a linked GitHub repository have no numbers.', bg: 'beginner', im2: 'intermediate', ad: 'advanced', label: `Filter ${id}`, empty: 'Nothing matches these filters.' };
+    const fmt = bn ? D.showing : 'Showing {shown} of {total}';
+    return `${jump}<form class="filters" role="search" aria-label="${T.label}" onsubmit="return false">
+  <div class="field"><label for="f-q">${T.search}</label><input id="f-q" type="search" placeholder="${T.ph}"></div>
+  <div class="field"><label for="f-cat">${T.cat}</label><select id="f-cat"><option value="">${T.all}</option>${opts}</select></div>
+  <div class="field"><label for="f-lvl">${T.lvl}</label><select id="f-lvl"><option value="">${T.all}</option><option value="beginner">${T.bg}</option><option value="intermediate">${T.im2}</option><option value="advanced">${T.ad}</option></select></div>
+  <div class="field"><label for="f-stars">${T.stars}</label><select id="f-stars"><option value="">${T.any}</option><option value="1000">${T.s1}</option><option value="10000">${T.s2}</option><option value="50000">${T.s3}</option></select></div>
+  <div class="field"><label for="f-sort">${T.sort}</label><select id="f-sort"><option value="">${T.name}</option><option value="stars">${T.ms}</option><option value="forks">${T.mf}</option><option value="pushed">${T.rp}</option></select></div>
+  ${hasOss ? `<label class="check"><input id="f-oss" type="checkbox"> ${T.oss}</label>` : ''}
+  <label class="check"><input id="f-free" type="checkbox"> ${T.free}</label>
+  <label class="check"><input id="f-fav" type="checkbox"> ${T.fav}</label>
+  <button type="reset" class="btn ghost" id="f-reset">${T.reset}</button>
 </form>
-<div class="countrow"><p id="count" class="muted" role="status" aria-live="polite">Showing ${items.length} of ${items.length}</p><p class="favtools" hidden><button type="button" class="btn ghost sm" id="fav-export">Export favorites</button> <label class="btn ghost sm" for="fav-import">Import favorites</label><input id="fav-import" type="file" accept="application/json" class="sr-only"> <span class="muted small">Favorites are saved in this browser only. Export them to move to another device.</span></p></div>
-<p class="muted small">Stars and forks show popularity, not quality. Entries without a linked GitHub repository have no numbers.</p>
+<div class="countrow"><p id="count" class="muted" role="status" aria-live="polite" data-fmt="${esc(fmt)}">${esc(fmt.replace('{shown}', bn ? bnNum(items.length) : items.length).replace('{total}', bn ? bnNum(items.length) : items.length))}</p><p class="favtools" hidden><button type="button" class="btn ghost sm" id="fav-export">${T.ex}</button> <label class="btn ghost sm" for="fav-import">${T.im}</label><input id="fav-import" type="file" accept="application/json" class="sr-only"> <span class="muted small">${T.fnote}</span></p></div>
+<p class="muted small">${T.note}</p>
 <div id="dir" data-total="${items.length}">${groups}</div>
-<p id="empty" class="empty" hidden>Nothing matches these filters.</p>`;
+<p id="empty" class="empty" hidden>${T.empty}</p>`;
   }
 
   // --- landing ---
@@ -389,17 +398,21 @@ ${bn ? '' : `<section aria-labelledby="trust" class="trust reveal"><div><h2 id="
     const site = { '@type': 'WebSite', name: 'Shiporix', alternateName: meta.projectTitle, url: siteUrl, inLanguage: ['en', 'bn'], description: meta.description, creator: { '@type': 'Person', name: meta.founder }, license: 'https://creativecommons.org/licenses/by/4.0/' };
     page({ path: bn ? 'bn/' : '', title: bn ? BN_HOME.title : 'Shiporix', description: bn ? BN_HOME.description : meta.description, body, depth: bn ? 1 : 0, lang, wide: true, jsonld: JSON.stringify(bn ? faqLd(faq) : site) });
     if (!bn) return;
-    // Bangla section pages: explanation in Bangla, links to the English articles
+    // Bangla section pages: explanation in Bangla; every item opens its Bangla twin (examples live on GitHub)
     const list = (dir) => Object.entries(BN_ITEMS[dir]).map(([file, [title, desc]]) => {
-      const href = dir === 'examples/' ? `${REPO}/tree/main/examples/${file}` : dir === 'templates/' ? `__ROOT__templates/${slugify(file)}/` : `__ROOT__${dir}${slugify(file.replace(/\.md$/, ''))}/`;
-      const hot = FEATURED.includes(`${dir}${slugify(file.replace(/\.md$/, ''))}/`) || (dir === 'templates/' && FEATURED.includes(`${dir}${slugify(file)}/`));
-      return `<a class="tile${hot ? ' hot' : ''}" href="${href}">${hot ? '<span class="flag">এখান থেকে শুরু</span>' : ''}${icon(sectionInfo[dir][0])}<h2>${esc(title)}</h2><p>${esc(desc)}</p><span class="more">${BN_UI.english} <span aria-hidden="true">→</span></span></a>`;
+      const key = dir === 'templates/' ? slugify(file) : slugify(file.replace(/\.md$/, ''));
+      const href = dir === 'examples/' ? `${REPO}/tree/main/examples/${file}` : `__ROOT__bn/${dir}${key}/`;
+      const hot = FEATURED.includes(`${dir}${key}/`);
+      return `<a class="tile${hot ? ' hot' : ''}" href="${href}">${hot ? '<span class="flag">এখান থেকে শুরু</span>' : ''}${icon(sectionInfo[dir][0])}<h2>${esc(title)}</h2><p>${esc(desc)}</p><span class="more">${BN_UI.open} <span aria-hidden="true">→</span></span></a>`;
     });
-    const catCards = (order, dir) => order.filter((c) => data.some((r) => r.category === c && (dir === 'resources/') === (r.type === 'learning'))).map((c) => { const inCat = data.filter((r) => r.category === c && (dir === 'resources/') === (r.type === 'learning')); return `<a class="tile" href="__ROOT__${dir}#g-${c}"><h2>${CAT[c]}</h2><p>${inCat.slice(0, 4).map((r) => esc(r.name)).join(', ')}${inCat.length > 4 ? ' …' : ''}</p><span class="more">${inCat.length}টি দেখুন <span aria-hidden="true">→</span></span></a>`; });
     for (const [p] of NAV) {
       const b = BN_SECTIONS[p];
-      const cards = p === 'tools/' ? catCards(TOOL_ORDER, p) : p === 'resources/' ? catCards(LEARN_ORDER, p) : list(p);
-      page({ path: `bn/${p}`, title: b.title, description: `${b.what} ${b.when}`, depth: 2, lang, body: `<p class="eyebrow">Shiporix</p><h1>${b.title}</h1>${explain(p, BN_UI, [b.what, b.when, b.how])}<div class="grid tiles">${cards.join('')}</div><p class="cta"><a class="btn ghost" href="__ROOT__${p}" hreflang="en">${BN_UI.english}</a></p>` });
+      if (p === 'tools/' || p === 'resources/') {
+        const isTools = p === 'tools/';
+        page({ path: `bn/${p}`, title: b.title, description: `${b.what} ${b.when}`, depth: 2, lang, body: `<p class="eyebrow">${BN_DIR.eyebrow}</p><h1>${b.title}</h1><p class="lead">${BN_DIR.lead[p]}</p>${explain(p, BN_UI, [b.what, b.when, b.how])}${isTools ? `<p class="note">${BN_DIR.toolsNote}</p>` : ''}<p class="muted small">${BN_DIR.cardsNote}</p>` + directory(isTools ? { types: ['tool', 'spec'], order: TOOL_ORDER, id: 'tools' } : { types: ['learning'], order: LEARN_ORDER, id: 'resources' }, 'bn') });
+        continue;
+      }
+      page({ path: `bn/${p}`, title: b.title, description: `${b.what} ${b.when}`, depth: 2, lang, body: `<p class="eyebrow">Shiporix</p><h1>${b.title}</h1>${explain(p, BN_UI, [b.what, b.when, b.how])}<div class="grid tiles">${list(p).join('')}</div>` });
     }
   }
   landing('en');
@@ -415,9 +428,14 @@ ${bn ? '' : `<section aria-labelledby="trust" class="trust reveal"><div><h2 id="
   data.filter((r) => r.type === 'learning').forEach((r) => search.push({ t: r.name, s: r.summary, u: `resources/#r-${r.id}`, k: 'Resource' }));
 
   // --- markdown sections (index + detail pages) ---
+  // Pages for the Bangla twin keep the English body (marked lang="en") and translate the surrounding page: title, menus, labels and section headings.
+  const toBnLinks = (html) => html.replace(/__ROOT__(?=(?:prompts|workflows|ai-applications|learning-paths|templates|tools|resources)\/)/g, '__ROOT__bn/');
+  const toBnHeads = (html) => html.replace(/<h2 id="([^"]+)">(.*?)<\/h2>/g, (m, id, inner) => { const b = BN_HEADS[inner.replace(/<[^>]+>/g, '')]; return b ? `<h2 id="${id}" lang="bn">${b}</h2>` : m; });
+  const bnNotice = () => `<p class="note" lang="bn">${BN_ART.notice} <a href="${REPO}/issues/new/choose" rel="noopener">${BN_ART.noticeLink}</a>।</p>`;
   function mdSection(key, dir, label, indexTitle, indexDesc, cellsToDesc) {
     const sec = S[key]; const cards = [];
-    const order = sec.files.map((f) => ({ slug: slugify(f.replace(/\.md$/, '')), title: firstH1(read(`${dir}/${f}`), f) }));
+    const bnItems = BN_ITEMS[`${dir}/`];
+    const order = sec.files.map((f) => ({ f, slug: slugify(f.replace(/\.md$/, '')), title: firstH1(read(`${dir}/${f}`), f), bnTitle: bnItems[f][0] }));
     for (const [i, f] of sec.files.entries()) {
       const src = `${dir}/${f}`; const md = read(src); const slug = slugify(f.replace(/\.md$/, ''));
       const row = sec.byFile.get(f); const title = firstH1(md, slug);
@@ -425,16 +443,26 @@ ${bn ? '' : `<section aria-labelledby="trust" class="trust reveal"><div><h2 id="
       const status = (md.match(/Status: \*\*([A-Za-z]+)\*\*/) || [])[1];
       const hot = FEATURED.includes(`${dir}/${slug}/`);
       cards[hot ? 'unshift' : 'push'](`<a class="tile${hot ? ' hot' : ''}" href="__ROOT__${dir}/${slug}/">${hot ? '<span class="flag">Start here</span>' : ''}${icon(ICON_KEY[dir])}<h2>${esc(title)}</h2><p>${esc(desc)}</p>${status ? `<span class="badge ${status === 'Verified' ? 'ok' : ''}">${status}</span>` : ''}</a>`);
-      const html = makeMarkdown(src, links).parse(stripFirstH1(md));
-      const heads = [...html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '')]);
-      const toc = heads.length >= 3 ? `<nav class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>${heads.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>` : '';
+      const rawHtml = makeMarkdown(src, links).parse(stripFirstH1(md));
       const mins = Math.max(1, Math.round(md.split(/\s+/).length / 200));
       const prev = order[i - 1], next = order[i + 1];
-      const pager = prev || next ? `<nav class="pager" aria-label="More in ${esc(label)}">${prev ? `<a class="pg prev" href="__ROOT__${dir}/${prev.slug}/"><span class="muted small">Previous</span><strong>${esc(prev.title)}</strong></a>` : '<span></span>'}${next ? `<a class="pg next" href="__ROOT__${dir}/${next.slug}/"><span class="muted small">Next</span><strong>${esc(next.title)}</strong></a>` : '<span></span>'}</nav>` : '';
-      const side = `<nav class="side" aria-label="All ${esc(label)}"><p class="toc-h">All ${esc(label)}</p><ul>${order.map((o) => `<li><a href="__ROOT__${dir}/${o.slug}/"${o.slug === slug ? ' aria-current="page"' : ''}>${esc(o.title)}</a></li>`).join('')}</ul></nav>`;
-      const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="__ROOT__${dir}/">${label}</a> <span aria-hidden="true">/</span> <span>${esc(title)}</span></nav>
-<div class="doc-layout">${side}<div><article class="doc"><h1>${esc(title)}</h1><p class="meta">${status ? `<span class="badge ${status === 'Verified' ? 'ok' : ''}">${status}</span> ` : ''}<span class="muted">${mins} min read</span> <span class="muted" aria-hidden="true">·</span> <a href="${REPO}/blob/main/${src}" rel="noopener">Edit on GitHub</a></p>${html}</article>${related(`${dir}/${slug}/`)}${pager}</div>${toc}</div>`;
-      page({ jsonld: JSON.stringify({ '@type': 'TechArticle', headline: title, inLanguage: 'en', url: `${siteUrl}${dir}/${slug}/`, author: { '@type': 'Person', name: meta.founder } }), path: `${dir}/${slug}/`, title, description: (md.match(/## (?:Objective|Purpose|Why it matters)\n+([^\n]+)/) || [, desc])[1].slice(0, 200), body, depth: 2 });
+      for (const lang of ['en', 'bn']) {
+        const bn = lang === 'bn', A = BN_ART, pre = bn ? 'bn/' : '';
+        const html = bn ? toBnHeads(rawHtml) : rawHtml;
+        const heads = [...html.matchAll(/<h2 id="([^"]+)"( lang="bn")?>(.*?)<\/h2>/g)].map((m) => [m[1], m[3].replace(/<[^>]+>/g, ''), !!m[2]]);
+        const toc = heads.length >= 3 ? `<nav class="toc" aria-label="${bn ? A.onThisPage : 'On this page'}"><p class="toc-h">${bn ? A.onThisPage : 'On this page'}</p><ol>${heads.map(([id, t, isBn]) => `<li><a href="#${id}"${bn && !isBn ? ' lang="en"' : ''}>${t}</a></li>`).join('')}</ol></nav>` : '';
+        const tt = (o) => (bn ? o.bnTitle : o.title);
+        const pager = prev || next ? `<nav class="pager" aria-label="${bn ? A.more(A.kinds[label]) : `More in ${esc(label)}`}">${prev ? `<a class="pg prev" href="__ROOT__${pre}${dir}/${prev.slug}/"><span class="muted small">${bn ? A.prev : 'Previous'}</span><strong>${esc(tt(prev))}</strong></a>` : '<span></span>'}${next ? `<a class="pg next" href="__ROOT__${pre}${dir}/${next.slug}/"><span class="muted small">${bn ? A.next : 'Next'}</span><strong>${esc(tt(next))}</strong></a>` : '<span></span>'}</nav>` : '';
+        const lab = bn ? A.kinds[label] : label;
+        const side = `<nav class="side" aria-label="${bn ? A.allOf(lab) : `All ${esc(label)}`}"><p class="toc-h">${bn ? A.allOf(lab) : `All ${esc(label)}`}</p><ul>${order.map((o) => `<li><a href="__ROOT__${pre}${dir}/${o.slug}/"${o.slug === slug ? ' aria-current="page"' : ''}>${esc(tt(o))}</a></li>`).join('')}</ul></nav>`;
+        const st = status ? `<span class="badge ${status === 'Verified' ? 'ok' : ''}">${bn ? A.status[status] || status : status}</span> ` : '';
+        const bTitle = bn ? bnItems[f][0] : title;
+        const content = bn ? `<div lang="en">${toBnLinks(html)}</div>` : html;
+        const body = `<nav class="crumbs" aria-label="${bn ? A.crumbs : 'Breadcrumb'}"><a href="__ROOT__${pre}${dir}/">${lab}</a> <span aria-hidden="true">/</span> <span>${esc(bTitle)}</span></nav>
+<div class="doc-layout">${side}<div><article class="doc"><h1>${esc(bTitle)}</h1><p class="meta">${st}<span class="muted">${bn ? A.minRead(mins) : `${mins} min read`}</span> <span class="muted" aria-hidden="true">·</span> <a href="${REPO}/blob/main/${src}" rel="noopener">${bn ? A.edit : 'Edit on GitHub'}</a></p>${bn ? bnNotice() : ''}${content}</article>${related(`${dir}/${slug}/`, lang)}${pager}</div>${toc}</div>`;
+        const d = bn ? bnItems[f][1] : (md.match(/## (?:Objective|Purpose|Why it matters)\n+([^\n]+)/) || [, desc])[1].slice(0, 200);
+        page({ jsonld: JSON.stringify({ '@type': 'TechArticle', headline: bTitle, inLanguage: lang, url: `${siteUrl}${pre}${dir}/${slug}/`, author: { '@type': 'Person', name: meta.founder } }), path: `${pre}${dir}/${slug}/`, title: bTitle, description: d, body, depth: bn ? 3 : 2, lang });
+      }
       search.push({ t: title, s: desc, u: `${dir}/${slug}/`, k: label, b: BN_ITEMS[`${dir}/`]?.[f]?.join(' ') });
     }
     const intro = makeMarkdown(`${dir}/README.md`, links).parse(stripFirstH1(sec.t.intro)); const outro = makeMarkdown(`${dir}/README.md`, links).parse(sec.t.outro);
@@ -453,11 +481,17 @@ ${bn ? '' : `<section aria-labelledby="trust" class="trust reveal"><div><h2 id="
     cpSync(join(ROOT, src), join(out, 'downloads', f));
     const isDoc = DOC_TEMPLATES.has(f);
     const lang = f.endsWith('.json') ? 'json' : f.endsWith('.md') ? 'markdown' : 'text';
-    const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="__ROOT__templates/">Templates</a> <span aria-hidden="true">/</span> <span>${esc(title)}</span></nav>`;
-    const body = isDoc
-      ? `${crumbs}<article class="doc"><h1>${esc(title)}</h1>${makeMarkdown(src, links).parse(stripFirstH1(raw))}</article><p><a class="btn ghost" href="__ROOT__downloads/${esc(f)}" download>Download ${esc(f)}</a></p>`
-      : `${crumbs}<h1>${esc(title)}</h1><p class="lead">${esc(desc)}</p><p class="note">Replace every <code>{{PLACEHOLDER}}</code> and fake value. Never commit real credentials.</p><p class="cta"><a class="btn ghost" href="__ROOT__downloads/${esc(f)}" download>Download ${esc(f)}</a></p><pre class="raw" data-lang="${lang}"><code>${esc(raw)}</code></pre>`;
-    page({ path: `templates/${slug}/`, wide: false, title: isDoc ? title : `${title} Template`, description: (isDoc ? desc : `${desc}. Copy-ready template from the Shiporix toolkit, MIT licensed.`).slice(0, 200), body: body + related(`templates/${slug}/`), depth: 2 });
+    for (const pl of ['en', 'bn']) {
+      const bn = pl === 'bn', pre = bn ? 'bn/' : '', A = BN_ART;
+      const [bt, bd] = bn ? BN_ITEMS['templates/'][f] : [title, desc];
+      const crumbs = `<nav class="crumbs" aria-label="${bn ? A.crumbs : 'Breadcrumb'}"><a href="__ROOT__${pre}templates/">${bn ? A.kinds.Templates : 'Templates'}</a> <span aria-hidden="true">/</span> <span>${esc(bt)}</span></nav>`;
+      const dl = `<a class="btn ghost" href="__ROOT__downloads/${esc(f)}" download>${bn ? `${A.download}: ${esc(f)}` : `Download ${esc(f)}`}</a>`;
+      const md = isDoc ? makeMarkdown(src, links).parse(stripFirstH1(raw)) : '';
+      const body = isDoc
+        ? `${crumbs}<article class="doc"><h1>${esc(bt)}</h1>${bn ? `${bnNotice()}<div lang="en">${toBnLinks(md)}</div>` : md}</article><p>${dl}</p>`
+        : `${crumbs}<h1>${esc(bt)}</h1><p class="lead">${esc(bn ? bd : desc)}</p><p class="note"${bn ? ' lang="bn"' : ''}>${bn ? A.replaceNote : 'Replace every <code>{{PLACEHOLDER}}</code> and fake value. Never commit real credentials.'}</p><p class="cta">${dl}</p><pre class="raw" data-lang="${lang}" lang="en"><code>${esc(raw)}</code></pre>`;
+      page({ path: `${pre}templates/${slug}/`, wide: false, title: bn ? bt : isDoc ? title : `${title} Template`, description: bn ? bd : (isDoc ? desc : `${desc}. Copy-ready template from the Shiporix toolkit, MIT licensed.`).slice(0, 200), body: body + related(`templates/${slug}/`, pl), depth: bn ? 3 : 2, lang: pl });
+    }
     const hot = FEATURED.includes(`templates/${slug}/`);
     if (!isDoc) tcards[hot ? 'unshift' : 'push'](`<a class="tile${hot ? ' hot' : ''}" href="__ROOT__templates/${slug}/">${hot ? '<span class="flag">Start here</span>' : ''}${icon('templates')}<h2>${esc(title)}</h2><p>${esc(desc)}</p><span class="muted">${esc(f)}</span></a>`);
     search.push({ t: title, s: desc, u: `templates/${slug}/`, k: 'Template', b: BN_ITEMS['templates/'][f]?.join(' ') });

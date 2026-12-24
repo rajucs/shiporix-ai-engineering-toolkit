@@ -3,6 +3,10 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.body.dataset.root || './';
+  const isBn = document.documentElement.lang === 'bn'; // Bangla pages send results to the Bangla twins
+  const lp = isBn ? 'bn/' : '';
+  const T = document.body.dataset; // Bangla labels, set by the page
+  const num = (n) => (isBn ? String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : String(n));
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable: ignore */ } },
@@ -24,11 +28,11 @@
   // copy buttons
   $$('pre').forEach((pre) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
+    b.type = 'button'; b.className = 'copy'; b.textContent = T.copy || 'Copy';
     b.addEventListener('click', async () => {
       const text = pre.querySelector('code').textContent;
-      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied. Read before pasting.'; } catch { b.textContent = 'Press Ctrl+C'; const r = document.createRange(); r.selectNodeContents(pre.querySelector('code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-      setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+      try { await navigator.clipboard.writeText(text); b.textContent = T.copied || 'Copied. Read before pasting.'; } catch { b.textContent = T.press || 'Press Ctrl+C'; const r = document.createRange(); r.selectNodeContents(pre.querySelector('code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      setTimeout(() => { b.textContent = T.copy || 'Copy'; }, 1800);
     });
     pre.append(b);
   });
@@ -118,9 +122,9 @@
     for (const { e } of scored) { if (!groups.has(e.k)) groups.set(e.k, []); if (groups.get(e.k).length < 5) groups.get(e.k).push(e); }
     const kinds = [...groups.keys()].sort((a, b) => (KIND_ORDER.indexOf(a) + 99) % 99 - (KIND_ORDER.indexOf(b) + 99) % 99);
     let n = 0;
-    box.innerHTML = kinds.map((k) => `<div role="group" aria-label="${esc(k)}"><p class="pal-grp" aria-hidden="true">${esc(k)}</p>${groups.get(k).map((e) => `<a role="option" id="o${n++}" href="${root}${esc(e.u)}"><span class="o-main"><strong>${hl(e.t, words)}</strong><span class="o-sum">${hl(e.s.slice(0, 110), words)}</span></span><span class="o-kind">${esc(e.k)}</span></a>`).join('')}</div>`).join('');
+    box.innerHTML = kinds.map((k) => `<div role="group" aria-label="${esc(k)}"><p class="pal-grp" aria-hidden="true">${esc(k)}</p>${groups.get(k).map((e) => `<a role="option" id="o${n++}" href="${root}${lp}${esc(e.u)}"><span class="o-main"><strong>${hl(e.t, words)}</strong><span class="o-sum">${hl(e.s.slice(0, 110), words)}</span></span><span class="o-kind">${esc(e.k)}</span></a>`).join('')}</div>`).join('');
     collect();
-    status.textContent = `${n} result${n === 1 ? '' : 's'}`;
+    status.textContent = isBn ? `${num(n)}টি ফলাফল` : `${n} result${n === 1 ? '' : 's'}`;
   };
   const open = (from) => { if (!pal) return; opener = from || (document.activeElement && document.activeElement !== document.body ? document.activeElement : triggers[0]); pal.hidden = false; document.body.classList.add('pal-open'); q.focus(); q.select(); run(); };
   const close = () => { if (pal.hidden) return; pal.hidden = true; document.body.classList.remove('pal-open'); q.value = ''; showQuick(); if (opener && opener.focus) opener.focus(); };
@@ -168,7 +172,7 @@
       const val = (c) => (!c.dataset[by] ? -1 : by === 'pushed' ? Date.parse(c.dataset[by]) : Number(c.dataset[by]));
       groups.forEach((g) => { const grid = $('.grid', g); $$('.card', grid).sort((a, b) => (by ? val(b) - val(a) : 0) || a.dataset.name.localeCompare(b.dataset.name)).forEach((c) => grid.appendChild(c)); });
       groups.forEach((g) => { g.hidden = !$$('.card', g).some((c) => !c.hidden); });
-      $('#count').textContent = `Showing ${shown} of ${dir.dataset.total}`;
+      $('#count').textContent = ($('#count').dataset.fmt || 'Showing {shown} of {total}').replace('{shown}', num(shown)).replace('{total}', num(dir.dataset.total));
       $('#empty').hidden = shown !== 0;
     };
     const ft = $('.favtools');

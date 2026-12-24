@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, { afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -15,7 +15,10 @@ const built = buildSite({ out, siteUrl: SITE });
 const walk = (d, o = []) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p, o) : o.push(p); } return o; };
 const htmlFiles = walk(out).filter((f) => f.endsWith('.html'));
 const rel = (f) => f.slice(out.length + 1);
-const dom = (f) => new JSDOM(readFileSync(f, 'utf8'));
+// jsdom windows that are never closed stay in memory, so every page parsed by a test is closed when that test ends
+const opened = [];
+const dom = (f) => { const d = new JSDOM(readFileSync(f, 'utf8')); opened.push(d); return d; };
+afterEach(() => { for (const d of opened.splice(0)) d.window.close(); });
 const data = load('data/resources.json').resources;
 
 test('site builds the expected pages', () => {

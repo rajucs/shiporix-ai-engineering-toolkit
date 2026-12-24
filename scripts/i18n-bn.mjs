@@ -59,7 +59,7 @@ export const BN_ITEMS = {
     'codebase-understanding.md': ['কোডবেস বোঝা', 'অচেনা রিপোজিটরির উৎস-উল্লেখসহ মানচিত্র, কিছু না বদলে।'],
     'debugging.md': ['ডিবাগিং', 'বাগ পুনরায় তৈরি করুন, মূল কারণ খুঁজুন, regression test-সহ ঠিক করুন।'],
     'code-review.md': ['কোড রিভিউ', 'কখন ভাঙবে সেই উদাহরণসহ, গুরুত্ব অনুযায়ী সাজানো ফলাফল।'],
-    'security-audit.md': ['নিরাপত্তা রিভিউ', 'OWASP ধাঁচের চেকলিস্ট ধরে প্রতিরক্ষামূলক রিভিউ।'],
+    'security-audit.md': ['অ্যাপ্লিকেশন নিরাপত্তা অডিট', 'OWASP ধাঁচের চেকলিস্ট ধরে প্রতিরক্ষামূলক রিভিউ।'],
     'test-generation.md': ['টেস্ট তৈরি', 'টেস্ট যোগ করুন এবং প্রমাণ করুন যে সেগুলো fail করতে পারে।'],
     'legacy-modernization.md': ['পুরনো সিস্টেম আধুনিকীকরণ', 'টেস্ট দিয়ে সুরক্ষিত রেখে ধাপে ধাপে পরিবর্তনের পরিকল্পনা।'],
     'incident-troubleshooting.md': ['প্রোডাকশন সমস্যা সামলানো', 'কিছু না বদলে কারণ খোঁজা ও postmortem-এর খসড়া।'],
@@ -91,21 +91,21 @@ export const BN_ITEMS = {
   'ai-applications/': {
     'ai-assisted-vs-ai-powered.md': ['AI দিয়ে কোড লেখা বনাম AI-চালিত অ্যাপ', 'মডেল যখন প্রোডাক্টের অংশ, তখন কী কী বদলায়।'],
     'llm-fundamentals.md': ['LLM-এর মৌলিক ধারণা', 'অ্যাপ বানানোর আগে token, context, sampling ও hallucination বুঝুন।'],
-    'structured-outputs.md': ['Structured output', 'মডেলের উত্তর কোডে ব্যবহারের আগে নিরাপদ করা।'],
+    'structured-outputs.md': ['কাঠামোবদ্ধ আউটপুট (Structured output)', 'মডেলের উত্তর কোডে ব্যবহারের আগে নিরাপদ করা।'],
     'tool-calling-and-agents.md': ['Tool calling ও এজেন্ট', 'ন্যূনতম অনুমতি ও মানুষের অনুমোদনসহ মডেলকে ক্ষমতা দেওয়া।'],
     'prompt-injection-and-data-safety.md': ['Prompt injection ও ডেটা সুরক্ষা', 'বিকৃত ইনপুট ধরে নিয়ে ডিজাইন, ডেটা ও গোপন key রক্ষা।'],
     'embeddings-and-vector-search.md': ['Embedding ও vector search', 'অর্থ দিয়ে লেখা খোঁজা, এবং এর সীমাবদ্ধতা।'],
-    'retrieval-augmented-generation.md': ['RAG', 'নিজের ডকুমেন্ট থেকে উৎস ও অ্যাক্সেস কন্ট্রোলসহ উত্তর।'],
+    'retrieval-augmented-generation.md': ['RAG: নিজের ডেটা থেকে উত্তর', 'নিজের ডকুমেন্ট থেকে উৎস ও অ্যাক্সেস কন্ট্রোলসহ উত্তর।'],
     'human-in-the-loop.md': ['মানুষের অনুমোদন সহ ডিজাইন', 'গুরুত্বপূর্ণ কাজের আগে একজন মানুষকে রাখা।'],
-    'observability.md': ['Observability', 'ব্যক্তিগত তথ্য লগ না করে কী ঘটল তা দেখা।'],
+    'observability.md': ['অবজার্ভেবিলিটি (Observability)', 'ব্যক্তিগত তথ্য লগ না করে কী ঘটল তা দেখা।'],
     'cost-optimization.md': ['খরচ নিয়ন্ত্রণ', 'মডেল ব্যবহারের খরচ মাপা, সীমা দেওয়া ও কমানো।'],
     'multimodal-applications.md': ['ছবি, PDF ও অডিও নিয়ে AI অ্যাপ', 'ছবি, PDF ও অডিও থেকে পড়া তথ্য যাচাই করে ব্যবহার করুন।'],
     'local-model-inference.md': ['নিজের কম্পিউটারে মডেল চালানো', 'নিজের হার্ডওয়্যারে মডেল চালানোর সুবিধা ও সীমা।'],
     'evaluating-llm-applications.md': ['LLM অ্যাপ মূল্যায়ন', 'মডেল-নির্ভর আচরণ বারবার পরীক্ষা করার উপায়।'],
   },
   'templates/': {
-    'AGENTS.md': ['AGENTS.md', 'কোডিং এজেন্টের জন্য প্রজেক্টের নির্দেশনা।'],
-    'CLAUDE.md': ['CLAUDE.md', 'Claude Code-এর প্রজেক্ট নির্দেশনা।'],
+    'AGENTS.md': ['AGENTS.md টেমপ্লেট', 'কোডিং এজেন্টের জন্য প্রজেক্টের নির্দেশনা।'],
+    'CLAUDE.md': ['CLAUDE.md টেমপ্লেট', 'Claude Code-এর প্রজেক্ট নির্দেশনা।'],
     'mcp.example.json': ['MCP কনফিগারেশন উদাহরণ', 'MCP সার্ভার সেটআপের নমুনা।'],
     'mcp-config.md': ['MCP কনফিগারেশন গাইড', 'কনফিগারেশনটা কীভাবে ব্যবহার করবেন।'],
     'env.example': ['Environment variable উদাহরণ', 'গোপন মান ছাড়া .env-এর নমুনা।'],
@@ -128,3 +128,51 @@ export const BN_FAQ = [
   ['নতুনরা কি ব্যবহার করতে পারবে?', 'হ্যাঁ, "শেখার পথ" থেকে শুরু করুন। বেশির ভাগ বিস্তারিত লেখা ইংরেজিতে।'],
   ['তথ্য কতটা নির্ভরযোগ্য?', 'প্রতিটি টুলে যাচাইয়ের তারিখ আছে। প্রম্পট ও ওয়ার্কফ্লোতে "Untested" লেখা থাকে যতক্ষণ না পরীক্ষা হয়।'],
 ];
+
+// ---- Bangla twins of article pages and directories ----
+// Article bodies are still English; headings, menus, labels and notices are Bangla.
+const DIGITS = '০১২৩৪৫৬৭৮৯';
+export const bnNum = (n) => String(n).replace(/\d/g, (d) => DIGITS[d]);
+
+// Headings of the structured pages (prompts, workflows, guides, learning paths). Template headings stay English: templates are meant to be copied as they are.
+export const BN_HEADS = {
+  'Objective': 'উদ্দেশ্য', 'Required inputs': 'প্রয়োজনীয় ইনপুট', 'Constraints': 'সীমাবদ্ধতা', 'Prompt': 'প্রম্পট', 'Deliverables': 'প্রত্যাশিত ফলাফল', 'Validation': 'যাচাই', 'Safety': 'নিরাপত্তা',
+  'Purpose': 'উদ্দেশ্য', 'Prerequisites': 'পূর্বশর্ত', 'Steps': 'ধাপ', 'Human approval checkpoints': 'মানুষের অনুমোদনের ধাপ', 'Commands and examples': 'কমান্ড ও উদাহরণ', 'Expected artifacts': 'প্রত্যাশিত ফলাফল',
+  'Testing and validation': 'টেস্ট ও যাচাই', 'Common failure modes': 'সাধারণ ব্যর্থতার ধরন', 'Recovery and rollback': 'পুনরুদ্ধার ও রোলব্যাক',
+  'Why it matters': 'কেন গুরুত্বপূর্ণ', 'Core ideas': 'মূল ধারণা', 'Practical checklist': 'ব্যবহারিক চেকলিস্ট', 'Try it': 'নিজে করে দেখুন', 'Sources': 'সূত্র',
+  'Learning stages': 'শেখার ধাপ', 'Recommended resources': 'সুপারিশ করা রিসোর্স', 'Practical exercises': 'ব্যবহারিক অনুশীলন', 'Mini-projects': 'ছোট প্রজেক্ট', 'Self-assessment questions': 'নিজেকে যাচাইয়ের প্রশ্ন', 'Completion criteria': 'সমাপ্তির মানদণ্ড',
+};
+
+export const BN_ART = {
+  notice: 'এই পাতার মূল লেখা এখনো ইংরেজিতে, বাংলা অনুবাদ হয়নি। শিরোনাম, মেনু আর নির্দেশনা বাংলায়। অনুবাদে সাহায্য করতে চাইলে',
+  noticeLink: 'GitHub-এ জানান',
+  crumbs: 'পথ', onThisPage: 'এই পাতায়', edit: 'GitHub-এ সম্পাদনা', prev: 'আগের', next: 'পরের', allOf: (l) => `সব ${l}`, more: (l) => `আরও ${l}`,
+  minRead: (n) => `${bnNum(n)} মিনিটে পড়া যায়`, keepGoing: 'আরও পড়ুন: সম্পর্কিত পাতা', topic: 'বিষয়', download: 'ডাউনলোড',
+  replaceNote: 'প্রতিটি {{PLACEHOLDER}} ও নকল মান বদলে নিন। আসল ক্রেডেনশিয়াল কখনো কমিট করবেন না।',
+  status: { Untested: 'অপরীক্ষিত', Verified: 'যাচাইকৃত' },
+  kinds: { Prompts: 'প্রম্পট', Workflows: 'ওয়ার্কফ্লো', 'AI apps': 'AI গাইড', 'Learning paths': 'শেখার পথ', Templates: 'টেমপ্লেট' },
+};
+
+export const BN_DIR = {
+  eyebrow: 'ডিরেক্টরি',
+  cardsNote: 'প্রতিটি কার্ডের বিবরণ ইংরেজিতে। মেনু, ফিল্টার ও লেবেল বাংলায়।',
+  toolsNote: 'প্রতিটি কার্ডের সতর্কতা পড়ুন: টুলের অবস্থা দ্রুত বদলায়। "ফ্রি সফটওয়্যার" মানে ওপেন-সোর্স লাইসেন্স; মডেল বা API ব্যবহারে খরচ হতে পারে। আমরা দাম লিখি না।',
+  jump: 'বিভাগে যান', filter: 'ফিল্টার', search: 'খুঁজুন', placeholder: 'নাম, বিষয়…', category: 'বিভাগ', level: 'স্তর', all: 'সব', stars: 'GitHub স্টার', any: 'যেকোনো',
+  s1k: '১ হাজার বা বেশি', s10k: '১০ হাজার বা বেশি', s50k: '৫০ হাজার বা বেশি', sort: 'বিভাগের ভেতরে সাজান', byName: 'নাম', byStars: 'সবচেয়ে বেশি স্টার', byForks: 'সবচেয়ে বেশি ফর্ক', byPushed: 'সম্প্রতি পুশ করা',
+  oss: 'শুধু ওপেন সোর্স', free: 'ব্যবহার বা পড়া বিনামূল্যে', fav: 'শুধু প্রিয়গুলো', reset: 'রিসেট', showing: '{total}টির মধ্যে {shown}টি দেখাচ্ছে', empty: 'এই ফিল্টারে কিছু মেলেনি।',
+  exportFav: 'প্রিয়গুলো এক্সপোর্ট', importFav: 'প্রিয়গুলো ইমপোর্ট', favNote: 'প্রিয়গুলো শুধু এই ব্রাউজারে জমা থাকে। অন্য ডিভাইসে নিতে এক্সপোর্ট করুন।',
+  starsNote: 'স্টার ও ফর্ক জনপ্রিয়তা দেখায়, মান নয়। যে এন্ট্রির GitHub রিপোজিটরি নেই, তার কোনো সংখ্যা নেই।',
+  site: 'সাইট', docs: 'ডক', repo: 'রিপো', pricing: 'মূল্য', forName: 'এর জন্য', verified: 'যাচাই করা হয়েছে', ghChecked: 'GitHub সংখ্যা যাচাই', lastPush: 'শেষ পুশ', starsW: 'স্টার', forksW: 'ফর্ক', notes: 'নোট',
+  oss1: 'ওপেন সোর্স', oss0: 'ওপেন সোর্স নয়', ossU: 'লাইসেন্স যাচাই হয়নি', favLabel: 'প্রিয় করুন',
+  cost: { 'free-software': 'ফ্রি সফটওয়্যার', 'free-to-read': 'পড়া বিনামূল্যে', 'see-vendor': 'ভেন্ডরের পেজ দেখুন' },
+  levels: { beginner: 'শিক্ষানবিশ', intermediate: 'মাঝারি', advanced: 'উন্নত' },
+  statuses: { active: 'সক্রিয়', restricted: 'সীমিত', archived: 'আর্কাইভ করা' },
+  cats: {
+    'terminal-agent': 'টার্মিনাল কোডিং এজেন্ট', 'ai-ide': 'AI-চালিত IDE ও এডিটর', 'open-source-assistant': 'ওপেন-সোর্স কোডিং সহকারী', 'local-model': 'লোকাল মডেল', mcp: 'MCP (Model Context Protocol)',
+    'agent-framework': 'এজেন্ট ও AI অ্যাপ ফ্রেমওয়ার্ক', 'browser-automation': 'ব্রাউজার অটোমেশন', 'testing-eval': 'টেস্টিং ও মূল্যায়ন', security: 'নিরাপত্তা', standards: 'স্ট্যান্ডার্ড ও কনফিগারেশন',
+    'ai-apps': 'AI অ্যাপ বানানো', git: 'Git ও GitHub', fundamentals: 'মৌলিক বিষয়', architecture: 'আর্কিটেকচার', devops: 'DevOps ও অপারেশন', accessibility: 'অ্যাক্সেসিবিলিটি', 'web-performance': 'ওয়েব ও পারফরম্যান্স',
+  },
+  lead: { 'tools/': 'কোডিং এজেন্ট, লোকাল মডেল, MCP, এজেন্ট ফ্রেমওয়ার্ক, ব্রাউজার অটোমেশন, টেস্টিং ও নিরাপত্তার টুল। প্রতিটি এন্ট্রি দেখানো তারিখে অফিসিয়াল সাইট বা রিপোজিটরির সঙ্গে মিলিয়ে দেখা হয়েছে। যা যাচাই করতে পারিনি, সেটা লেখা আছে।', 'resources/': 'অফিসিয়াল ডকুমেন্টেশন ও বিনামূল্যে পড়া যায় এমন লেখা। AI ইঞ্জিনিয়ারিংকে দ্রুত করে, কিন্তু ইঞ্জিনিয়ারিং জ্ঞানের বিকল্প নয়।' },
+  dlg: 'Shiporix-এ খুঁজুন', closeSearch: 'সার্চ বন্ধ করুন', results: 'ফলাফল',
+  copy: 'কপি', copied: 'কপি হয়েছে। পেস্ট করার আগে পড়ে নিন।', press: 'Ctrl+C চাপুন',
+};
