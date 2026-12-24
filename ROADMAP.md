@@ -21,7 +21,7 @@ Status key: ✅ done · 🟡 partial · ⬜ not started. Detail and validation r
 - ⬜ Historical resource preservation: nothing legitimate remains in the repo; see AUDIT
 
 ## Phase 2: Engineering content ⬜
-- 🟡 `learning-paths/`: 6 of 7 roadmaps (done: beginner, experienced developer, production engineering, AI application developer, technical founder, agentic software engineer)
+- ✅ `learning-paths/`: 7 of 7 roadmaps (beginner, experienced developer, production engineering, AI application developer, technical founder, agentic software engineer, full-stack AI developer)
 - ✅ `ai-applications/`: 13 guides done (LLM fundamentals, AI-assisted vs AI-powered, structured outputs, tool calling and agents, prompt injection and data safety, evaluation, embeddings and vector search, RAG, human-in-the-loop, observability, cost, local inference, multimodal)
 - ⬜ `engineering/` fundamentals (security, testing, architecture, multi-tenant SaaS)
 - 🟡 `examples/`: 3 of ~10 (structured-output-guard, tool-approval-gate, mini-rag; core verified in CI)
