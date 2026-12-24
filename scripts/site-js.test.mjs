@@ -121,7 +121,7 @@ test('search finds an article by its Bangla words', async () => {
   const w = open('bn/'), d = w.document;
   await tick();
   type(w, openPalette(w), 'ডিবাগিং');
-  assert.ok([...d.querySelectorAll('#results a[role="option"]')].some((a) => a.getAttribute('href') === '../prompts/debugging/'));
+  assert.ok([...d.querySelectorAll('#results a[role="option"]')].some((a) => a.getAttribute('href') === '../bn/prompts/debugging/'), 'Bangla search opens the Bangla page');
   type(w, d.getElementById('q'), 'zzzzzz');
   assert.match(d.getElementById('results').textContent, /[\u0980-\u09FF]/);
 });

@@ -5,6 +5,7 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 ## [Unreleased]
 
 ### Fixed
+- Bangla site: every prompt, workflow, guide, learning path and template now has a Bangla page under `bn/` (Bangla title, menus, labels, breadcrumbs, section headings and a notice that the body is still English). Before, any click from a Bangla page landed on an English page with English menus. The Bangla tools and resources pages are now full directories with Bangla filters and labels, search on Bangla pages opens Bangla pages, and the copy button and result counts speak Bangla.
 - Site test no longer runs out of memory as the site grows (anchor targets are parsed once instead of once per link). The deploy after the workflows merge had failed with this error.
 
 ### Added
