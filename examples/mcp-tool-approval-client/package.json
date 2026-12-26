@@ -1,0 +1,14 @@
+{
+  "name": "mcp-tool-approval-client",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Zero-dependency Streamable HTTP MCP client with a code-enforced read-only allowlist, human approval gate for side-effecting remote tools, and an audit log.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node src/cli.mjs --approve no",
+    "demo:live": "node src/cli.mjs --live --approve no"
+  }
+}
