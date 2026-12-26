@@ -14,7 +14,7 @@ Status key: ✅ done · 🟡 partial · ⬜ not started. Detail and validation r
 - ✅ AI tools directory and learning resources (58 entries)
 - ✅ README, banner, contribution docs, code of conduct, security policy
 - ✅ Issue forms, PR template, CI workflow
-- 🟡 Prompt library: 14 of ~24 planned prompts
+- 🟡 Prompt library: 18 of ~24 planned prompts
 - 🟡 Workflows: 9 of 15 planned
 - 🟡 Templates: 9 of 17 planned
 - ⬜ Cursor rules template (format must be re-verified; cursor.com/docs currently redirects off-site)

@@ -20,5 +20,9 @@ Original, reusable prompts for verifiable engineering outcomes. Each has the sam
 | [Accessibility review](accessibility-audit.md) | Quality | Ranked barriers with fixes and checks, plus what needs human testing |
 | [Performance investigation](performance-optimization.md) | Quality | Measure, find the cause, change one thing, prove the result |
 | [Safe refactoring](refactoring.md) | Maintenance | Small behaviour-preserving steps protected by tests |
+| [Backend implementation](backend-implementation.md) | Implementation | Plan, test first, then build one backend feature with validation and access checks |
+| [Frontend implementation](frontend-implementation.md) | Implementation | Build a screen with all states, keyboard support and user-visible tests |
+| [UI and UX review](ui-ux-review.md) | Quality | Ranked usability problems with minimal fixes and what to test with users |
+| [Deployment and release pipeline](deployment-devops.md) | Operations | Pipeline, rollback, secrets and post-deploy checks, with human approval |
 
-Planned: backend/frontend implementation, UI/UX, documentation, SEO, deployment/DevOps. See [ROADMAP](../ROADMAP.md).
+Planned: documentation, SEO. See [ROADMAP](../ROADMAP.md).

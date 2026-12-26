@@ -10,7 +10,7 @@ Last updated: 2026-12-21 · Default branch `main` is the only branch. Foundation
 - Licensing (LICENSE, LICENSE-CONTENT, LICENSING.md).
 - Phase 0 audit ([AUDIT.md](AUDIT.md)).
 - Data layer: `data/resources.json` (72 entries: 29 tools, 2 specs, 41 learning) + JSON Schema + validators + generator + tests.
-- Pages: `tools/`, `resources/` (generated), `prompts/` (14), `workflows/` (9), `templates/` (9).
+- Pages: `tools/`, `resources/` (generated), `prompts/` (18), `workflows/` (9), `templates/` (9).
 - Governance: AGENTS.md, ROADMAP, CHANGELOG, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue forms, PR template, CI and weekly link-health workflows (link health ran successfully on 2026-12-14).
 - README and accessible SVG banner (rendered and checked in Chrome).
 
@@ -28,7 +28,7 @@ Last updated: 2026-12-21 · Default branch `main` is the only branch. Foundation
 2. Owner: upload the social preview, decide on private vulnerability reporting, check the site on a phone.
 
 ## Pending
-Remaining prompts (backend, frontend, UI/UX, SEO, docs, deployment/DevOps) · 6 more workflows · 8 more templates (incl. Cursor rules after re-verifying format) · more examples · human accessibility pass · launch plan review.
+Remaining prompts (SEO, documentation and a few more) · 6 more workflows · 8 more templates (incl. Cursor rules after re-verifying format) · more examples · human accessibility pass · launch plan review.
 
 ## Known issues
 - Counts in README ("30 entries", "10 prompts", ...) are hand-maintained. A future task should generate them.
