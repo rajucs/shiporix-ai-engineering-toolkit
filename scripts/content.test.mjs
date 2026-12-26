@@ -107,3 +107,18 @@ test('ai-applications guides: required sections, status label, indexed, and ever
     for (const m of text.matchAll(/\]\((https?:[^)\s]+)\)/g)) assert.ok(known.has(norm(m[1])), `${f}: ${m[1]} is not in data/resources.json (add and verify it first)`);
   }
 });
+
+test('Bangla prompt bodies keep the same sections and the exact English prompt block', () => {
+  const dir = 'i18n/bn/prompts';
+  if (!existsSync(join(ROOT, dir))) return;
+  const code = (s) => [...s.matchAll(/```text\n([\s\S]*?)```/g)].map((m) => m[1]);
+  const ph = (s) => [...new Set(s.match(/\{\{[A-Z_]+\}\}/g) || [])].sort().join();
+  for (const f of mdIn(dir)) {
+    assert.ok(existsSync(join(ROOT, 'prompts', f)), `${dir}/${f} has no English source`);
+    const en = read(`prompts/${f}`), bn = read(`${dir}/${f}`);
+    assert.deepEqual(heads(bn), heads(en), `${dir}/${f}: section headings must match the English file`);
+    assert.deepEqual(code(bn), code(en), `${dir}/${f}: the prompt block must be identical to the English one`);
+    assert.equal(ph(bn), ph(en), `${dir}/${f}: placeholders must match`);
+    assert.match(bn, /^# .*[\u0980-\u09FF]/, `${dir}/${f}: title should be Bangla`);
+  }
+});

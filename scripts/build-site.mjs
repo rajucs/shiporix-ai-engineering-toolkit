@@ -431,7 +431,7 @@ ${bn ? '' : `<section aria-labelledby="trust" class="trust reveal"><div><h2 id="
   // Pages for the Bangla twin keep the English body (marked lang="en") and translate the surrounding page: title, menus, labels and section headings.
   const toBnLinks = (html) => html.replace(/__ROOT__(?=(?:prompts|workflows|ai-applications|learning-paths|templates|tools|resources)\/)/g, '__ROOT__bn/');
   const toBnHeads = (html) => html.replace(/<h2 id="([^"]+)">(.*?)<\/h2>/g, (m, id, inner) => { const b = BN_HEADS[inner.replace(/<[^>]+>/g, '')]; return b ? `<h2 id="${id}" lang="bn">${b}</h2>` : m; });
-  const bnNotice = () => `<p class="note" lang="bn">${BN_ART.notice} <a href="${REPO}/issues/new/choose" rel="noopener">${BN_ART.noticeLink}</a>।</p>`;
+  const bnNotice = (tr) => `<p class="note" lang="bn">${tr ? BN_ART.noticeTr : BN_ART.notice} <a href="${REPO}/issues/new/choose" rel="noopener">${BN_ART.noticeLink}</a>।</p>`;
   function mdSection(key, dir, label, indexTitle, indexDesc, cellsToDesc) {
     const sec = S[key]; const cards = [];
     const bnItems = BN_ITEMS[`${dir}/`];
@@ -444,11 +444,13 @@ ${bn ? '' : `<section aria-labelledby="trust" class="trust reveal"><div><h2 id="
       const hot = FEATURED.includes(`${dir}/${slug}/`);
       cards[hot ? 'unshift' : 'push'](`<a class="tile${hot ? ' hot' : ''}" href="__ROOT__${dir}/${slug}/">${hot ? '<span class="flag">Start here</span>' : ''}${icon(ICON_KEY[dir])}<h2>${esc(title)}</h2><p>${esc(desc)}</p>${status ? `<span class="badge ${status === 'Verified' ? 'ok' : ''}">${status}</span>` : ''}</a>`);
       const rawHtml = makeMarkdown(src, links).parse(stripFirstH1(md));
+      // Optional Bangla body: i18n/bn/<dir>/<file>. Same section headings and prompt block as the English file (tests enforce it).
+      const bnSrc = `i18n/bn/${src}`; const bnRaw = existsSync(join(ROOT, bnSrc)) ? makeMarkdown(src, links).parse(stripFirstH1(read(bnSrc))) : null;
       const mins = Math.max(1, Math.round(md.split(/\s+/).length / 200));
       const prev = order[i - 1], next = order[i + 1];
       for (const lang of ['en', 'bn']) {
         const bn = lang === 'bn', A = BN_ART, pre = bn ? 'bn/' : '';
-        const html = bn ? toBnHeads(rawHtml) : rawHtml;
+        const html = bn ? toBnHeads(bnRaw ?? rawHtml) : rawHtml;
         const heads = [...html.matchAll(/<h2 id="([^"]+)"( lang="bn")?>(.*?)<\/h2>/g)].map((m) => [m[1], m[3].replace(/<[^>]+>/g, ''), !!m[2]]);
         const toc = heads.length >= 3 ? `<nav class="toc" aria-label="${bn ? A.onThisPage : 'On this page'}"><p class="toc-h">${bn ? A.onThisPage : 'On this page'}</p><ol>${heads.map(([id, t, isBn]) => `<li><a href="#${id}"${bn && !isBn ? ' lang="en"' : ''}>${t}</a></li>`).join('')}</ol></nav>` : '';
         const tt = (o) => (bn ? o.bnTitle : o.title);
@@ -457,9 +459,9 @@ ${bn ? '' : `<section aria-labelledby="trust" class="trust reveal"><div><h2 id="
         const side = `<nav class="side" aria-label="${bn ? A.allOf(lab) : `All ${esc(label)}`}"><p class="toc-h">${bn ? A.allOf(lab) : `All ${esc(label)}`}</p><ul>${order.map((o) => `<li><a href="__ROOT__${pre}${dir}/${o.slug}/"${o.slug === slug ? ' aria-current="page"' : ''}>${esc(tt(o))}</a></li>`).join('')}</ul></nav>`;
         const st = status ? `<span class="badge ${status === 'Verified' ? 'ok' : ''}">${bn ? A.status[status] || status : status}</span> ` : '';
         const bTitle = bn ? bnItems[f][0] : title;
-        const content = bn ? `<div lang="en">${toBnLinks(html)}</div>` : html;
+        const content = bn ? (bnRaw ? toBnLinks(html).replace(/<pre>/g, '<pre lang="en">') : `<div lang="en">${toBnLinks(html)}</div>`) : html;
         const body = `<nav class="crumbs" aria-label="${bn ? A.crumbs : 'Breadcrumb'}"><a href="__ROOT__${pre}${dir}/">${lab}</a> <span aria-hidden="true">/</span> <span>${esc(bTitle)}</span></nav>
-<div class="doc-layout">${side}<div><article class="doc"><h1>${esc(bTitle)}</h1><p class="meta">${st}<span class="muted">${bn ? A.minRead(mins) : `${mins} min read`}</span> <span class="muted" aria-hidden="true">·</span> <a href="${REPO}/blob/main/${src}" rel="noopener">${bn ? A.edit : 'Edit on GitHub'}</a></p>${bn ? bnNotice() : ''}${content}</article>${related(`${dir}/${slug}/`, lang)}${pager}</div>${toc}</div>`;
+<div class="doc-layout">${side}<div><article class="doc"><h1>${esc(bTitle)}</h1><p class="meta">${st}<span class="muted">${bn ? A.minRead(mins) : `${mins} min read`}</span> <span class="muted" aria-hidden="true">·</span> <a href="${REPO}/blob/main/${bn && bnRaw ? bnSrc : src}" rel="noopener">${bn ? A.edit : 'Edit on GitHub'}</a></p>${bn ? bnNotice(!!bnRaw) : ''}${content}</article>${related(`${dir}/${slug}/`, lang)}${pager}</div>${toc}</div>`;
         const d = bn ? bnItems[f][1] : (md.match(/## (?:Objective|Purpose|Why it matters)\n+([^\n]+)/) || [, desc])[1].slice(0, 200);
         page({ jsonld: JSON.stringify({ '@type': 'TechArticle', headline: bTitle, inLanguage: lang, url: `${siteUrl}${pre}${dir}/${slug}/`, author: { '@type': 'Person', name: meta.founder } }), path: `${pre}${dir}/${slug}/`, title: bTitle, description: d, body, depth: bn ? 3 : 2, lang });
       }
