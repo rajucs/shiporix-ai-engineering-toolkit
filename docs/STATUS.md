@@ -47,4 +47,4 @@ Remaining prompts (SEO, documentation and a few more) · 6 more workflows · 8 m
 7. **Maintainer contact** for the Code of Conduct and Security policy beyond GitHub's own tools.
 
 ## Bangla
-Every article and template has a Bangla twin page (title, menus, headings, labels in Bangla). The article **bodies are still English**, and each Bangla page says so. Translating bodies is open work: prompts first (shortest, most copied), then guides. Prompt text itself should stay English unless a Bangla version is tested.
+Every article and template has a Bangla twin page (title, menus, headings, labels in Bangla). Article **bodies are English unless a translation exists** in `i18n/bn/<dir>/<file>.md` (same `##` headings and the same prompt block as the English file; a test enforces it). Translated so far: 3 prompts (debugging, code review, requirements analysis), **not yet reviewed by a Bangla speaker**, and the page says so. Open work: the other 15 prompts, then guides. The prompt block itself stays English until a Bangla version is tested.

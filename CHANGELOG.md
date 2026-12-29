@@ -9,6 +9,7 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 - Site test no longer runs out of memory as the site grows (anchor targets are parsed once instead of once per link). The deploy after the workflows merge had failed with this error.
 
 ### Added
+- Bangla bodies for three prompts (debugging, code review, requirements analysis) in `i18n/bn/prompts/`. The prompt block stays English; a test checks that headings, prompt text and placeholders match the English file. Marked as not yet reviewed by a Bangla speaker.
 - Prompts: backend implementation, frontend implementation, UI and UX review, deployment and release pipeline.
 - Learning path: full-stack AI developer (one complete product with an AI feature: server-side model calls, screens for slow and wrong answers, per-user data, cost, deployment, rollback). All seven planned paths now exist.
 - Learning path: agentic software engineer (briefs, plans, test-led work, least privilege, approval gates, review, recovery, teamwork).
