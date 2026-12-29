@@ -52,7 +52,7 @@ This is why every entry carries a verification date, and why [`npm run links`](s
 
 ## Website
 
-**Live: https://rajucs.github.io/shiporix-ai-engineering-toolkit/**: searchable tools directory with filters, prompts with copy buttons, workflows, templates, learning paths, favorites saved in your browser, light and dark themes, no tracking. It is built from the same data and Markdown as this repository (`npm run site`, preview with `npm run site:preview`) and its accessibility is checked with axe-core and colour-contrast tests in CI. It has not had a Lighthouse, screen-reader or physical-device review yet.
+**Live: <https://rajucs.github.io/shiporix-ai-engineering-toolkit/>**: searchable tools directory with filters, prompts with copy buttons, workflows, templates, learning paths, favorites saved in your browser, light and dark themes, no tracking. It is built from the same data and Markdown as this repository (`npm run site`, preview with `npm run site:preview`) and its accessibility is checked with axe-core and colour-contrast tests in CI. It has not had a Lighthouse, screen-reader or physical-device review yet.
 
 ## How the content stays consistent
 
