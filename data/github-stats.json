@@ -2,160 +2,160 @@
   "source": "GitHub REST API",
   "repos": {
     "https://github.com/Aider-AI/aider": {
-      "stars": 50539,
-      "forks": 5198,
+      "stars": 50647,
+      "forks": 5222,
       "pushedAt": "2026-05-22",
-      "checkedAt": "2026-12-20"
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/Orkas-AI/Orkas": {
-      "stars": 6445,
-      "forks": 431,
-      "pushedAt": "2026-12-19",
-      "checkedAt": "2026-12-20"
+      "stars": 5529,
+      "forks": 395,
+      "pushedAt": "2026-12-28",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/RooCodeInc/Roo-Code": {
-      "stars": 24218,
-      "forks": 3448,
+      "stars": 24215,
+      "forks": 3455,
       "pushedAt": "2026-05-15",
-      "checkedAt": "2026-12-20"
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/aaif-goose/goose": {
-      "stars": 57913,
-      "forks": 6813,
-      "pushedAt": "2026-12-19",
-      "checkedAt": "2026-12-20"
+      "stars": 58361,
+      "forks": 6862,
+      "pushedAt": "2026-12-29",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/anomalyco/opencode": {
-      "stars": 234598,
-      "forks": 32279,
-      "pushedAt": "2026-12-20",
-      "checkedAt": "2026-12-20"
+      "stars": 237549,
+      "forks": 32941,
+      "pushedAt": "2026-12-29",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/anthropics/claude-agent-sdk-python": {
-      "stars": 8826,
-      "forks": 1553,
-      "pushedAt": "2026-12-18",
-      "checkedAt": "2026-12-20"
+      "stars": 8909,
+      "forks": 1594,
+      "pushedAt": "2026-12-28",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/anthropics/claude-code": {
-      "stars": 159804,
-      "forks": 24796,
-      "pushedAt": "2026-12-19",
-      "checkedAt": "2026-12-20"
+      "stars": 160902,
+      "forks": 24911,
+      "pushedAt": "2026-12-29",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/browser-use/browser-use": {
-      "stars": 123941,
-      "forks": 13913,
-      "pushedAt": "2026-12-16",
-      "checkedAt": "2026-12-20"
+      "stars": 124646,
+      "forks": 14023,
+      "pushedAt": "2026-12-28",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/cline/cline": {
-      "stars": 72253,
-      "forks": 8190,
-      "pushedAt": "2026-12-18",
-      "checkedAt": "2026-12-20"
+      "stars": 72433,
+      "forks": 8294,
+      "pushedAt": "2026-12-23",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/continuedev/continue": {
-      "stars": 36698,
-      "forks": 5648,
-      "pushedAt": "2026-12-19",
-      "checkedAt": "2026-12-20"
+      "stars": 36752,
+      "forks": 5663,
+      "pushedAt": "2026-12-28",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/ggml-org/llama.cpp": {
-      "stars": 139920,
-      "forks": 27465,
-      "pushedAt": "2026-12-20",
-      "checkedAt": "2026-12-20"
+      "stars": 141177,
+      "forks": 28103,
+      "pushedAt": "2026-12-29",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/github/github-mcp-server": {
-      "stars": 35417,
-      "forks": 5586,
-      "pushedAt": "2026-12-20",
-      "checkedAt": "2026-12-20"
+      "stars": 35636,
+      "forks": 5668,
+      "pushedAt": "2026-12-28",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/gitleaks/gitleaks": {
-      "stars": 31954,
-      "forks": 2488,
+      "stars": 32240,
+      "forks": 2530,
       "pushedAt": "2026-12-09",
-      "checkedAt": "2026-12-20"
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/google-gemini/gemini-cli": {
-      "stars": 110111,
-      "forks": 15186,
-      "pushedAt": "2026-12-20",
-      "checkedAt": "2026-12-20"
+      "stars": 110386,
+      "forks": 15260,
+      "pushedAt": "2026-12-28",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/langchain-ai/langgraph": {
-      "stars": 46537,
-      "forks": 8111,
-      "pushedAt": "2026-12-20",
-      "checkedAt": "2026-12-20"
+      "stars": 46975,
+      "forks": 8210,
+      "pushedAt": "2026-12-29",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/microsoft/playwright": {
-      "stars": 102946,
-      "forks": 7249,
-      "pushedAt": "2026-12-20",
-      "checkedAt": "2026-12-20"
+      "stars": 103815,
+      "forks": 7366,
+      "pushedAt": "2026-12-29",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/microsoft/playwright-mcp": {
-      "stars": 41250,
-      "forks": 3641,
-      "pushedAt": "2026-12-17",
-      "checkedAt": "2026-12-20"
+      "stars": 41649,
+      "forks": 3703,
+      "pushedAt": "2026-12-28",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/modelcontextprotocol/modelcontextprotocol": {
-      "stars": 9972,
+      "stars": 10038,
       "forks": 1975,
-      "pushedAt": "2026-12-19",
-      "checkedAt": "2026-12-20"
+      "pushedAt": "2026-12-29",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/modelcontextprotocol/servers": {
-      "stars": 93022,
-      "forks": 12089,
-      "pushedAt": "2026-12-20",
-      "checkedAt": "2026-12-20"
+      "stars": 93288,
+      "forks": 12112,
+      "pushedAt": "2026-12-26",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/ollama/ollama": {
-      "stars": 190797,
-      "forks": 19725,
-      "pushedAt": "2026-12-19",
-      "checkedAt": "2026-12-20"
+      "stars": 191850,
+      "forks": 19996,
+      "pushedAt": "2026-12-29",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/openai/codex": {
-      "stars": 139247,
-      "forks": 22033,
-      "pushedAt": "2026-12-20",
-      "checkedAt": "2026-12-20"
+      "stars": 140575,
+      "forks": 22266,
+      "pushedAt": "2026-12-28",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/openai/openai-agents-python": {
-      "stars": 31393,
-      "forks": 5282,
-      "pushedAt": "2026-12-20",
-      "checkedAt": "2026-12-20"
+      "stars": 31669,
+      "forks": 5330,
+      "pushedAt": "2026-12-29",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/promptfoo/promptfoo": {
-      "stars": 28642,
-      "forks": 3082,
-      "pushedAt": "2026-12-20",
-      "checkedAt": "2026-12-20"
+      "stars": 29010,
+      "forks": 3207,
+      "pushedAt": "2026-12-29",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/pydantic/pydantic-ai": {
-      "stars": 21807,
-      "forks": 3513,
-      "pushedAt": "2026-12-20",
-      "checkedAt": "2026-12-20"
+      "stars": 22005,
+      "forks": 3654,
+      "pushedAt": "2026-12-29",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/run-llama/llama_index": {
-      "stars": 53308,
-      "forks": 8857,
-      "pushedAt": "2026-12-17",
-      "checkedAt": "2026-12-20"
+      "stars": 53417,
+      "forks": 8965,
+      "pushedAt": "2026-12-22",
+      "checkedAt": "2026-12-29"
     },
     "https://github.com/vercel/ai": {
-      "stars": 28655,
-      "forks": 5988,
-      "pushedAt": "2026-12-18",
-      "checkedAt": "2026-12-20"
+      "stars": 28790,
+      "forks": 6116,
+      "pushedAt": "2026-12-29",
+      "checkedAt": "2026-12-29"
     }
   }
 }

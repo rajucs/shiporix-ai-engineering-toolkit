@@ -17,15 +17,17 @@ Last updated: 2026-12-21 · Default branch `main` is the only branch. Foundation
 ## Validation results (2026-12-12, local)
 | Check | Result |
 |---|---|
-| `npm run check` (data, generated pages, tests, website) | 38 of 38 pass |
+| `npm run check` (data, generated pages, tests, website) | 47 of 47 pass (2026-12-30) |
 | Example suites | 31 of 31 pass (mini-rag 13, structured-output-guard 9, tool-approval-gate 9) |
-| `npm run links` (data URLs) | 92 checked: 92 ok, 0 broken; 2 redirects to a different host |
+| `npm run links` (data URLs) | 2026-12-30: 105 checked, 105 ok, 0 broken. Markdown links: 119 ok, 0 broken |
+| Cross-host redirects awaiting human review | `ai.google.dev/gemini-api/docs` → `aistudio.google.com/docs`; `developers.openai.com/codex/cli` → `learn.chatgpt.com/docs/codex/cli` (both same vendor; confirm the new location is the intended docs before changing entries) |
 | Link-health workflow on GitHub | scheduled run succeeded on 2026-12-14 |
 | Real-browser visual check | Screenshots in headless Chrome only. **No** Lighthouse audit, screen-reader or physical-device testing |
 
 ## Current priorities
-1. Remaining learning paths, then prompts, workflows and templates.
-2. Owner: upload the social preview, decide on private vulnerability reporting, check the site on a phone.
+1. Bangla bodies for the other 15 prompts (`i18n/bn/prompts/`), after the owner approves the wording of the first three.
+2. Prompts: SEO, documentation. Then 6 workflows, templates, examples.
+3. Owner: upload the social preview, decide on private vulnerability reporting, check the site on a phone.
 
 ## Pending
 Remaining prompts (SEO, documentation and a few more) · 6 more workflows · 8 more templates (incl. Cursor rules after re-verifying format) · more examples · human accessibility pass · launch plan review.
